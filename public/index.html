@@ -15427,6 +15427,22 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
 .sc-rv-row small{display:block;font-size:10.5px;line-height:1.2;color:#4a5872;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [dir=rtl] .sc-rv-b{border-left:0;border-right:1px solid #EAD5C6;padding-left:0;padding-right:12px}
 @media (min-width:700px){.sc-fd,.sc-rv{height:150px}.sc-fd-l{left:24px;top:16px;bottom:16px}.sc-fd-t{font-size:28px}.sc-fd-t2{font-size:15px}.sc-fd-eb{font-size:11px}.sc-fd-btn{font-size:13px}.sc-rv-big{font-size:40px}.sc-rv{padding:14px 26px}.sc-rv-row b{font-size:14px}.sc-rv-row small{font-size:12px}}
+/* slide 3: BeitK partner (T 28/11/2026) */
+.sc-bk{position:relative;display:block;overflow:hidden;height:128px;box-sizing:border-box;border-radius:22px;background:#0D1A20;text-decoration:none;color:#F4EEE3}
+.sc-bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;display:block}
+.sc-bk:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,26,32,.94) 0%,rgba(13,26,32,.82) 42%,rgba(13,26,32,.15) 78%,rgba(13,26,32,0) 100%)}
+.sc-bk-l{position:absolute;z-index:2;left:14px;top:12px;bottom:12px;width:62%;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.sc-bk-t{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;line-height:1.12;color:#F4EEE3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc-bk-s{font-size:11.5px;font-weight:800;color:#D9B878;white-space:nowrap}
+.sc-bk-btn{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:#D9B878;color:#1C1608;font-weight:800;font-size:12px;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.sc-bk-tag{position:absolute;z-index:3;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(13,26,32,.72);color:#F4EEE3;font-weight:800;font-size:10.5px;padding:3px 8px 3px 4px;border-radius:999px}
+.sc-bk-tag svg{width:16px;height:16px}
+.sc-bk-tag small{font-size:9.5px;font-weight:700;opacity:.75}
+[dir=rtl] .sc-bk-l{left:auto;right:14px}
+[dir=rtl] .sc-bk:before{background:linear-gradient(270deg,rgba(13,26,32,.94) 0%,rgba(13,26,32,.82) 42%,rgba(13,26,32,.15) 78%,rgba(13,26,32,0) 100%)}
+[dir=rtl] .sc-bk-tag{right:auto;left:10px}
+[dir=rtl] .sc-bk-t{font-family:inherit}
+@media (min-width:700px){.sc-bk{height:150px}.sc-bk-l{left:24px;top:16px;bottom:16px;width:58%}.sc-bk-t{font-size:25px}.sc-bk-s{font-size:14px}.sc-bk-btn{font-size:13px}}
 .sc-hc-note{font-size:12px;font-weight:700;color:#92400e;background:#FFF4E5;border-radius:10px;padding:7px 10px}
 /* hotel checker */
 .sc-hc-ov{position:fixed;inset:0;background:#fff;z-index:100000;display:none}
@@ -15489,7 +15505,7 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
       + '<div class="sc-fd-img" aria-hidden="true"><img src="' + IMG + '" alt="" decoding="async"></div><div class="sc-fd-tag">' + esc(t.free) + '</div></div>';
   }
   /* shrink a line until it fits its box (long languages stay on one line, banner height never changes) */
-  function fit(){ try{ el.querySelectorAll(".sc-fit").forEach(function(n){ n.style.fontSize = ""; var box = n.closest(".sc-fd-l,.sc-rv-a") || n.parentNode, w = box.clientWidth || 1, f = parseFloat(getComputedStyle(n).fontSize), g = 0; while(n.scrollWidth > w + 1 && f > 9 && g++ < 30){ f -= 0.5; n.style.fontSize = f + "px"; } }); }catch(e){} }
+  function fit(){ try{ el.querySelectorAll(".sc-fit").forEach(function(n){ n.style.fontSize = ""; var box = n.closest(".sc-fd-l,.sc-rv-a,.sc-bk-l") || n.parentNode, w = box.clientWidth || 1, f = parseFloat(getComputedStyle(n).fontSize), g = 0; while(n.scrollWidth > w + 1 && f > 9 && g++ < 30){ f -= 0.5; n.style.fontSize = f + "px"; } }); }catch(e){} }
   function rvHtml(){
     var t = x(), stars = '★★★★★';
     return '<a class="sc-rv" href="' + FB_URL + '" target="_blank" rel="noopener" style="text-decoration:none"><div class="sc-rv-a"><div class="sc-rv-av"><span style="background:#FDE3D3">😊</span><span style="background:#DCE8FB">👍</span><span style="background:#E3F5E9">💚</span></div>'
@@ -15499,7 +15515,28 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
       + '<div class="sc-rv-row">' + G_SVG + '<div><b>Google Maps</b><div class="sc-rv-st">' + stars + '</div><small>' + esc(t.g.replace("{r}", REV.g_rating)) + '</small><small class="n">(' + esc(t.rv.replace("{n}", REV.g_n)) + ')</small></div></div>'
       + '</div></a>';
   }
-  function slides(){ var a = []; if(promoOn()) a.push(fdHtml()); a.push(rvHtml()); return a; }
+  /* 28/11 (T): BeitK partner slide (link beitk.net/go/selfcare) */
+  var BK = {
+    en:["Your own apartment on the Red Sea","from ≈ $31,900 · 0% interest","See apartments","Partner"],
+    cs:["Vlastní byt u Rudého moře","od ≈ 31 900 $ · bez úroků","Prohlédnout byty","Partner"],
+    sk:["Vlastný byt pri Červenom mori","od ≈ 31 900 $ · bez úrokov","Pozrieť byty","Partner"],
+    pl:["Własne mieszkanie nad Morzem Czerwonym","od ≈ 31 900 $ · bez odsetek","Zobacz mieszkania","Partner"],
+    ru:["Своя квартира на Красном море","от ≈ $31 900 · без процентов","Смотреть квартиры","Партнёр"],
+    ua:["Власна квартира на Червоному морі","від ≈ $31 900 · без відсотків","Дивитися квартири","Партнер"],
+    de:["Ihre eigene Wohnung am Roten Meer","ab ≈ 31.900 $ · 0 % Zinsen","Wohnungen ansehen","Partner"],
+    ar:["شقتك الخاصة على البحر الأحمر","من ≈ 31,900$ · بدون فوايد","شوف الشقق","شريك"]
+  };
+  var BK_IMG = "https://res.cloudinary.com/de4boyel3/image/upload/c_fill,g_auto,w_1640,h_300,f_auto,q_auto:good/banners/beitk_pool";
+  var BK_LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#D9B878"/><path d="M8 16.5l8-7 8 7" stroke="#1C1608" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19.6" r="3.1" fill="#1C1608"/><path d="M16 22.4v3.6" stroke="#1C1608" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function bkHtml(){
+    var b = BK[L()] || BK.en;
+    return '<a class="sc-bk" href="https://beitk.net/go/selfcare" target="_blank" rel="noopener sponsored" onclick="try{window.scTrack&&window.scTrack(\'beitk_click\',\'' + L() + '\')}catch(e){}">'
+      + '<img src="' + BK_IMG + '" alt="BeitK – apartments on the Red Sea" decoding="async">'
+      + '<span class="sc-bk-tag">' + BK_LOGO + 'BeitK <small>· ' + esc(b[3]) + '</small></span>'
+      + '<span class="sc-bk-l"><span class="sc-bk-t">' + esc(b[0]) + '</span><span class="sc-bk-s sc-fit">' + esc(b[1]) + '</span>'
+      + '<span class="sc-bk-btn sc-fit">' + esc(b[2]) + ' <span>' + (L() === "ar" ? "←" : "→") + '</span></span></span></a>';
+  }
+  function slides(){ var a = []; if(promoOn()) a.push(fdHtml()); a.push(bkHtml()); a.push(rvHtml()); return a; }
   function render(){
     var a = slides();
     if(slide >= a.length) slide = 0;
