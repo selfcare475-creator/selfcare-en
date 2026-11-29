@@ -16,10 +16,10 @@ const jsonForScript = o => JSON.stringify(o).replace(/</g, "\\u003c");
 function blockInner(l, tag){ /* tag: heading level for the item titles */
   const b = BLOCK[l];
   let h = '<h2 class="sc-seo-h">' + esc(b.h) + "</h2>";
-  h += '<div class="sc-seo-grid">' + b.it.map(([t, p]) => "<div><" + tag + ">" + esc(t) + "</" + tag + "><p>" + esc(p) + "</p></div>").join("") + "</div>";
+  h += '<div class="sc-seo-grid">' + b.it.map(([i, t, p]) => '<div class="sc-seo-it"><span class="sc-seo-i" aria-hidden="true">' + i + "</span><div><" + tag + ">" + esc(t) + "</" + tag + "><p>" + esc(p) + "</p></div></div>").join("") + "</div>";
   if(b.fq.length){
     h += '<h2 class="sc-seo-fh">' + esc(b.fh) + "</h2>";
-    h += b.fq.map(([q, a]) => "<details><summary>" + esc(q) + "</summary><p>" + esc(a) + "</p></details>").join("");
+    h += '<div class="sc-seo-faq">' + b.fq.map(([q, a]) => "<details><summary>" + esc(q) + "</summary><p>" + esc(a) + "</p></details>").join("") + "</div>";
   }
   return h;
 }
@@ -54,18 +54,21 @@ html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(SEO.en.title) + "</
 html = html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(SEO.en.desc).replace(/"/g, "&quot;") + '">');
 
 const CSS = '<style id="sc-seo-css">' +
-  '.sc-seo{margin:14px 14px 6px;background:#fff;border:1px solid #DDE1E6;border-radius:18px;padding:16px;color:#3d4a5c;font-size:13px;line-height:1.5}' +
-  '.sc-seo h2{font-size:15px;font-weight:900;color:#1F3151;margin:0 0 10px;line-height:1.3}' +
-  '.sc-seo .sc-seo-fh{margin:16px 0 6px}' +
-  '.sc-seo-grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:700px){.sc-seo-grid{grid-template-columns:1fr 1fr}}' +
-  '.sc-seo h3{font-size:13.5px;font-weight:800;color:#1F3151;margin:0 0 2px}' +
+  '.sc-seo{margin:16px 14px 6px;color:#4a5568;font-size:12.5px;line-height:1.45}' +
+  '.sc-seo h2{font-size:14px;font-weight:900;color:#1F3151;margin:0 2px 10px;line-height:1.3}' +
+  '.sc-seo .sc-seo-fh{margin:18px 2px 8px}' +
+  '.sc-seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:760px){.sc-seo-grid{grid-template-columns:repeat(3,1fr)}}' +
+  '.sc-seo-it{background:#fff;border:1px solid #E3E7EC;border-radius:14px;padding:11px 10px;display:flex;flex-direction:column;gap:6px}' +
+  '.sc-seo-i{width:30px;height:30px;border-radius:50%;background:#FFF1EA;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}' +
+  '.sc-seo h3{font-size:12.5px;font-weight:900;color:#1F3151;margin:0 0 2px;line-height:1.25}' +
   '.sc-seo p{margin:0}' +
-  '.sc-seo details{border-top:1px solid #EEF0F3;padding:8px 0}' +
-  '.sc-seo summary{cursor:pointer;font-weight:800;color:#1F3151;list-style:none;position:relative;padding-right:18px}' +
+  '.sc-seo-faq{background:#fff;border:1px solid #E3E7EC;border-radius:14px;padding:2px 12px}' +
+  '.sc-seo details{border-top:1px solid #EEF0F3;padding:10px 0}.sc-seo details:first-child{border-top:0}' +
+  '.sc-seo summary{cursor:pointer;font-weight:800;font-size:13px;color:#1F3151;list-style:none;position:relative;padding-right:22px}' +
   '.sc-seo summary::-webkit-details-marker{display:none}' +
-  '.sc-seo summary::after{content:"+";position:absolute;right:0;top:0;font-weight:900;color:#D6501B}' +
+  '.sc-seo summary::after{content:"+";position:absolute;right:0;top:-1px;width:18px;height:18px;border-radius:50%;background:#F3F5F7;color:#D6501B;font-weight:900;text-align:center;line-height:18px}' +
   '.sc-seo details[open] summary::after{content:"–"}' +
-  '.sc-seo details p{margin-top:4px}' +
+  '.sc-seo details p{margin-top:6px}' +
   '</style>';
 html = between(html, "<!--SC-SEO-CSS-->", "<!--/SC-SEO-CSS-->", CSS, t => insertOnce(html, "</head>\n<body>", t, true));
 
@@ -108,7 +111,7 @@ ab = ab.replace(/<meta name="description" content="[^"]*">/, '<meta name="descri
   else if(ab.indexOf('"@type": "FAQPage"') < 0) ab = insertOnce(ab, "<style>", newFaq + "\n", true);
 }
 ab = between(ab, "/*sc-seo-css*/", "/*/sc-seo-css*/",
-  "\nh3{font-size:14.5px;margin:12px 0 2px}section p{margin:0 0 6px}details{border-top:1px solid var(--line);padding:7px 0}summary{cursor:pointer;font-weight:800}details p{margin:4px 0 0}\n",
+  "\n.sc-seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.sc-seo-it{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45}.sc-seo-i{font-size:17px}.sc-seo-it h3{font-size:13px;margin:0}.sc-seo-it p{margin:0}.sc-seo-faq details{border-top:1px solid var(--line);padding:7px 0}summary{cursor:pointer;font-weight:800}details p{margin:4px 0 0}\n",
   t => insertOnce(ab, "</style>", t, true));
 const SECT = { en: "en", cs: "cs", pl: "pl", de: "de", ru: "ru", uk: "ua", ar: "ar" };
 for(const [id, l] of Object.entries(SECT)){
