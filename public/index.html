@@ -15018,7 +15018,9 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
    so each order row says e.g. "facebook/paid/uk_nov26/reel_sunburn_engagers". No personal data. */
 (function(){
   var KEY = "sc_attr", TTL = 7 * 864e5;
-  function clean(v){ return String(v || "").replace(/[^\w.\-]/g, "").slice(0, 60); }
+  /* 29/11: keep letters of any language (Czech, Russian…) so Google keywords survive, e.g. "аптека+хургада" */
+  var RX = null; try{ RX = new RegExp("[^\\p{L}\\p{N}_.\\-+]", "gu"); }catch(e){}
+  function clean(v){ v = String(v || "").trim().replace(/\s+/g, "+"); return (RX ? v.replace(RX, "") : v.replace(/[^\w.\-+]/g, "")).slice(0, 60); }
   try{
     var q = new URLSearchParams(location.search), a = "";
     if(q.get("utm_source") || q.get("utm_campaign")){
