@@ -15397,19 +15397,20 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
 .sc-hb-dots i{width:6px;height:6px;border-radius:999px;background:#d5dce6;transition:width .35s,background .35s;cursor:pointer}
 .sc-hb-dots i.on{width:20px;background:#D6501B}
 /* slide 1: free delivery (fixed height, all languages) */
-.sc-fd{position:relative;overflow:hidden;cursor:pointer;height:128px;box-sizing:border-box;border-radius:22px;background:linear-gradient(90deg,#FFF6EE 0%,#FDE7D3 48%,#F9D5B5 72%);border:1px solid #F4D2B6}
+.sc-fd{position:relative;overflow:hidden;cursor:pointer;height:128px;box-sizing:border-box;border-radius:22px;background:#C2410C}
+.sc-fd-img{position:absolute;inset:0;z-index:0}
+.sc-fd-img img{width:100%;height:100%;object-fit:cover;object-position:78% 55%;display:block}
+.sc-fd:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(176,52,8,.96) 0%,rgba(194,65,12,.9) 40%,rgba(232,86,28,.35) 68%,rgba(232,86,28,0) 86%)}
 .sc-fd-l{position:absolute;z-index:2;left:14px;top:12px;bottom:12px;width:60%;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.sc-fd-eb{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;max-width:100%;font-size:10px;font-weight:800;color:#C2410C;background:#fff;padding:3px 8px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(194,65,12,.08)}
-.sc-fd-t{font-size:21px;font-weight:900;line-height:1.05;color:#1F3151;letter-spacing:-.3px;white-space:nowrap}
-.sc-fd-t2{font-size:12.5px;font-weight:800;color:#D6501B;white-space:nowrap;margin-top:2px}
-.sc-fd-btn{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:#E8561C;color:#fff;font-weight:800;font-size:12px;padding:7px 13px;border-radius:999px;box-shadow:0 6px 14px rgba(232,86,28,.3);white-space:nowrap}
+.sc-fd-eb{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;max-width:100%;font-size:10px;font-weight:800;color:#fff;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-fd-t{font-size:21px;font-weight:900;line-height:1.05;color:#fff;letter-spacing:-.3px;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.sc-fd-t2{font-size:12.5px;font-weight:800;color:#FFE3D1;white-space:nowrap;margin-top:2px}
+.sc-fd-btn{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:#fff;color:#C2410C;font-weight:900;font-size:12px;padding:7px 13px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.15);white-space:nowrap}
 .sc-fd-btn span{display:inline-block;animation:scPbArrow 1.6s ease-in-out infinite}
-.sc-fd-img{position:absolute;z-index:1;right:0;top:0;bottom:0;width:44%;background:#F9D5B5}
-.sc-fd-img img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-.sc-fd-img:before{content:"";position:absolute;left:0;top:0;bottom:0;width:30%;background:linear-gradient(90deg,#FBDDC2,rgba(249,213,181,0));z-index:1}
-.sc-fd-tag{position:absolute;z-index:3;right:10px;top:10px;background:#fff;color:#15803d;font-weight:900;font-size:10.5px;padding:3px 8px;border-radius:9px;box-shadow:0 4px 10px rgba(0,0,0,.1);animation:scPbBob 3.8s ease-in-out infinite}
+.sc-fd-tag{position:absolute;z-index:3;right:10px;bottom:10px;background:#fff;color:#15803d;font-weight:900;font-size:10.5px;padding:3px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 [dir=rtl] .sc-fd-l{left:auto;right:14px}
-[dir=rtl] .sc-fd-img{right:auto;left:0;transform:scaleX(-1)}
+[dir=rtl] .sc-fd:before{background:linear-gradient(270deg,rgba(176,52,8,.96) 0%,rgba(194,65,12,.9) 40%,rgba(232,86,28,.35) 68%,rgba(232,86,28,0) 86%)}
+[dir=rtl] .sc-fd-img img{object-position:22% 55%;transform:scaleX(-1)}
 [dir=rtl] .sc-fd-tag{right:auto;left:10px}
 /* slide 2: reviews */
 .sc-rv{height:128px;box-sizing:border-box;border-radius:22px;background:linear-gradient(135deg,#FFF7F1 0%,#FDEFE6 100%);border:1px solid #F6DFCF;display:flex;align-items:center;gap:10px;padding:12px 14px;position:relative;overflow:hidden;color:#1F3151}
@@ -15498,7 +15499,7 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
   function promoOn(){ try{ return typeof scPromoActive === "function" && scPromoActive(); }catch(e){ return false; } }
   function untilTxt(){ try{ /* 24/11 (T): open-ended offer — no end date shown when the end is more than a year away */ if(window.SC_PROMO.until - Date.now() > 365*864e5) return ""; var d = new Date(window.SC_PROMO.until); return x().u + " " + d.getUTCDate() + "." + (d.getUTCMonth()+1) + "."; }catch(e){ return ""; } }
-  var IMG = "https://res.cloudinary.com/de4boyel3/image/upload/c_fill,g_north,w_360,h_330,f_auto,q_auto/v1793365052/banners/courier-pharmacy-bag.png";
+  var IMG = "https://res.cloudinary.com/de4boyel3/image/upload/c_fill,g_center,w_1400,h_500,f_auto,q_auto:good/v1795959620/banners/hurghada_resort_aerial.jpg"; /* 29/11 (T): real resort photo instead of AI courier */
   function nFree(){ try{ return (hotels || []).filter(function(h){ return h.free; }).length; }catch(e){ return 0; } }
   function fdHtml(){
     var t = x();
