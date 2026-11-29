@@ -61,3 +61,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://selfcare-en.com/sitemap.xml
