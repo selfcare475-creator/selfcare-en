@@ -15413,24 +15413,19 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
 [dir=rtl] .sc-fd-img img{object-position:22% 55%;transform:scaleX(-1)}
 [dir=rtl] .sc-fd-tag{right:auto;left:10px}
 /* slide 2: reviews */
-.sc-rv{height:128px;box-sizing:border-box;border-radius:22px;background:linear-gradient(135deg,#FFF7F1 0%,#FDEFE6 100%);border:1px solid #F6DFCF;display:flex;align-items:center;gap:10px;padding:12px 14px;position:relative;overflow:hidden;color:#1F3151}
-.sc-rv:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50% 0 50% 50%;background:rgba(240,122,43,.08);transform:rotate(20deg)}
-.sc-rv-a{flex:0 0 36%;text-align:center}
-.sc-rv-row small.n{font-weight:600;color:#7a869c}
-.sc-rv-row>div{min-width:0}
-.sc-rv-av{display:flex;justify-content:center;margin-bottom:4px}
-.sc-rv-av span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 8px rgba(31,49,81,.12)}
-.sc-rv-av span:first-child{margin-left:0}
-.sc-rv-big{font-size:30px;font-weight:900;line-height:1;letter-spacing:-1px;color:#13294B}
-.sc-rv-sub{font-size:11px;font-weight:700;color:#3b4b66}
-.sc-rv-b{flex:1;display:flex;flex-direction:column;gap:6px;border-left:1px solid #EAD5C6;padding-left:12px;min-width:0;position:relative;z-index:1}
-.sc-rv-row{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
-.sc-rv-row svg{flex:0 0 26px;width:26px;height:26px}
-.sc-rv-row b{display:block;font-size:12px;font-weight:900;line-height:1.1}
-.sc-rv-st{color:#F5B301;font-size:10px;letter-spacing:1px;line-height:1}
-.sc-rv-row small{display:block;font-size:10.5px;line-height:1.2;color:#4a5872;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-[dir=rtl] .sc-rv-b{border-left:0;border-right:1px solid #EAD5C6;padding-left:0;padding-right:12px}
+.sc-rv{height:128px;box-sizing:border-box;border-radius:22px;background:radial-gradient(120% 140% at 100% 0%,#2B4A78 0%,#1A2D4D 55%,#132340 100%);display:flex;flex-direction:column;padding:11px 16px 12px;position:relative;overflow:hidden;color:#fff}
+.sc-rv-k{font-size:10.5px;font-weight:800;color:#E9C987;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px}
+.sc-rv-g{flex:1;display:flex;align-items:center;margin-top:4px;min-height:0}
+.sc-rv-c{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.sc-rv-c+.sc-rv-c{border-left:1px solid rgba(255,255,255,.16);padding-left:14px;margin-left:4px}
+.sc-rv-c svg{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#fff;padding:3px;box-sizing:border-box}
+.sc-rv-c>div{min-width:0}
+.sc-rv-big{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.8px}
+.sc-rv-st{color:#F5C04A;font-size:12px;letter-spacing:1.5px;line-height:1;margin-top:3px}
+.sc-rv-s{font-size:11px;font-weight:700;color:#C9D3E4;white-space:nowrap;margin-top:3px}
+[dir=rtl] .sc-rv-c+.sc-rv-c{border-left:0;border-right:1px solid rgba(255,255,255,.16);padding-left:0;padding-right:14px;margin-left:0;margin-right:4px}
 @media (min-width:700px){.sc-fd,.sc-rv{height:150px}.sc-fd-l{left:24px;top:16px;bottom:16px}.sc-fd-t{font-size:28px}.sc-fd-t2{font-size:15px}.sc-fd-eb{font-size:11px}.sc-fd-btn{font-size:13px}.sc-rv-big{font-size:40px}.sc-rv{padding:14px 26px}.sc-rv-row b{font-size:14px}.sc-rv-row small{font-size:12px}}
+@media (min-width:700px){.sc-rv{padding:14px 26px}.sc-rv-big{font-size:40px}.sc-rv-k{font-size:12px}.sc-rv-s{font-size:13px}.sc-rv-st{font-size:14px}.sc-rv-c svg{flex-basis:38px;width:38px;height:38px}}
 /* slide 3: BeitK partner (T 28/11/2026) */
 .sc-bk{position:relative;display:block;overflow:hidden;height:128px;box-sizing:border-box;border-radius:22px;background:#0D1A20;text-decoration:none;color:#F4EEE3}
 .sc-bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;display:block}
@@ -15478,14 +15473,14 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
    Review numbers come from settings.trust_reviews (JSON) so they can be updated without code. */
 (function(){
   var TX = {
-    en:{e:"Limited offer",t:"FREE delivery",t2:"to {n} selected hotels",note:"Free delivery applies only to the hotels on this list.",b:"Check your hotel",u:"until",mt:"Is delivery free to your hotel?",ph:"Type your hotel name…",lt:"Hotels with free delivery",yes:"🎉 FREE delivery to {h}!",no:"Delivery to {h}: {f} EGP",nf:"We couldn't find this hotel — message us on WhatsApp and we'll check.",shop:"Start shopping",wa:"Ask on WhatsApp",free:"FREE",rec:"recommend us",fb:"{p}% recommend",rv:"{n} reviews",g:"{r} rating"},
-    cs:{e:"Omezená nabídka",t:"Doprava ZDARMA",t2:"do {n} vybraných hotelů",note:"Doprava zdarma platí jen pro hotely z tohoto seznamu.",b:"Ověřit můj hotel",u:"do",mt:"Je doprava do vašeho hotelu zdarma?",ph:"Napište název hotelu…",lt:"Hotely s dopravou zdarma",yes:"🎉 Doprava do {h} ZDARMA!",no:"Doprava do {h}: {f} EGP",nf:"Hotel jsme nenašli — napište nám na WhatsApp a ověříme to.",shop:"Nakupovat",wa:"Zeptat se na WhatsAppu",free:"ZDARMA",rec:"nás doporučuje",fb:"{p} % doporučuje",rv:"{n} hodnocení",g:"hodnocení {r}"},
-    sk:{e:"Obmedzená ponuka",t:"Doprava ZADARMO",t2:"do {n} vybraných hotelov",note:"Doprava zadarmo platí len pre hotely z tohto zoznamu.",b:"Overiť môj hotel",u:"do",mt:"Je doprava do vášho hotela zadarmo?",ph:"Napíšte názov hotela…",lt:"Hotely s dopravou zadarmo",yes:"🎉 Doprava do {h} ZADARMO!",no:"Doprava do {h}: {f} EGP",nf:"Hotel sme nenašli — napíšte nám na WhatsApp a overíme to.",shop:"Nakupovať",wa:"Opýtať sa na WhatsAppe",free:"ZADARMO",rec:"nás odporúča",fb:"{p} % odporúča",rv:"{n} hodnotení",g:"hodnotenie {r}"},
-    pl:{e:"Oferta limitowana",t:"Dostawa GRATIS",t2:"do {n} wybranych hoteli",note:"Darmowa dostawa dotyczy tylko hoteli z tej listy.",b:"Sprawdź swój hotel",u:"do",mt:"Czy dostawa do Twojego hotelu jest darmowa?",ph:"Wpisz nazwę hotelu…",lt:"Hotele z darmową dostawą",yes:"🎉 Dostawa do {h} GRATIS!",no:"Dostawa do {h}: {f} EGP",nf:"Nie znaleźliśmy hotelu — napisz do nas na WhatsApp, sprawdzimy.",shop:"Zacznij zakupy",wa:"Zapytaj na WhatsApp",free:"GRATIS",rec:"poleca nas",fb:"{p}% poleca",rv:"{n} opinii",g:"ocena {r}"},
-    ru:{e:"Ограниченное предложение",t:"БЕСПЛАТНАЯ доставка",t2:"в {n} отелей из списка",note:"Бесплатная доставка действует только для отелей из этого списка.",b:"Проверить мой отель",u:"до",mt:"Доставка в ваш отель бесплатная?",ph:"Введите название отеля…",lt:"Отели с бесплатной доставкой",yes:"🎉 Доставка в {h} БЕСПЛАТНО!",no:"Доставка в {h}: {f} EGP",nf:"Отель не найден — напишите нам в WhatsApp, мы проверим.",shop:"К покупкам",wa:"Спросить в WhatsApp",free:"БЕСПЛАТНО",rec:"рекомендуют нас",fb:"{p}% рекомендуют",rv:"{n} отзывов",g:"рейтинг {r}"},
-    ua:{e:"Обмежена пропозиція",t:"БЕЗКОШТОВНА доставка",t2:"у {n} готелів зі списку",note:"Безкоштовна доставка діє лише для готелів із цього списку.",b:"Перевірити мій готель",u:"до",mt:"Доставка у ваш готель безкоштовна?",ph:"Введіть назву готелю…",lt:"Готелі з безкоштовною доставкою",yes:"🎉 Доставка в {h} БЕЗКОШТОВНО!",no:"Доставка в {h}: {f} EGP",nf:"Готель не знайдено — напишіть нам у WhatsApp, ми перевіримо.",shop:"До покупок",wa:"Запитати у WhatsApp",free:"БЕЗКОШТОВНО",rec:"рекомендують нас",fb:"{p}% рекомендують",rv:"{n} відгуків",g:"рейтинг {r}"},
-    de:{e:"Begrenztes Angebot",t:"GRATIS Lieferung",t2:"zu {n} ausgewählten Hotels",note:"Gratis-Lieferung gilt nur für die Hotels auf dieser Liste.",b:"Mein Hotel prüfen",u:"bis",mt:"Ist die Lieferung in Ihr Hotel gratis?",ph:"Hotelnamen eingeben…",lt:"Hotels mit Gratis-Lieferung",yes:"🎉 Lieferung nach {h} GRATIS!",no:"Lieferung nach {h}: {f} EGP",nf:"Hotel nicht gefunden – schreiben Sie uns auf WhatsApp, wir prüfen es.",shop:"Jetzt einkaufen",wa:"Per WhatsApp fragen",free:"GRATIS",rec:"empfehlen uns",fb:"{p} % Empfehlung",rv:"{n} Bewertungen",g:"Bewertung {r}"},
-    ar:{e:"عرض لفترة محدودة",t:"توصيل مجاني",t2:"لـ {n} فندق مختار",note:"التوصيل المجاني للفنادق اللي في الليستة دي بس.",b:"اعرف فندقك",u:"حتى",mt:"التوصيل لفندقك مجاني؟",ph:"اكتب اسم الفندق…",lt:"فنادق التوصيل المجاني",yes:"🎉 التوصيل لـ {h} مجاني!",no:"التوصيل لـ {h}: {f} جنيه",nf:"مش لاقيين الفندق ده — كلمنا واتساب ونشوفلك.",shop:"ابدأ التسوق",wa:"اسأل على واتساب",free:"مجاناً",rec:"بيرشحونا",fb:"{p}% بيرشحونا",rv:"{n} تقييم",g:"تقييم {r}"}
+    en:{k:"Rated by hotel guests",e:"Limited offer",t:"FREE delivery",t2:"to {n} selected hotels",note:"Free delivery applies only to the hotels on this list.",b:"Check your hotel",u:"until",mt:"Is delivery free to your hotel?",ph:"Type your hotel name…",lt:"Hotels with free delivery",yes:"🎉 FREE delivery to {h}!",no:"Delivery to {h}: {f} EGP",nf:"We couldn't find this hotel — message us on WhatsApp and we'll check.",shop:"Start shopping",wa:"Ask on WhatsApp",free:"FREE",rec:"recommend us",fb:"{p}% recommend",rv:"{n} reviews",g:"{r} rating"},
+    cs:{k:"Hodnocení hostů z hotelů",e:"Omezená nabídka",t:"Doprava ZDARMA",t2:"do {n} vybraných hotelů",note:"Doprava zdarma platí jen pro hotely z tohoto seznamu.",b:"Ověřit můj hotel",u:"do",mt:"Je doprava do vašeho hotelu zdarma?",ph:"Napište název hotelu…",lt:"Hotely s dopravou zdarma",yes:"🎉 Doprava do {h} ZDARMA!",no:"Doprava do {h}: {f} EGP",nf:"Hotel jsme nenašli — napište nám na WhatsApp a ověříme to.",shop:"Nakupovat",wa:"Zeptat se na WhatsAppu",free:"ZDARMA",rec:"nás doporučuje",fb:"{p} % doporučuje",rv:"{n} hodnocení",g:"hodnocení {r}"},
+    sk:{k:"Hodnotenie hostí z hotelov",e:"Obmedzená ponuka",t:"Doprava ZADARMO",t2:"do {n} vybraných hotelov",note:"Doprava zadarmo platí len pre hotely z tohto zoznamu.",b:"Overiť môj hotel",u:"do",mt:"Je doprava do vášho hotela zadarmo?",ph:"Napíšte názov hotela…",lt:"Hotely s dopravou zadarmo",yes:"🎉 Doprava do {h} ZADARMO!",no:"Doprava do {h}: {f} EGP",nf:"Hotel sme nenašli — napíšte nám na WhatsApp a overíme to.",shop:"Nakupovať",wa:"Opýtať sa na WhatsAppe",free:"ZADARMO",rec:"nás odporúča",fb:"{p} % odporúča",rv:"{n} hodnotení",g:"hodnotenie {r}"},
+    pl:{k:"Oceny gości hotelowych",e:"Oferta limitowana",t:"Dostawa GRATIS",t2:"do {n} wybranych hoteli",note:"Darmowa dostawa dotyczy tylko hoteli z tej listy.",b:"Sprawdź swój hotel",u:"do",mt:"Czy dostawa do Twojego hotelu jest darmowa?",ph:"Wpisz nazwę hotelu…",lt:"Hotele z darmową dostawą",yes:"🎉 Dostawa do {h} GRATIS!",no:"Dostawa do {h}: {f} EGP",nf:"Nie znaleźliśmy hotelu — napisz do nas na WhatsApp, sprawdzimy.",shop:"Zacznij zakupy",wa:"Zapytaj na WhatsApp",free:"GRATIS",rec:"poleca nas",fb:"{p}% poleca",rv:"{n} opinii",g:"ocena {r}"},
+    ru:{k:"Отзывы гостей отелей",e:"Ограниченное предложение",t:"БЕСПЛАТНАЯ доставка",t2:"в {n} отелей из списка",note:"Бесплатная доставка действует только для отелей из этого списка.",b:"Проверить мой отель",u:"до",mt:"Доставка в ваш отель бесплатная?",ph:"Введите название отеля…",lt:"Отели с бесплатной доставкой",yes:"🎉 Доставка в {h} БЕСПЛАТНО!",no:"Доставка в {h}: {f} EGP",nf:"Отель не найден — напишите нам в WhatsApp, мы проверим.",shop:"К покупкам",wa:"Спросить в WhatsApp",free:"БЕСПЛАТНО",rec:"рекомендуют нас",fb:"{p}% рекомендуют",rv:"{n} отзывов",g:"рейтинг {r}"},
+    ua:{k:"Відгуки гостей готелів",e:"Обмежена пропозиція",t:"БЕЗКОШТОВНА доставка",t2:"у {n} готелів зі списку",note:"Безкоштовна доставка діє лише для готелів із цього списку.",b:"Перевірити мій готель",u:"до",mt:"Доставка у ваш готель безкоштовна?",ph:"Введіть назву готелю…",lt:"Готелі з безкоштовною доставкою",yes:"🎉 Доставка в {h} БЕЗКОШТОВНО!",no:"Доставка в {h}: {f} EGP",nf:"Готель не знайдено — напишіть нам у WhatsApp, ми перевіримо.",shop:"До покупок",wa:"Запитати у WhatsApp",free:"БЕЗКОШТОВНО",rec:"рекомендують нас",fb:"{p}% рекомендують",rv:"{n} відгуків",g:"рейтинг {r}"},
+    de:{k:"Bewertungen von Hotelgästen",e:"Begrenztes Angebot",t:"GRATIS Lieferung",t2:"zu {n} ausgewählten Hotels",note:"Gratis-Lieferung gilt nur für die Hotels auf dieser Liste.",b:"Mein Hotel prüfen",u:"bis",mt:"Ist die Lieferung in Ihr Hotel gratis?",ph:"Hotelnamen eingeben…",lt:"Hotels mit Gratis-Lieferung",yes:"🎉 Lieferung nach {h} GRATIS!",no:"Lieferung nach {h}: {f} EGP",nf:"Hotel nicht gefunden – schreiben Sie uns auf WhatsApp, wir prüfen es.",shop:"Jetzt einkaufen",wa:"Per WhatsApp fragen",free:"GRATIS",rec:"empfehlen uns",fb:"{p} % Empfehlung",rv:"{n} Bewertungen",g:"Bewertung {r}"},
+    ar:{k:"تقييمات ضيوف الفنادق",e:"عرض لفترة محدودة",t:"توصيل مجاني",t2:"لـ {n} فندق مختار",note:"التوصيل المجاني للفنادق اللي في الليستة دي بس.",b:"اعرف فندقك",u:"حتى",mt:"التوصيل لفندقك مجاني؟",ph:"اكتب اسم الفندق…",lt:"فنادق التوصيل المجاني",yes:"🎉 التوصيل لـ {h} مجاني!",no:"التوصيل لـ {h}: {f} جنيه",nf:"مش لاقيين الفندق ده — كلمنا واتساب ونشوفلك.",shop:"ابدأ التسوق",wa:"اسأل على واتساب",free:"مجاناً",rec:"بيرشحونا",fb:"{p}% بيرشحونا",rv:"{n} تقييم",g:"تقييم {r}"}
   };
   var REV = { fb_pct:100, fb_n:110, g_rating:"5.0", g_n:74 };
   var FB_URL = "https://www.facebook.com/profile.php?id=100083581294203&sk=reviews";
@@ -15511,14 +15506,14 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
   /* shrink a line until it fits its box (long languages stay on one line, banner height never changes) */
   function fit(){ try{ el.querySelectorAll(".sc-fit").forEach(function(n){ n.style.fontSize = ""; var box = n.closest(".sc-fd-l,.sc-rv-a,.sc-bk-l") || n.parentNode, w = box.clientWidth || 1, f = parseFloat(getComputedStyle(n).fontSize), g = 0; while(n.scrollWidth > w + 1 && f > 9 && g++ < 30){ f -= 0.5; n.style.fontSize = f + "px"; } }); }catch(e){} }
   function rvHtml(){
-    var t = x(), stars = '★★★★★';
-    return '<a class="sc-rv" href="' + FB_URL + '" target="_blank" rel="noopener" style="text-decoration:none"><div class="sc-rv-a"><div class="sc-rv-av"><span style="background:#FDE3D3">😊</span><span style="background:#DCE8FB">👍</span><span style="background:#E3F5E9">💚</span></div>'
-      + '<div class="sc-rv-big">' + esc(REV.fb_pct) + '%</div><div class="sc-rv-sub sc-fit" style="white-space:nowrap">' + esc(t.rec) + '</div></div>'
-      + '<div class="sc-rv-b">'
-      + '<div class="sc-rv-row">' + FB_SVG + '<div><b>Facebook</b><div class="sc-rv-st">' + stars + '</div><small>' + esc(t.fb.replace("{p}", REV.fb_pct)) + '</small><small class="n">(' + esc(t.rv.replace("{n}", REV.fb_n)) + ')</small></div></div>'
-      + '<div class="sc-rv-row">' + G_SVG + '<div><b>Google Maps</b><div class="sc-rv-st">' + stars + '</div><small>' + esc(t.g.replace("{r}", REV.g_rating)) + '</small><small class="n">(' + esc(t.rv.replace("{n}", REV.g_n)) + ')</small></div></div>'
-      + '</div></a>';
+    /* 29/11 (T): calmer navy reviews slide — Google half + Facebook half */
+    var t = x();
+    return '<div class="sc-rv"><div class="sc-rv-k">★ ' + esc(t.k) + '</div><div class="sc-rv-g">'
+      + '<a class="sc-rv-c" href="' + G_URL + '" target="_blank" rel="noopener">' + G_SVG + '<div><div class="sc-rv-big">' + esc(REV.g_rating) + '</div><div class="sc-rv-st">★★★★★</div><div class="sc-rv-s sc-fit"><bdi>' + esc(t.rv.replace("{n}", REV.g_n)) + '</bdi> · Google</div></div></a>'
+      + '<a class="sc-rv-c" href="' + FB_URL + '" target="_blank" rel="noopener">' + FB_SVG + '<div><div class="sc-rv-big">' + esc(REV.fb_pct) + '%</div><div class="sc-rv-s sc-fit">' + esc(t.rec) + '</div><div class="sc-rv-s sc-fit"><bdi>' + esc(t.rv.replace("{n}", REV.fb_n)) + '</bdi> · Facebook</div></div></a>'
+      + '</div></div>';
   }
+
   /* 28/11 (T): BeitK partner slide (link beitk.net/go/selfcare) */
   var BK = {
     en:["Your own apartment on the Red Sea","from ≈ $31,900 · 0% interest","See apartments","Partner"],
