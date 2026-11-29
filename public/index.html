@@ -15605,6 +15605,7 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
   }
 
   window.scOpenHotelCheck = function(){ hcOpen(); };
+  var pendK = "", t0 = Date.now();
   function place(){
     try{
       var top = document.querySelector(".controls"); if(!top) return;
@@ -15616,14 +15617,19 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
         el.addEventListener("touchend", function(e){ if(sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if(Math.abs(dx) > 40){ var fwd = dx < 0; if(L() === "ar") fwd = !fwd; go(slide + (fwd ? 1 : -1)); } }, {passive:true});
       }
       if(el.previousElementSibling !== top) top.insertAdjacentElement("afterend", el);
-      var k = L() + "|" + slides().length + "|" + nFree();
-      if(el.getAttribute("data-k") !== k){ render(); el.style.minHeight = ""; el.style.margin = ""; }
+      /* 29/11 (T): no flicker — wait for hotels/promo before the first render (max ~3 s),
+         and re-render only when a change is stable for 2 checks in a row (data reloads briefly empty the hotel list) */
+      var k = L() + "|" + slides().length + "|" + nFree(), cur = el.getAttribute("data-k");
+      if(cur === k){ pendK = ""; return; }
+      if(!cur){ if(nFree() === 0 && Date.now() - t0 < 3000) return; }
+      else if(k.split("|")[0] === cur.split("|")[0]){ if(pendK !== k){ pendK = k; return; } }
+      pendK = ""; render(); el.style.minHeight = ""; el.style.margin = "";
     }catch(e){}
   }
   function start(){
     if(!document.querySelector(".controls")) return setTimeout(start, 300);
     place(); restart();
-    setInterval(place, 1000);
+    setInterval(place, 700);
     window.addEventListener("resize", function(){ clearTimeout(window.__scHbF); window.__scHbF = setTimeout(fit, 150); });
     fetch(SB_URL + "/rest/v1/settings?select=value&key=eq.trust_reviews", { headers: SB_HEADERS })
       .then(function(r){ return r.json(); })
