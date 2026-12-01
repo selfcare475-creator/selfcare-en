@@ -15538,7 +15538,7 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
       + '<span class="sc-bk-l"><span class="sc-bk-t">' + esc(b[0]) + '</span><span class="sc-bk-s sc-fit">' + esc(b[1]) + '</span>'
       + '<span class="sc-bk-btn sc-fit">' + esc(b[2]) + ' <span>' + (L() === "ar" ? "←" : "→") + '</span></span></span></a>';
   }
-  function slides(){ var a = []; if(promoOn()) a.push(fdHtml()); a.push(bkHtml()); a.push(rvHtml()); return a; }
+  function slides(){ var a = []; if(promoOn()) a.push(fdHtml()); /* BeitK slide removed 1/12 (T) */ a.push(rvHtml()); return a; }
   function render(){
     var a = slides();
     if(slide >= a.length) slide = 0;
