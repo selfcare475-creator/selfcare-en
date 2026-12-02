@@ -16,4 +16,5 @@
 - [About Self Care Pharmacy (all languages)](https://selfcare-en.com/pharmacy-hurghada)
 - [Online shop](https://selfcare-en.com/)
 - [FAQ – pharmacy delivery to your hotel in Hurghada](https://selfcare-en.com/faq) (also [Deutsch](https://selfcare-en.com/faq-de), [Русский](https://selfcare-en.com/faq-ru), [Čeština](https://selfcare-en.com/faq-cs), [Polski](https://selfcare-en.com/faq-pl))
+- Hotel delivery by area: [El Gouna](https://selfcare-en.com/pharmacy-el-gouna), [Makadi Bay](https://selfcare-en.com/pharmacy-makadi-bay), [Sahl Hasheesh](https://selfcare-en.com/pharmacy-sahl-hasheesh), [Soma Bay & Abu Soma](https://selfcare-en.com/pharmacy-soma-bay) (each also in -de, -ru, -cs, -pl)
 - [Contact](https://selfcare-en.com/contact)

@@ -202,6 +202,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px 16px 28px}
 
 def build(lang, p):
     url = f"{BASE}/{p['slug']}"
+    sfx = "" if lang == "en" else "-" + lang
     e = html.escape
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}/{q["slug"]}">' for l, q in PAGES.items())
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/faq">'
@@ -247,6 +248,7 @@ def build(lang, p):
 {qas}
 <p><a class="cta" href="{p['site']}">{e(p['order'])}</a><a class="cta wa" href="{WA}" rel="noopener">{e(p['wa'])}</a></p>
 <p><a href="{MAPS}" rel="noopener">{e(p['maps'])}</a> · <a href="/pharmacy-hurghada">Self Care Pharmacy Hurghada</a></p>
+<p><a href="/pharmacy-el-gouna{sfx}">El Gouna</a> · <a href="/pharmacy-makadi-bay{sfx}">Makadi Bay</a> · <a href="/pharmacy-sahl-hasheesh{sfx}">Sahl Hasheesh</a> · <a href="/pharmacy-soma-bay{sfx}">Soma Bay</a></p>
 </main>
 <footer>Self Care Pharmacy · Hurghada, Egypt · +20 150 140 1776</footer>
 </body>
