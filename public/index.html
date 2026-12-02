@@ -16133,6 +16133,183 @@ function scTypoSearch(q){
 #scShareToast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1B2436;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99999}
 #scShareToast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<!-- promo-codes v1 (T, 2/12/2026): discount code in the basket (e.g. PREMIUM = 10% off products for one week).
+     The code is checked with the database (promo_check); the database re-checks every order (orders_promo_guard)
+     and fixes the total, so a faked discount never sticks. ?code=PREMIUM in a link fills and applies it. -->
+<style id="sc-promo-css">
+.sc-promo{margin:10px 0 4px}
+.sc-promo-open{background:none;border:0;padding:4px 0;color:#1A3058;font-weight:800;font-size:13.5px;text-decoration:underline;cursor:pointer}
+.sc-promo-row{display:none;gap:8px;margin-top:6px}
+.sc-promo.on .sc-promo-row{display:flex}
+.sc-promo.on .sc-promo-open{display:none}
+.sc-promo-row input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.5px}
+.sc-promo-row button{border:0;border-radius:12px;padding:0 16px;min-height:44px;font-weight:900;background:#1A3058;color:#fff;cursor:pointer}
+.sc-promo-row button.rm{background:#e5e7eb;color:#374151}
+.sc-promo-msg{font-size:12.5px;font-weight:700;margin-top:6px;min-height:0}
+.sc-promo-msg.ok{color:#15803d}.sc-promo-msg.bad{color:#b91c1c}
+.checkout-total-row.sc-promo-line span:last-child{color:#15803d;font-weight:900}
+</style>
+<script id="sc-promo-js">
+(function(){
+  var TX = {
+    open:{en:"Have a discount code?",cs:"Máte slevový kód?",sk:"Máte zľavový kód?",pl:"Masz kod rabatowy?",ru:"Есть промокод?",ua:"Є промокод?",de:"Haben Sie einen Rabattcode?",ar:"عندك كود خصم؟"},
+    ph:{en:"Discount code",cs:"Slevový kód",sk:"Zľavový kód",pl:"Kod rabatowy",ru:"Промокод",ua:"Промокод",de:"Rabattcode",ar:"كود الخصم"},
+    apply:{en:"Apply",cs:"Použít",sk:"Použiť",pl:"Użyj",ru:"Применить",ua:"Застосувати",de:"Einlösen",ar:"تطبيق"},
+    remove:{en:"Remove",cs:"Odebrat",sk:"Odobrať",pl:"Usuń",ru:"Убрать",ua:"Прибрати",de:"Entfernen",ar:"إزالة"},
+    ok:{en:"Code {c} applied: {p}% off products",cs:"Kód {c} použit: sleva {p}% na produkty",sk:"Kód {c} použitý: zľava {p}% na produkty",pl:"Kod {c} użyty: {p}% zniżki na produkty",ru:"Промокод {c} применён: скидка {p}% на товары",ua:"Промокод {c} застосовано: знижка {p}% на товари",de:"Code {c} eingelöst: {p}% Rabatt auf Produkte",ar:"تم تطبيق الكود {c}: خصم {p}% على المنتجات"},
+    not_found:{en:"This code doesn't exist",cs:"Tento kód neexistuje",sk:"Tento kód neexistuje",pl:"Taki kod nie istnieje",ru:"Такого промокода нет",ua:"Такого промокоду немає",de:"Diesen Code gibt es nicht",ar:"الكود ده مش موجود"},
+    inactive:{en:"This code is not active",cs:"Tento kód není aktivní",sk:"Tento kód nie je aktívny",pl:"Ten kod jest nieaktywny",ru:"Промокод не активен",ua:"Промокод не активний",de:"Dieser Code ist nicht aktiv",ar:"الكود ده مش شغال"},
+    not_started:{en:"This code is not active yet",cs:"Tento kód ještě neplatí",sk:"Tento kód ešte neplatí",pl:"Ten kod jeszcze nie działa",ru:"Промокод ещё не действует",ua:"Промокод ще не діє",de:"Dieser Code gilt noch nicht",ar:"الكود ده لسه مابدأش"},
+    expired:{en:"This code has expired",cs:"Platnost kódu vypršela",sk:"Platnosť kódu vypršala",pl:"Kod wygasł",ru:"Срок действия промокода истёк",ua:"Термін дії промокоду минув",de:"Dieser Code ist abgelaufen",ar:"الكود ده انتهى"},
+    used:{en:"This code was already used with this phone number",cs:"Kód už byl s tímto číslem použit",sk:"Kód už bol s týmto číslom použitý",pl:"Ten kod był już użyty z tym numerem",ru:"Промокод уже использован с этим номером",ua:"Промокод вже використано з цим номером",de:"Der Code wurde mit dieser Nummer schon benutzt",ar:"الكود ده اتستخدم قبل كده بالرقم ده"},
+    err:{en:"Couldn't check the code, please try again",cs:"Kód se nepodařilo ověřit, zkuste to znovu",sk:"Kód sa nepodarilo overiť, skúste znova",pl:"Nie udało się sprawdzić kodu, spróbuj ponownie",ru:"Не удалось проверить промокод, попробуйте ещё раз",ua:"Не вдалося перевірити промокод, спробуйте ще раз",de:"Code konnte nicht geprüft werden, bitte erneut versuchen",ar:"مقدرناش نتأكد من الكود، جرب تاني"},
+    line:{en:"Discount ({c} −{p}%)",cs:"Sleva ({c} −{p}%)",sk:"Zľava ({c} −{p}%)",pl:"Rabat ({c} −{p}%)",ru:"Скидка ({c} −{p}%)",ua:"Знижка ({c} −{p}%)",de:"Rabatt ({c} −{p}%)",ar:"خصم ({c} −{p}%)"}
+  };
+  function tx(k, v){ var s = (typeof scPick === "function" ? scPick(TX[k]) : TX[k].en) || TX[k].en; if(v) Object.keys(v).forEach(function(n){ s = s.split("{" + n + "}").join(v[n]); }); return s; }
+  var KEY = "scPromoV1";
+  window.SC_CODE = null;               // {code, pct, excluded:[names]} when applied and valid
+  try{ var sv = JSON.parse(sessionStorage.getItem(KEY) || "null"); if(sv && sv.code) window.SC_CODE = sv; }catch(e){}
+  var pendingFromUrl = null;
+  try{ var q = new URLSearchParams(location.search).get("code"); if(q && /^[A-Za-z0-9_-]{3,30}$/.test(q)) pendingFromUrl = q.toUpperCase(); }catch(e){}
+
+  function save(){ try{ if(window.SC_CODE) sessionStorage.setItem(KEY, JSON.stringify(window.SC_CODE)); else sessionStorage.removeItem(KEY); }catch(e){} }
+  function el(id){ return document.getElementById(id); }
+  function curPhone(){ try{ return (window.__pendingOrder && window.__pendingOrder.customer_phone) || ""; }catch(e){ return ""; } }
+
+  /* discount on products only (never delivery); excluded products don't count */
+  window.scPromoAmount = function(items){
+    var c = window.SC_CODE; if(!c || !c.pct) return 0;
+    var ex = (c.excluded || []).map(function(s){ return String(s).trim().toLowerCase(); });
+    var sum = 0;
+    (items || []).forEach(function(it){
+      var p = it.product || it, name = String(p.name || "").trim().toLowerCase();
+      if(ex.indexOf(name) >= 0) return;
+      var line = (it.total != null) ? Number(it.total) : (livePrice(p) * (Number(it.qty) || 1));
+      sum += Number(line) || 0;
+    });
+    return Math.round(sum * c.pct / 100);
+  };
+
+  async function check(code, phone){
+    var r = await fetch(SB_URL + "/rest/v1/rpc/promo_check", {method:"POST", headers:SB_HEADERS, body:JSON.stringify({p_code:code, p_phone:phone || null})});
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }
+  function setMsg(text, ok){ var m = el("scPromoMsg"); if(!m) return; m.textContent = text || ""; m.className = "sc-promo-msg" + (text ? (ok ? " ok" : " bad") : ""); }
+  function paint(){
+    var box = el("scPromo"); if(!box) return;
+    var c = window.SC_CODE, inp = el("scPromoInput"), btn = el("scPromoBtn");
+    if(el("scPromoOpen")) el("scPromoOpen").textContent = tx("open");
+    if(inp) inp.placeholder = tx("ph");
+    if(c){ box.classList.add("on"); if(inp){ inp.value = c.code; inp.disabled = true; } if(btn){ btn.textContent = tx("remove"); btn.className = "rm"; } setMsg(tx("ok", {c:c.code, p:c.pct}), true); }
+    else { if(inp) inp.disabled = false; if(btn){ btn.textContent = tx("apply"); btn.className = ""; } }
+  }
+  async function apply(code, quiet){
+    code = String(code || "").trim().toUpperCase();
+    if(!code) return;
+    var btn = el("scPromoBtn"); if(btn) btn.disabled = true;
+    try{
+      var s = await check(code, curPhone());
+      if(s && s.ok){ window.SC_CODE = {code:s.code, pct:Number(s.pct), excluded:s.excluded || []}; save(); paint(); }
+      else { window.SC_CODE = null; save(); paint(); if(!quiet || (s && s.reason === "used")) setMsg(tx((s && TX[s.reason]) ? s.reason : "not_found"), false); }
+    }catch(e){ if(!quiet) setMsg(tx("err"), false); }
+    if(btn) btn.disabled = false;
+    try{ renderCheckout(); }catch(e){}
+  }
+  window.scPromoToggle = function(){
+    if(window.SC_CODE){ window.SC_CODE = null; save(); var i = el("scPromoInput"); if(i){ i.value = ""; i.disabled = false; } setMsg(""); paint(); try{ renderCheckout(); }catch(e){} return; }
+    apply((el("scPromoInput") || {}).value);
+  };
+
+  function inject(){
+    if(el("scPromo")) return;
+    var foot = document.querySelector(".sc-co-foot"); if(!foot || !foot.parentNode) return;
+    var d = document.createElement("div");
+    d.className = "checkout-section sc-promo"; d.id = "scPromo";
+    d.innerHTML = '<button type="button" class="sc-promo-open" id="scPromoOpen"></button>' +
+      '<div class="sc-promo-row"><input id="scPromoInput" class="checkout-input" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+      '<button type="button" id="scPromoBtn"></button></div><div class="sc-promo-msg" id="scPromoMsg"></div>';
+    foot.parentNode.insertBefore(d, foot);
+    el("scPromoOpen").onclick = function(){ d.classList.add("on"); var i = el("scPromoInput"); if(i) i.focus(); };
+    el("scPromoBtn").onclick = window.scPromoToggle;
+    el("scPromoInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); window.scPromoToggle(); } });
+    paint();
+  }
+
+  /* ---- totals: wrap the existing functions (they are global, so every caller gets the discount) ---- */
+  if(typeof getOrderDetails === "function"){
+    var _god = getOrderDetails;
+    window.getOrderDetails = getOrderDetails = function(){
+      var d = _god.apply(this, arguments);
+      var disc = window.SC_CODE ? window.scPromoAmount(d.items) : 0;
+      d.promoCode = disc ? window.SC_CODE.code : null; d.promoPct = disc ? window.SC_CODE.pct : 0; d.promoDiscount = disc;
+      d.finalTotal = (Number(d.finalTotal) || 0) - disc;
+      return d;
+    };
+  }
+  if(typeof buildInvoiceText === "function"){
+    var _bit = buildInvoiceText;
+    window.buildInvoiceText = buildInvoiceText = function(){
+      var s = _bit.apply(this, arguments), d = getOrderDetails();
+      if(!d.promoDiscount) return s;
+      var line = "\n🏷️ Code " + d.promoCode + " (-" + d.promoPct + "%): -" + d.promoDiscount + " EGP";
+      var i = s.indexOf("\n━━━━━━━━━━\n💰");
+      return i >= 0 ? s.slice(0, i) + line + s.slice(i) : s + line;
+    };
+  }
+  if(typeof buildInvoiceHTML === "function"){
+    var _bih = buildInvoiceHTML;
+    window.buildInvoiceHTML = buildInvoiceHTML = function(){
+      var s = _bih.apply(this, arguments), d = getOrderDetails();
+      if(!d.promoDiscount) return s;
+      var row = '<div class="inv-row"><span>Discount code ' + d.promoCode + ' (-' + d.promoPct + '%)</span><span>-' + d.promoDiscount + ' EGP</span></div>';
+      return s.replace('<div class="inv-row inv-total">', row + '<div class="inv-row inv-total">');
+    };
+  }
+  var lastPhone = null, BASE = new WeakMap();
+  function wrapRender(){
+    if(typeof renderCheckout !== "function" || renderCheckout.__scPromo) return;
+    var _rc = renderCheckout;
+    var w = function(){
+      inject();
+      var r = _rc.apply(this, arguments);
+      try{
+        var po = window.__pendingOrder, d = getOrderDetails(), disc = d.promoDiscount || 0;
+        if(po){
+          /* fields go with the order only when a code is applied, so orders without a code are sent exactly as before */
+          if(disc){ po.promo_code = d.promoCode; po.promo_discount = disc; } else { delete po.promo_code; delete po.promo_discount; }
+          if(!BASE.has(po)) BASE.set(po, Number(po.total) || 0);   /* renderCheckout may be wrapped twice: subtract once */
+          po.total = BASE.get(po) - disc;
+          /* the phone decides "once per number": re-check quietly when it changes */
+          if(window.SC_CODE && po.customer_phone && po.customer_phone !== lastPhone){ lastPhone = po.customer_phone; apply(window.SC_CODE.code, true); }
+        }
+        var box = el("checkoutTotalBox");
+        if(box){
+          var old = box.querySelector(".sc-promo-line"); if(old) old.remove();
+          var fin = box.querySelector(".checkout-total-row.final");
+          if(disc && fin){
+            var row = document.createElement("div");
+            row.className = "checkout-total-row sc-promo-line";
+            row.innerHTML = "<span>" + tx("line", {c:d.promoCode, p:d.promoPct}) + "</span><span>-" + disc + " EGP • " + approxText(disc) + "</span>";
+            fin.parentNode.insertBefore(row, fin);
+            fin.innerHTML = "<span>" + T("total") + "</span><span>" + d.finalTotal + " EGP <small>" + approxText(d.finalTotal) + "</small></span>";
+            try{ scCoSum(d.itemCount, d.finalTotal); }catch(e){}
+          }
+        }
+      }catch(e){}
+      return r;
+    };
+    w.__scPromo = true;
+    window.renderCheckout = renderCheckout = w;
+  }
+  wrapRender();
+  setTimeout(wrapRender, 800);   /* other scripts wrap renderCheckout later; stay the outermost */
+  setTimeout(wrapRender, 2500);
+  function boot(){ inject(); paint(); if(pendingFromUrl && (!window.SC_CODE || window.SC_CODE.code !== pendingFromUrl)) apply(pendingFromUrl, true); }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+
 </body>
 </html>
 
