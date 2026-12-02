@@ -16133,7 +16133,8 @@ function scTypoSearch(q){
 #scShareToast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1B2436;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99999}
 #scShareToast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<!-- promo-codes v1 (T, 2/12/2026): discount code in the basket (e.g. PREMIUM = 10% off products for one week).
+<!-- promo-codes v2 (T, 2/12/2026): box shows only while a code runs and is not hidden in admin.
+     v1: discount code in the basket (e.g. PREMIUM = 10% off products for one week).
      The code is checked with the database (promo_check); the database re-checks every order (orders_promo_guard)
      and fixes the total, so a faked discount never sticks. ?code=PREMIUM in a link fills and applies it. -->
 <style id="sc-promo-css">
@@ -16221,8 +16222,18 @@ function scTypoSearch(q){
     apply((el("scPromoInput") || {}).value);
   };
 
+  /* the box shows only when a code is running now and T hasn't hidden it from the admin */
+  var FIELD_ON = false;
+  async function checkField(){
+    try{
+      var r = await fetch(SB_URL + "/rest/v1/rpc/promo_field_visible", {method:"POST", headers:SB_HEADERS, body:"{}"});
+      FIELD_ON = r.ok && (await r.json()) === true;
+    }catch(e){ FIELD_ON = false; }
+    if(!FIELD_ON){ var b = el("scPromo"); if(b) b.remove(); if(window.SC_CODE){ window.SC_CODE = null; save(); try{ renderCheckout(); }catch(e){} } }
+    return FIELD_ON;
+  }
   function inject(){
-    if(el("scPromo")) return;
+    if(!FIELD_ON || el("scPromo")) return;
     var foot = document.querySelector(".sc-co-foot"); if(!foot || !foot.parentNode) return;
     var d = document.createElement("div");
     d.className = "checkout-section sc-promo"; d.id = "scPromo";
@@ -16305,7 +16316,11 @@ function scTypoSearch(q){
   wrapRender();
   setTimeout(wrapRender, 800);   /* other scripts wrap renderCheckout later; stay the outermost */
   setTimeout(wrapRender, 2500);
-  function boot(){ inject(); paint(); if(pendingFromUrl && (!window.SC_CODE || window.SC_CODE.code !== pendingFromUrl)) apply(pendingFromUrl, true); }
+  async function boot(){
+    if(!(await checkField())) return;
+    inject(); paint();
+    if(pendingFromUrl && (!window.SC_CODE || window.SC_CODE.code !== pendingFromUrl)) apply(pendingFromUrl, true);
+  }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
