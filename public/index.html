@@ -11463,7 +11463,12 @@ function installFastScrollLoader(){
   let waiting = false;
   window.addEventListener("scroll", function(){
     if(waiting || fastGridIsKit || fastGridRendered >= fastGridTotal) return;
-    if((window.innerHeight + window.scrollY) < (document.body.offsetHeight - 720)) return;
+    /* 2/12 (T): load the next cards when the END OF THE GRID comes near, not the end of the page —
+       the boxes under the grid (how to order, FAQ) are tall, so the old check fired too late and
+       the "Show more" button sat on screen. */
+    var __g = document.getElementById("grid");
+    var __gb = __g ? __g.getBoundingClientRect().bottom : 0;
+    if(!__g || __gb - window.innerHeight > 1100) return;
     waiting = true;
     requestAnimationFrame(function(){
       waiting = false;
