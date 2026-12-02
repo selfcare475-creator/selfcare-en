@@ -6,7 +6,7 @@
 - Second branch: Sherry Street, behind Sherry Hotel, Hurghada
 - Opening hours: every day 10:00–02:00. Hotel delivery: every day 12:00–23:00, to the hotel reception or gate.
 - Delivery areas: Hurghada, El Gouna, Sahl Hasheesh, Makadi Bay, Soma Bay (Marsa Alam next day)
-- Free delivery to 57 selected hotels; other hotels see the fee before ordering. Minimum order 500 EGP.
+- Free delivery to 57 of the 231 listed hotels; other hotels see the fee before ordering. Minimum order 500 EGP.
 - Payment on delivery: cash (EGP, EUR, USD) or card. No prepayment.
 - Prices shown in the visitor's currency (GBP, EUR, CZK, USD).
 - Order online: https://selfcare-en.com/ (Czech: ?lang=cs, Polish: ?lang=pl, German: ?lang=de, Russian: ?lang=ru, Ukrainian: ?lang=uk)
@@ -15,4 +15,5 @@
 ## Pages
 - [About Self Care Pharmacy (all languages)](https://selfcare-en.com/pharmacy-hurghada)
 - [Online shop](https://selfcare-en.com/)
+- [FAQ – pharmacy delivery to your hotel in Hurghada](https://selfcare-en.com/faq) (also [Deutsch](https://selfcare-en.com/faq-de), [Русский](https://selfcare-en.com/faq-ru), [Čeština](https://selfcare-en.com/faq-cs), [Polski](https://selfcare-en.com/faq-pl))
 - [Contact](https://selfcare-en.com/contact)
