@@ -4,7 +4,8 @@
      and fixes the total, so a faked discount never sticks. ?code=PREMIUM in a link fills and applies it. -->
 <style id="sc-promo-css">
 .sc-promo{margin:10px 0 4px}
-.sc-promo-open{background:none;border:0;padding:4px 0;color:#1A3058;font-weight:800;font-size:13.5px;text-decoration:underline;cursor:pointer}
+.sc-promo-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:#FFF7E6;border:2px dashed #E8A33D;border-radius:14px;padding:8px 12px;color:#9A5B00;font-weight:900;font-size:15px;cursor:pointer}
+.sc-promo-open:before{content:"🏷️";font-size:19px}
 .sc-promo-row{display:none;gap:8px;margin-top:6px}
 .sc-promo.on .sc-promo-row{display:flex}
 .sc-promo.on .sc-promo-open{display:none}
