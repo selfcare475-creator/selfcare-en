@@ -16489,6 +16489,7 @@ function scTypoSearch(q){
 #modalOverlay #mActive,#modalOverlay #mDesc,#modalOverlay #mUseFor{display:none!important}
 #modalOverlay #mName,#modalOverlay .modal-price-row{display:none!important}
 #scInfo{margin-top:4px!important}
+#scInfo .si-desc .si-v{font-size:13.5px;font-weight:500;color:#4b5668;line-height:1.5}
 #scInfo .si-name .si-v{font-size:18px;font-weight:900;color:#111b2e}
 #scInfo .si-price .si-v b{font-size:20px;font-weight:900;color:#1f3151}
 #scInfo .si-price .si-v span{font-size:13px;font-weight:700;color:#8a95a6;margin-inline-start:6px}
@@ -16542,7 +16543,7 @@ function scTypoSearch(q){
       build();
       var d = document.getElementById("mDesc"), u = document.getElementById("mUseFor");
       /* 3/12 (T): name, then one tidy box: active ingredient + used for; description under it only if it adds something */
-      var LB = {en:["Active ingredient","Used for","Product","Price"],cs:["Účinná látka","Použití","Přípravek","Cena"],sk:["Účinná látka","Použitie","Produkt","Cena"],pl:["Substancja czynna","Zastosowanie","Produkt","Cena"],ru:["Действующее вещество","Применение","Товар","Цена"],ua:["Діюча речовина","Застосування","Товар","Ціна"],de:["Wirkstoff","Anwendung","Produkt","Preis"]}[lang()] ;
+      var LB = {en:["Active ingredient","Used for","Product","Price","About"],cs:["Účinná látka","Použití","Přípravek","Cena","O přípravku"],sk:["Účinná látka","Použitie","Produkt","Cena","O produkte"],pl:["Substancja czynna","Zastosowanie","Produkt","Cena","Opis"],ru:["Действующее вещество","Применение","Товар","Цена","Описание"],ua:["Діюча речовина","Застосування","Товар","Ціна","Опис"],de:["Wirkstoff","Anwendung","Produkt","Preis","Beschreibung"]}[lang()] ;
       var A = document.getElementById("mActive"), nm = document.getElementById("mName");
       var act = A ? A.textContent.trim() : "", use0 = u ? u.textContent.trim() : "", desc0 = d ? d.textContent.trim() : "";
       var nz0 = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
@@ -16553,10 +16554,11 @@ function scTypoSearch(q){
       box.innerHTML = '<div class="si-row si-name"><div class="si-k">' + LB[2] + '</div><div class="si-v">' + esc0(nm.textContent.trim()) + '</div></div>'
         + (act ? '<div class="si-row"><div class="si-k">' + LB[0] + '</div><div class="si-v">' + esc0(act) + '</div></div>' : '')
         + (useTxt ? '<div class="si-row"><div class="si-k">' + LB[1] + '</div><div class="si-v">' + esc0(useTxt.replace(/\.$/, "")) + '</div></div>' : '')
+        + (showDesc ? '<div class="si-row si-desc"><div class="si-k">' + LB[4] + '</div><div class="si-v">' + esc0(desc0) + '</div></div>' : '')
         + '<div class="si-row si-price"><div class="si-k">' + LB[3] + '</div><div class="si-v"><b>' + esc0(pE ? pE.textContent.trim() : "") + '</b> <span>' + esc0(pG ? pG.textContent.trim() : "") + '</span></div></div>';
       box.style.display = box.innerHTML ? "" : "none";
       var dp = document.getElementById("scDesc"); if(!dp){ dp = document.createElement("div"); dp.id = "scDesc"; box.insertAdjacentElement("afterend", dp); }
-      dp.textContent = showDesc ? desc0 : ""; dp.style.display = showDesc ? "" : "none";
+      dp.textContent = ""; dp.style.display = "none"; /* description now lives inside the table */
       var b = document.querySelector("#modalOverlay .modal"); if(b) b.scrollTop = 0;
       setLabel();
     }catch(e){}
