@@ -1,4 +1,6 @@
-<!-- promo-codes v2 (T, 2/12/2026): box shows only while a code runs and is not hidden in admin.
+<!-- promo-codes v3 (T, 3/12/2026): Premium cards PRM-XXXXXX from the WhatsApp QR — one use for anybody, 30 days,
+     shown from the first second: welcome pop, gold bar, struck prices + -10% on every product, savings in the basket.
+     v2 (T, 2/12/2026): box shows only while a code runs and is not hidden in admin.
      v1: discount code in the basket (e.g. PREMIUM = 10% off products for one week).
      The code is checked with the database (promo_check); the database re-checks every order (orders_promo_guard)
      and fixes the total, so a faked discount never sticks. ?code=PREMIUM in a link fills and applies it. -->
@@ -15,6 +17,26 @@
 .sc-promo-msg{font-size:12.5px;font-weight:700;margin-top:6px;min-height:0}
 .sc-promo-msg.ok{color:#15803d}.sc-promo-msg.bad{color:#b91c1c}
 .checkout-total-row.sc-promo-line span:last-child{color:#15803d;font-weight:900}
+.card{position:relative}
+.sc-pc-was{font-size:12px;color:#9ca3af;text-decoration:line-through;font-weight:700;line-height:1.1}
+.card-price .egp.sc-pc-now,#mPrice .egp.sc-pc-now{color:#A8780F !important}
+.sc-pc-badge{display:inline-block;background:linear-gradient(135deg,#E9C46A,#B8862B);color:#1b1305;font-weight:900;font-size:11.5px;border-radius:999px;padding:3px 8px;box-shadow:0 4px 12px rgba(168,120,15,.35)}
+.card .sc-pc-badge{position:absolute;top:9px;right:9px;z-index:3}
+#mPrice .sc-pc-badge{margin-top:4px}
+.sc-pc-bar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;background:linear-gradient(90deg,#14110a,#3a2c10 50%,#14110a);color:#F3D27A;font-weight:900;font-size:13.5px;letter-spacing:.3px;text-align:center;border-bottom:1px solid #6b5420}
+.sc-pc-bar b{color:#fff}
+.sc-pc-bar.off{background:#e5e7eb;color:#4b5563;border-bottom-color:#d1d5db}
+.sc-pc-pop{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(8,6,3,.62);backdrop-filter:blur(3px);animation:scPcIn .25s ease}
+.sc-pc-pop>div{width:min(88vw,360px);border-radius:24px;padding:26px 22px 22px;text-align:center;background:radial-gradient(circle at 30% 20%,#3d2e10,#0f0d09 70%);border:2px solid #C9A04A;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#F5E6C0}
+.sc-pc-pop .big{font-size:64px;font-weight:900;line-height:1;background:linear-gradient(180deg,#FBE7A6,#C9962E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-pc-pop .t{font-size:20px;font-weight:900;margin:10px 0 6px;color:#fff}
+.sc-pc-pop .s{font-size:14px;font-weight:700;opacity:.92}
+.sc-pc-pop .x{font-size:12px;opacity:.7;margin-top:6px}
+.sc-pc-pop button{margin-top:16px;border:0;border-radius:14px;padding:12px 26px;font-weight:900;font-size:15px;background:linear-gradient(135deg,#F3D27A,#B8862B);color:#1b1305;cursor:pointer}
+@keyframes scPcIn{from{opacity:0}to{opacity:1}}
+.cart-row.sc-pc-row .cart-row-val{color:#15803d;font-weight:900}
+.cart-row.sc-pc-save{background:#FFF7E6;border-radius:10px;padding:6px 8px;margin-top:4px}
+.cart-row.sc-pc-save .cart-row-label,.cart-row.sc-pc-save .cart-row-val{color:#9A5B00;font-weight:900}
 </style>
 <script id="sc-promo-js">
 (function(){
@@ -30,6 +52,15 @@
     expired:{en:"This code has expired",cs:"Platnost kódu vypršela",sk:"Platnosť kódu vypršala",pl:"Kod wygasł",ru:"Срок действия промокода истёк",ua:"Термін дії промокоду минув",de:"Dieser Code ist abgelaufen",ar:"الكود ده انتهى"},
     used:{en:"This code was already used with this phone number",cs:"Kód už byl s tímto číslem použit",sk:"Kód už bol s týmto číslom použitý",pl:"Ten kod był już użyty z tym numerem",ru:"Промокод уже использован с этим номером",ua:"Промокод вже використано з цим номером",de:"Der Code wurde mit dieser Nummer schon benutzt",ar:"الكود ده اتستخدم قبل كده بالرقم ده"},
     err:{en:"Couldn't check the code, please try again",cs:"Kód se nepodařilo ověřit, zkuste to znovu",sk:"Kód sa nepodarilo overiť, skúste znova",pl:"Nie udało się sprawdzić kodu, spróbuj ponownie",ru:"Не удалось проверить промокод, попробуйте ещё раз",ua:"Не вдалося перевірити промокод, спробуйте ще раз",de:"Code konnte nicht geprüft werden, bitte erneut versuchen",ar:"مقدرناش نتأكد من الكود، جرب تاني"},
+    card_used:{en:"This Premium offer has already been used",cs:"Tato Premium nabídka už byla použita",sk:"Táto Premium ponuka už bola použitá",pl:"Ta oferta Premium została już wykorzystana",ru:"Это предложение Premium уже использовано",ua:"Цю пропозицію Premium вже використано",de:"Dieses Premium-Angebot wurde bereits genutzt",ar:"عرض البريميم ده اتستخدم قبل كده"},
+    card_expired:{en:"This Premium card has expired",cs:"Platnost této Premium karty vypršela",sk:"Platnosť tejto Premium karty vypršala",pl:"Ta karta Premium wygasła",ru:"Срок действия этой карты Premium истёк",ua:"Термін дії цієї картки Premium минув",de:"Diese Premium-Karte ist abgelaufen",ar:"كارت البريميم ده انتهت صلاحيته"},
+    bar:{en:"🏷️ PREMIUM <b>{p}% OFF</b> · applied to your order",cs:"🏷️ PREMIUM <b>SLEVA {p}%</b> · uplatněna na vaši objednávku",sk:"🏷️ PREMIUM <b>ZĽAVA {p}%</b> · uplatnená na vašu objednávku",pl:"🏷️ PREMIUM <b>−{p}%</b> · naliczony do zamówienia",ru:"🏷️ PREMIUM <b>СКИДКА {p}%</b> · уже в вашем заказе",ua:"🏷️ PREMIUM <b>ЗНИЖКА {p}%</b> · вже у вашому замовленні",de:"🏷️ PREMIUM <b>{p}% RABATT</b> · auf Ihre Bestellung angewendet",ar:"🏷️ بريميم <b>خصم {p}%</b> · متطبق على طلبك"},
+    pop_t:{en:"Welcome to Premium ✨",cs:"Vítejte v Premium ✨",sk:"Vitajte v Premium ✨",pl:"Witamy w Premium ✨",ru:"Добро пожаловать в Premium ✨",ua:"Ласкаво просимо до Premium ✨",de:"Willkommen bei Premium ✨",ar:"أهلًا بيك في البريميم ✨"},
+    pop_s:{en:"Your {p}% discount is ON — the prices you see already include it",cs:"Vaše sleva {p}% je aktivní — ceny, které vidíte, ji už obsahují",sk:"Vaša zľava {p}% je aktívna — ceny, ktoré vidíte, ju už obsahujú",pl:"Twój rabat {p}% jest aktywny — widoczne ceny już go uwzględniają",ru:"Ваша скидка {p}% включена — цены на сайте уже со скидкой",ua:"Ваша знижка {p}% активна — ціни на сайті вже зі знижкою",de:"Ihr {p}% Rabatt ist aktiv — die angezeigten Preise enthalten ihn bereits",ar:"خصم {p}% بتاعك شغال، والأسعار اللي قدامك محسوب فيها الخصم"},
+    pop_x:{en:"One-time use · weight-loss products not included",cs:"Jednorázové použití · netýká se produktů na hubnutí",sk:"Jednorazové použitie · netýka sa produktov na chudnutie",pl:"Jednorazowo · nie dotyczy produktów na odchudzanie",ru:"Один раз · кроме товаров для похудения",ua:"Один раз · крім товарів для схуднення",de:"Einmalig · ausgenommen Abnehmprodukte",ar:"مرة واحدة · مش شامل منتجات التخسيس"},
+    pop_b:{en:"Start shopping",cs:"Nakupovat",sk:"Nakupovať",pl:"Zacznij zakupy",ru:"За покупками",ua:"До покупок",de:"Jetzt einkaufen",ar:"ابدأ التسوق"},
+    cart_line:{en:"Premium discount (−{p}%)",cs:"Premium sleva (−{p}%)",sk:"Premium zľava (−{p}%)",pl:"Rabat Premium (−{p}%)",ru:"Скидка Premium (−{p}%)",ua:"Знижка Premium (−{p}%)",de:"Premium-Rabatt (−{p}%)",ar:"خصم البريميم (−{p}%)"},
+    save:{en:"You save {n} EGP 🎉",cs:"Ušetříte {n} EGP 🎉",sk:"Ušetríte {n} EGP 🎉",pl:"Oszczędzasz {n} EGP 🎉",ru:"Вы экономите {n} EGP 🎉",ua:"Ви заощаджуєте {n} EGP 🎉",de:"Sie sparen {n} EGP 🎉",ar:"إنت وفّرت {n} جنيه 🎉"},
     line:{en:"Discount ({c} −{p}%)",cs:"Sleva ({c} −{p}%)",sk:"Zľava ({c} −{p}%)",pl:"Rabat ({c} −{p}%)",ru:"Скидка ({c} −{p}%)",ua:"Знижка ({c} −{p}%)",de:"Rabatt ({c} −{p}%)",ar:"خصم ({c} −{p}%)"}
   };
   function tx(k, v){ var s = (typeof scPick === "function" ? scPick(TX[k]) : TX[k].en) || TX[k].en; if(v) Object.keys(v).forEach(function(n){ s = s.split("{" + n + "}").join(v[n]); }); return s; }
@@ -77,14 +108,18 @@
     var btn = el("scPromoBtn"); if(btn) btn.disabled = true;
     try{
       var s = await check(code, curPhone());
-      if(s && s.ok){ window.SC_CODE = {code:s.code, pct:Number(s.pct), excluded:s.excluded || []}; save(); paint(); }
-      else { window.SC_CODE = null; save(); paint(); if(!quiet || (s && s.reason === "used")) setMsg(tx((s && TX[s.reason]) ? s.reason : "not_found"), false); }
+      if(s && s.ok){ window.SC_CODE = {code:s.code, pct:Number(s.pct), excluded:s.excluded || [], card:!!s.card}; save(); paint(); cardUI(true); }
+      else {
+        window.SC_CODE = null; save(); paint();
+        if(s && s.card){ cardUI(false, s.reason); setMsg(tx(s.reason === "expired" ? "card_expired" : "card_used"), false); }
+        else if(!quiet || (s && s.reason === "used")) setMsg(tx((s && TX[s.reason]) ? s.reason : "not_found"), false);
+      }
     }catch(e){ if(!quiet) setMsg(tx("err"), false); }
     if(btn) btn.disabled = false;
     try{ renderCheckout(); }catch(e){}
   }
   window.scPromoToggle = function(){
-    if(window.SC_CODE){ window.SC_CODE = null; save(); var i = el("scPromoInput"); if(i){ i.value = ""; i.disabled = false; } setMsg(""); paint(); try{ renderCheckout(); }catch(e){} return; }
+    if(window.SC_CODE){ window.SC_CODE = null; save(); var i = el("scPromoInput"); if(i){ i.value = ""; i.disabled = false; } setMsg(""); paint(); cardUI(null); try{ renderCheckout(); }catch(e){} return; }
     apply((el("scPromoInput") || {}).value);
   };
 
@@ -95,6 +130,7 @@
       var r = await fetch(SB_URL + "/rest/v1/rpc/promo_field_visible", {method:"POST", headers:SB_HEADERS, body:"{}"});
       FIELD_ON = r.ok && (await r.json()) === true;
     }catch(e){ FIELD_ON = false; }
+    if((window.SC_CODE && window.SC_CODE.card) || isCard(pendingFromUrl)) FIELD_ON = true;
     if(!FIELD_ON){ var b = el("scPromo"); if(b) b.remove(); if(window.SC_CODE){ window.SC_CODE = null; save(); try{ renderCheckout(); }catch(e){} } }
     return FIELD_ON;
   }
@@ -111,6 +147,70 @@
     el("scPromoBtn").onclick = window.scPromoToggle;
     el("scPromoInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); window.scPromoToggle(); } });
     paint();
+  }
+
+  /* ---------- Premium card (PRM-XXXXXX): visible from the first second ---------- */
+  function isCard(c){ return /^PRM-[A-Z0-9]{6}$/.test(String(c || "").toUpperCase()); }
+  function cardOn(){ return !!(window.SC_CODE && window.SC_CODE.card); }
+  function exSet(){ return (window.SC_CODE && window.SC_CODE.excluded || []).map(function(x){ return String(x).trim().toLowerCase(); }); }
+  function refreshAll(){ try{ renderGrid(); }catch(e){} try{ renderCart(); }catch(e){} try{ var o = el("checkoutOverlay"); if(o && o.classList.contains("show")) renderCheckout(); }catch(e){} }
+  function bar(html, off){
+    var b = el("scPcBar");
+    if(html == null){ if(b) b.remove(); return; }
+    if(!b){ b = document.createElement("div"); b.id = "scPcBar"; var h = document.querySelector("header"); if(h && h.parentNode) h.parentNode.insertBefore(b, h.nextSibling); else document.body.insertBefore(b, document.body.firstChild); }
+    b.className = "sc-pc-bar" + (off ? " off" : ""); b.innerHTML = html;
+    /* sit just under the sticky header instead of over it */
+    try{ var hh = document.querySelector("header"), cs = hh && getComputedStyle(hh); b.style.top = (cs && (cs.position === "sticky" || cs.position === "fixed")) ? hh.offsetHeight + "px" : "0px"; }catch(e){}
+  }
+  function pop(p){
+    var k = "scPcPop_" + window.SC_CODE.code; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); }catch(e){}
+    var d = document.createElement("div"); d.className = "sc-pc-pop";
+    d.innerHTML = '<div><div class="big">-' + p + '%</div><div class="t">' + tx("pop_t") + '</div><div class="s">' + tx("pop_s", {p:p}) +
+      '</div><div class="x">' + tx("pop_x") + '</div><button type="button">' + tx("pop_b") + '</button></div>';
+    var close = function(){ if(d.parentNode) d.remove(); };
+    d.onclick = function(e){ if(e.target === d || e.target.tagName === "BUTTON") close(); };
+    document.body.appendChild(d); setTimeout(close, 6000);
+  }
+  /* on = true (valid card) / false (used or expired card) / null (no card) */
+  function cardUI(on, reason){
+    if(on === true && cardOn()){ bar(tx("bar", {p:window.SC_CODE.pct})); pop(window.SC_CODE.pct); }
+    else if(on === false){ bar(tx(reason === "expired" ? "card_expired" : "card_used"), true); }
+    else bar(null);
+    refreshAll();
+  }
+  /* product cards + product window: old price struck, new price in gold, -10% badge (weight-loss excluded) */
+  var LAST_P = null;
+  if(typeof livePrice === "function"){
+    var _lp = livePrice;
+    window.livePrice = livePrice = function(p){ LAST_P = p; return _lp(p); };
+    if(typeof priceHTML === "function"){
+      var _ph = priceHTML;
+      window.priceHTML = priceHTML = function(egp){
+        var p = LAST_P, c = window.SC_CODE;
+        if(cardOn() && p && Number(egp) > 0 && Number(egp) === Number(_lp(p)) && exSet().indexOf(String(p.name || "").trim().toLowerCase()) < 0){
+          var now = Math.round(Number(egp) * (100 - c.pct) / 100);
+          return '<div class="sc-pc-was">' + egp + ' EGP</div><div class="egp sc-pc-now">' + now + ' EGP</div><div class="gbp">' + approxText(now) + '</div><span class="sc-pc-badge">-' + c.pct + '%</span>';
+        }
+        return _ph(egp);
+      };
+    }
+  }
+  /* basket: discount line + "You save" */
+  if(typeof renderCart === "function"){
+    var _rcart = renderCart;
+    window.renderCart = renderCart = function(){
+      var r = _rcart.apply(this, arguments);
+      try{
+        var box = el("cartSummary"); if(!box || !cardOn()) return r;
+        var items = Object.keys(cart).filter(function(k){ return cart[k] > 0; }).map(function(k){ var p = products[parseInt(k)]; return {product:p, qty:cart[k]}; });
+        var disc = window.scPromoAmount(items); if(!disc) return r;
+        var tot = 0; items.forEach(function(it){ tot += livePrice(it.product) * it.qty; });
+        box.insertAdjacentHTML("beforeend",
+          '<div class="cart-row sc-pc-row"><span class="cart-row-label">' + tx("cart_line", {p:window.SC_CODE.pct}) + '</span><span class="cart-row-val">-' + disc + ' EGP</span></div>' +
+          '<div class="cart-row sc-pc-save"><span class="cart-row-label">' + tx("save", {n:disc}) + '</span><span class="cart-row-val">' + (tot - disc) + ' EGP • ' + approxText(tot - disc) + '</span></div>');
+      }catch(e){}
+      return r;
+    };
   }
 
   /* ---- totals: wrap the existing functions (they are global, so every caller gets the discount) ---- */
@@ -186,6 +286,7 @@
     if(!(await checkField())) return;
     inject(); paint();
     if(pendingFromUrl && (!window.SC_CODE || window.SC_CODE.code !== pendingFromUrl)) apply(pendingFromUrl, true);
+    else if(cardOn()){ bar(tx("bar", {p:window.SC_CODE.pct})); refreshAll(); apply(window.SC_CODE.code, true); }
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
