@@ -16552,10 +16552,11 @@ function scTypoSearch(q){
       var pv = document.getElementById("mPrice"), pE = pv && pv.querySelector(".egp"), pG = pv && pv.querySelector(".gbp");
       var esc0 = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
       box.innerHTML = '<div class="si-row si-name"><div class="si-k">' + LB[2] + '</div><div class="si-v">' + esc0(nm.textContent.trim()) + '</div></div>'
+        + '<div class="si-row si-price"><div class="si-k">' + LB[3] + '</div><div class="si-v"><b>' + esc0(pE ? pE.textContent.trim() : "") + '</b> <span>' + esc0(pG ? pG.textContent.trim() : "") + '</span></div></div>'
         + (act ? '<div class="si-row"><div class="si-k">' + LB[0] + '</div><div class="si-v">' + esc0(act) + '</div></div>' : '')
         + (useTxt ? '<div class="si-row"><div class="si-k">' + LB[1] + '</div><div class="si-v">' + esc0(useTxt.replace(/\.$/, "")) + '</div></div>' : '')
         + (showDesc ? '<div class="si-row si-desc"><div class="si-k">' + LB[4] + '</div><div class="si-v">' + esc0(desc0) + '</div></div>' : '')
-        + '<div class="si-row si-price"><div class="si-k">' + LB[3] + '</div><div class="si-v"><b>' + esc0(pE ? pE.textContent.trim() : "") + '</b> <span>' + esc0(pG ? pG.textContent.trim() : "") + '</span></div></div>';
+;
       box.style.display = box.innerHTML ? "" : "none";
       var dp = document.getElementById("scDesc"); if(!dp){ dp = document.createElement("div"); dp.id = "scDesc"; box.insertAdjacentElement("afterend", dp); }
       dp.textContent = ""; dp.style.display = "none"; /* description now lives inside the table */
