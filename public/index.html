@@ -15621,7 +15621,8 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
     ov.setAttribute("dir", L() === "ar" ? "rtl" : "ltr");
     ov.innerHTML = '<div class="sc-hc" role="dialog"><div class="sc-hc-h"><b>🏨 ' + esc(t.mt) + '</b><button class="sc-hc-x" type="button" aria-label="close">✕</button></div><div class="sc-hc-body">'
       + '<div class="sc-hc-note">ℹ️ ' + esc(t.note) + '</div><input class="sc-hc-in" type="search" autocomplete="off" placeholder="' + esc(t.ph) + '"><div class="sc-hc-res"></div>'
-      + '<div class="sc-hc-lt"></div><div class="sc-hc-list"></div></div></div>';
+      + '<div class="sc-hc-lt"></div><div class="sc-hc-list"></div>'
+      + '<a class="sc-hc-all" href="/hotels" target="_blank" rel="noopener">' + esc(({en:"All hotels & delivery prices",cs:"Všechny hotely a ceny doručení",sk:"Všetky hotely a ceny doručenia",pl:"Wszystkie hotele i ceny dostawy",ru:"Все отели и цены доставки",ua:"Усі готелі та ціни доставки",de:"Alle Hotels & Lieferpreise"})[(typeof displayLanguage !== "undefined" && displayLanguage) || "en"] || "All hotels & delivery prices") + ' ›</a></div></div>';
     ov.classList.add("on"); document.body.style.overflow = "hidden";
     if(!pushed){ try{ history.pushState({schc:1}, ""); pushed = true; }catch(e){} }
     var inp = ov.querySelector(".sc-hc-in");
@@ -16567,6 +16568,7 @@ function scTypoSearch(q){
   };
 })();
 </script>
+<style id="sc-hc-all-css">.sc-hc-all{display:block;text-align:center;margin:12px 0 4px;font-size:13.5px;font-weight:700;color:#1F3151;text-decoration:underline;text-underline-offset:3px}</style>
 </body>
 </html>
 
