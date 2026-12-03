@@ -16487,6 +16487,12 @@ function scTypoSearch(q){
 #scInfo .si-k{font-size:12px;font-weight:700;color:#7a8799;margin-bottom:2px}
 #scInfo .si-v{font-size:15px;font-weight:800;color:#1f3151;line-height:1.35;word-break:break-word}
 #modalOverlay #mActive,#modalOverlay #mDesc,#modalOverlay #mUseFor{display:none!important}
+#modalOverlay #mName,#modalOverlay .modal-price-row{display:none!important}
+#scInfo{margin-top:4px!important}
+#scInfo .si-name .si-v{font-size:18px;font-weight:900;color:#111b2e}
+#scInfo .si-price .si-v b{font-size:20px;font-weight:900;color:#1f3151}
+#scInfo .si-price .si-v span{font-size:13px;font-weight:700;color:#8a95a6;margin-inline-start:6px}
+
 #scDesc{font-size:14px;line-height:1.5;color:#5b6678;margin:0 0 12px}
 #modalOverlay .modal-name{margin-bottom:0!important}
 #modalOverlay .modal-price-row{margin:4px 0 0!important}
@@ -16536,16 +16542,18 @@ function scTypoSearch(q){
       build();
       var d = document.getElementById("mDesc"), u = document.getElementById("mUseFor");
       /* 3/12 (T): name, then one tidy box: active ingredient + used for; description under it only if it adds something */
-      var LB = {en:["Active ingredient","Used for"],cs:["Účinná látka","Použití"],sk:["Účinná látka","Použitie"],pl:["Substancja czynna","Zastosowanie"],ru:["Действующее вещество","Применение"],ua:["Діюча речовина","Застосування"],de:["Wirkstoff","Anwendung"]}[lang()] ;
+      var LB = {en:["Active ingredient","Used for","Product","Price"],cs:["Účinná látka","Použití","Přípravek","Cena"],sk:["Účinná látka","Použitie","Produkt","Cena"],pl:["Substancja czynna","Zastosowanie","Produkt","Cena"],ru:["Действующее вещество","Применение","Товар","Цена"],ua:["Діюча речовина","Застосування","Товар","Ціна"],de:["Wirkstoff","Anwendung","Produkt","Preis"]}[lang()] ;
       var A = document.getElementById("mActive"), nm = document.getElementById("mName");
       var act = A ? A.textContent.trim() : "", use0 = u ? u.textContent.trim() : "", desc0 = d ? d.textContent.trim() : "";
       var nz0 = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
       var useTxt = use0 || desc0, showDesc = desc0 && use0 && nz0(desc0) !== nz0(use0) && nz0(desc0).indexOf(nz0(use0)) !== 0;
-      var pr0 = document.querySelector("#modalOverlay .modal-price-row"); if(pr0 && nm.nextElementSibling !== pr0) nm.insertAdjacentElement("afterend", pr0); /* price right under the name */
-      var box = document.getElementById("scInfo"); if(!box){ box = document.createElement("div"); box.id = "scInfo"; pr0.insertAdjacentElement("afterend", box); }
+      var box = document.getElementById("scInfo"); if(!box){ box = document.createElement("div"); box.id = "scInfo"; nm.insertAdjacentElement("afterend", box); }
+      var pv = document.getElementById("mPrice"), pE = pv && pv.querySelector(".egp"), pG = pv && pv.querySelector(".gbp");
       var esc0 = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
-      box.innerHTML = (act ? '<div class="si-row"><div class="si-k">' + LB[0] + '</div><div class="si-v">' + esc0(act) + '</div></div>' : '')
-        + (useTxt ? '<div class="si-row"><div class="si-k">' + LB[1] + '</div><div class="si-v">' + esc0(useTxt.replace(/\.$/, "")) + '</div></div>' : '');
+      box.innerHTML = '<div class="si-row si-name"><div class="si-k">' + LB[2] + '</div><div class="si-v">' + esc0(nm.textContent.trim()) + '</div></div>'
+        + (act ? '<div class="si-row"><div class="si-k">' + LB[0] + '</div><div class="si-v">' + esc0(act) + '</div></div>' : '')
+        + (useTxt ? '<div class="si-row"><div class="si-k">' + LB[1] + '</div><div class="si-v">' + esc0(useTxt.replace(/\.$/, "")) + '</div></div>' : '')
+        + '<div class="si-row si-price"><div class="si-k">' + LB[3] + '</div><div class="si-v"><b>' + esc0(pE ? pE.textContent.trim() : "") + '</b> <span>' + esc0(pG ? pG.textContent.trim() : "") + '</span></div></div>';
       box.style.display = box.innerHTML ? "" : "none";
       var dp = document.getElementById("scDesc"); if(!dp){ dp = document.createElement("div"); dp.id = "scDesc"; box.insertAdjacentElement("afterend", dp); }
       dp.textContent = showDesc ? desc0 : ""; dp.style.display = showDesc ? "" : "none";
