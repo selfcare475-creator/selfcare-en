@@ -15070,12 +15070,29 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
       a = "google/cpc";
     } else if(q.get("fbclid")){
       a = "facebook/click";
+    } else {
+      /* 3/12 (T): no ad tags -> name the site the visitor came from (google search, bing, chatgpt, facebook link...) */
+      var r = ""; try{ r = new URL(document.referrer).hostname.toLowerCase(); }catch(e){}
+      if(r && !/(^|\.)selfcare-(en|cz)\.com$|pages\.dev$/.test(r)){
+        a = r === "com.google.android.gm" || /mail\.google/.test(r) ? "gmail"
+          : /(^|\.)google\./.test(r) ? "google/organic"
+          : /(^|\.)bing\.com$/.test(r) ? "bing/organic"
+          : /chatgpt\.com$|openai\.com$/.test(r) ? "chatgpt"
+          : /(^|\.)yandex\./.test(r) ? "yandex/organic"
+          : /(^|\.)seznam\.cz$/.test(r) ? "seznam"
+          : /facebook\.com$|fb\.com$/.test(r) ? "facebook/link"
+          : /instagram\.com$/.test(r) ? "instagram/link"
+          : "ref/" + clean(r.replace(/^www\./, ""));
+      }
     }
     if(a){ try{ localStorage.setItem(KEY, JSON.stringify({ a: a, t: Date.now() })); }catch(e){} window.__scAttrNew = a; }
   }catch(e){}
   window.scAttr = function(){
     try{ var s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && s.a && Date.now() - s.t < TTL) return s.a; }catch(e){}
-    return window.__scAttrNew || null;
+    if(window.__scAttrNew) return window.__scAttrNew;
+    /* nothing known: direct visit - say which app it was opened in (WhatsApp link, Instagram...) */
+    var ua = navigator.userAgent || "";
+    return "direct" + (/WhatsApp/.test(ua) ? "/whatsapp" : /FBAN|FBAV|FB_IAB/.test(ua) ? "/facebook-app" : /Instagram/.test(ua) ? "/instagram-app" : "");
   };
 })();
 </script>
