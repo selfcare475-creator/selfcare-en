@@ -16465,7 +16465,7 @@ function scTypoSearch(q){
 </style>
 <style id="sc-modal-tidy">
 /* 3/12 (T): product sheet — one description, plain price line, smaller photo, sticky "Add to basket" bar */
-#modalOverlay .modal-img{max-height:34vh!important;height:34vh!important}
+#modalOverlay .modal-img{max-height:28vh!important;height:28vh!important}
 #modalOverlay .modal-img img{max-height:100%!important;object-fit:contain!important}
 #modalOverlay .modal-price-row{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:6px 0 4px!important;display:block!important;min-height:0!important}
 #modalOverlay .modal-price-label{display:none!important}
@@ -16482,14 +16482,14 @@ function scTypoSearch(q){
 #scModalAdd{width:100%;height:48px;border:0;border-radius:14px;background:#1F3151;color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
 #scModalAdd:disabled{opacity:.4}
 #scInfo{margin:10px 0 14px;border:1px solid #e7ecf3;border-radius:14px;background:#f8fafc;overflow:hidden}
-#scInfo .si-row{display:flex;gap:12px;align-items:baseline;padding:10px 14px}
+#scInfo .si-row{display:block;padding:9px 14px}
 #scInfo .si-row+.si-row{border-top:1px solid #e7ecf3}
-#scInfo .si-k{flex:0 0 38%;font-size:12.5px;font-weight:700;color:#7a8799}
-#scInfo .si-v{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1f3151;line-height:1.35;word-break:break-word}
+#scInfo .si-k{font-size:12px;font-weight:700;color:#7a8799;margin-bottom:2px}
+#scInfo .si-v{font-size:15px;font-weight:800;color:#1f3151;line-height:1.35;word-break:break-word}
 #modalOverlay #mActive,#modalOverlay #mDesc,#modalOverlay #mUseFor{display:none!important}
 #scDesc{font-size:14px;line-height:1.5;color:#5b6678;margin:0 0 12px}
 #modalOverlay .modal-name{margin-bottom:0!important}
-#modalOverlay .modal-price-row{margin:0 0 4px!important}
+#modalOverlay .modal-price-row{margin:4px 0 0!important}
 
 </style>
 <script id="sc-modal-tidy-js">
@@ -16541,7 +16541,8 @@ function scTypoSearch(q){
       var act = A ? A.textContent.trim() : "", use0 = u ? u.textContent.trim() : "", desc0 = d ? d.textContent.trim() : "";
       var nz0 = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
       var useTxt = use0 || desc0, showDesc = desc0 && use0 && nz0(desc0) !== nz0(use0) && nz0(desc0).indexOf(nz0(use0)) !== 0;
-      var box = document.getElementById("scInfo"); if(!box){ box = document.createElement("div"); box.id = "scInfo"; nm.insertAdjacentElement("afterend", box); }
+      var pr0 = document.querySelector("#modalOverlay .modal-price-row"); if(pr0 && nm.nextElementSibling !== pr0) nm.insertAdjacentElement("afterend", pr0); /* price right under the name */
+      var box = document.getElementById("scInfo"); if(!box){ box = document.createElement("div"); box.id = "scInfo"; pr0.insertAdjacentElement("afterend", box); }
       var esc0 = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
       box.innerHTML = (act ? '<div class="si-row"><div class="si-k">' + LB[0] + '</div><div class="si-v">' + esc0(act) + '</div></div>' : '')
         + (useTxt ? '<div class="si-row"><div class="si-k">' + LB[1] + '</div><div class="si-v">' + esc0(useTxt.replace(/\.$/, "")) + '</div></div>' : '');
