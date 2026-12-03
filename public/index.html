@@ -16528,7 +16528,8 @@ function scTypoSearch(q){
       /* hide the "use" line only when the description already says the same thing */
       var nz = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
       var dt = nz(d && d.textContent), ut = nz(u && u.textContent);
-      if(u) u.style.display = (ut && dt && (dt.indexOf(ut) === 0 || dt === ut)) ? "none" : "";
+      /* equal texts: the older dedup hides the description, so the use line must stay */
+      if(u) u.style.display = (ut && dt && dt !== ut && dt.indexOf(ut) === 0 && d.style.display !== "none") ? "none" : "";
       var b = document.querySelector("#modalOverlay .modal"); if(b) b.scrollTop = 0;
       setLabel();
     }catch(e){}
