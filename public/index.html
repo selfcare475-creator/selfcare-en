@@ -15642,7 +15642,7 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
          and re-render only when a change is stable for 2 checks in a row (data reloads briefly empty the hotel list) */
       var k = L() + "|" + slides().length + "|" + nFree(), cur = el.getAttribute("data-k");
       if(cur === k){ pendK = ""; return; }
-      if(!cur){ if(nFree() === 0 && Date.now() - t0 < 3000) return; }
+      if(!cur){ if(nFree() === 0 && Date.now() - t0 < 700) return; } /* 3/12 (T: banner hangs while loading): wait max 0.7 s, not 3 s */
       else if(k.split("|")[0] === cur.split("|")[0]){ if(pendK !== k){ pendK = k; return; } }
       pendK = ""; render(); el.style.minHeight = ""; el.style.margin = "";
     }catch(e){}
@@ -15654,7 +15654,7 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
     window.addEventListener("resize", function(){ clearTimeout(window.__scHbF); window.__scHbF = setTimeout(fit, 150); });
     fetch(SB_URL + "/rest/v1/settings?select=value&key=eq.trust_reviews", { headers: SB_HEADERS })
       .then(function(r){ return r.json(); })
-      .then(function(rows){ try{ var v = JSON.parse((rows[0] || {}).value || "{}"); for(var k in v) REV[k] = v[k]; if(el){ el.removeAttribute("data-k"); place(); } }catch(e){} }).catch(function(){});
+      .then(function(rows){ try{ var v = JSON.parse((rows[0] || {}).value || "{}"); for(var k in v) REV[k] = v[k]; /* 3/12: update the reviews slide in place — no full re-render, no jump */ if(el){ el.querySelectorAll(".sc-hb-s").forEach(function(sl){ if(sl.querySelector(".sc-rv")){ sl.innerHTML = rvHtml(); } }); setTimeout(fit, 30); } }catch(e){} }).catch(function(){});
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
