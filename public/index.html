@@ -7642,7 +7642,19 @@ function scCoBtn(btn, need){
 function scCoFocusMissing(){
   var b = document.getElementById("finalCheckoutBtn"); if(!b || !b.dataset.scNeed) return;
   var el = document.getElementById(b.dataset.scNeed === "needHotel" ? "checkoutHotel" : "checkoutPhone");
-  if(el){ el.classList.add("sc-co-miss"); el.scrollIntoView({block:"center", behavior:"smooth"}); setTimeout(function(){ try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } }, 250); setTimeout(function(){ el.classList.remove("sc-co-miss"); }, 1600); }
+  if(el){
+    /* 3/12: red frame + a short line under the box saying what to do; stays until the box is filled */
+    var isHotel = b.dataset.scNeed === "needHotel";
+    var box = isHotel ? el : (el.closest(".phone-row") || el);
+    var id = isHotel ? "scCoErrHotel" : "scCoErrPhone", msg = document.getElementById(id);
+    if(!msg){ msg = document.createElement("div"); msg.id = id; msg.className = "sc-co-err"; box.insertAdjacentElement("afterend", msg); }
+    msg.textContent = isHotel ? T("hotelInvalid") : T("phoneInvalid");
+    el.classList.add("sc-co-miss", "sc-co-shake"); setTimeout(function(){ el.classList.remove("sc-co-shake"); }, 450);
+    el.scrollIntoView({block:"center", behavior:"smooth"}); setTimeout(function(){ try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } }, 250);
+  }
+}
+function scCoErrSync(hotelOk, phoneOk){
+  [["scCoErrHotel","checkoutHotel",hotelOk],["scCoErrPhone","checkoutPhone",phoneOk]].forEach(function(p){ if(!p[2]) return; var m = document.getElementById(p[0]); if(m) m.remove(); var f = document.getElementById(p[1]); if(f) f.classList.remove("sc-co-miss"); });
 }
 
 /* card texts that stayed English in every language */
@@ -12451,12 +12463,17 @@ function renderCheckout(){
   scShowPhoneLenHint(phoneLocal.length >= 6 && !scLen.ok ? scLen : null);
   if(!phoneValid || !hotelValid){
     btn.removeAttribute("href");
-    btn.style.opacity = "0.5";
+    /* 3/12 (T): button stays in full colour; a tap shows what is missing (scCoFocusMissing via the wrapper) */
+    btn.style.opacity = "";
     btn.style.pointerEvents = "none";
     btn.onclick = null;
+    btn.dataset.scNeed = !hotelValid ? "needHotel" : "needPhone";
     btn.title = !hotelValid ? T("hotelInvalid") : T("phoneInvalid");
+    try{ scCoErrSync(hotelValid, phoneValid); }catch(_){}
     return;
   }
+  delete btn.dataset.scNeed;
+  try{ scCoErrSync(true, true); }catch(_){}
   btn.style.opacity = "";
   btn.style.pointerEvents = "";
   btn.removeAttribute("href");
@@ -16345,6 +16362,68 @@ function scTypoSearch(q){
 })();
 </script>
 
+<style id="sc-co-ux">
+/* 3/12 (T): checkout button always looks active; missing fields are shown on tap */
+#checkoutOverlay .checkout-input.sc-co-miss,#checkoutOverlay .checkout-input.sc-co-miss:focus{border-color:#C62828!important;box-shadow:0 0 0 3px rgba(198,40,40,.15)!important}
+.sc-co-err{color:#C62828;font-size:12.5px;font-weight:700;margin:5px 2px 0}
+@keyframes scCoShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.sc-co-shake{animation:scCoShake .4s ease}
+.sc-co-btnwrap{cursor:pointer}
+</style>
+<script id="sc-co-ux-js">
+(function(){
+  /* 3/12 (T) - WhatsApp number: (a) a pasted full number (+420..., 00420...) is split into code + number,
+     (b) the number used for the last order on this phone is filled in again. */
+  function codes(sel){ var c = []; for(var i = 0; i < sel.options.length; i++){ var v = sel.options[i].value; if(/^\d+$/.test(v)) c.push(v); } return c.sort(function(a,b){ return b.length - a.length; }); }
+  function split(full){
+    var sel = document.getElementById("checkoutPhoneCode"), inp = document.getElementById("checkoutPhone"); if(!sel || !inp) return false;
+    var c = codes(sel).find(function(x){ return full.indexOf(x) === 0 && full.length - x.length >= 6; });
+    if(!c) return false;
+    sel.value = c; sel.dataset.touched = "1"; try{ toggleManualPhoneCode(); }catch(e){}
+    inp.value = full.slice(c.length); return true;
+  }
+  document.addEventListener("input", function(e){
+    if(!e.target || e.target.id !== "checkoutPhone") return;
+    var v = e.target.value.trim();
+    if(/^(\+|00)/.test(v)){ var d = v.replace(/^00/, "").replace(/\D/g, ""); if(d.length >= 9 && split(d)){ try{ renderCheckout(); }catch(_){} } }
+  }, true);
+  /* remember the number when an order is sent */
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest && e.target.closest("#finalCheckoutBtn"); if(!b || b.dataset.scNeed) return;
+    try{
+      var sel = document.getElementById("checkoutPhoneCode"), inp = document.getElementById("checkoutPhone"), man = document.getElementById("checkoutPhoneCodeManual");
+      var code = sel.value === "manual" ? (man ? man.value : "") : sel.value, num = (inp.value || "").replace(/\D/g, "");
+      if(code && num.length >= 6) localStorage.setItem("sc_last_wa", JSON.stringify({c: code, n: num}));
+    }catch(_){}
+  }, true);
+  var ov = document.getElementById("checkoutOverlay");
+  function prefill(){
+    try{
+      var inp = document.getElementById("checkoutPhone"); if(!inp || inp.value) return;
+      var s = JSON.parse(localStorage.getItem("sc_last_wa") || "null"); if(!s || !s.n) return;
+      var sel = document.getElementById("checkoutPhoneCode");
+      if(codes(sel).indexOf(String(s.c)) >= 0){ sel.value = String(s.c); }
+      else { sel.value = "manual"; try{ toggleManualPhoneCode(); }catch(e){} var m = document.getElementById("checkoutPhoneCodeManual"); if(m) m.value = s.c; }
+      sel.dataset.touched = "1"; inp.value = s.n; try{ renderCheckout(); }catch(_){}
+    }catch(_){}
+  }
+  if(ov) new MutationObserver(function(){ if(ov.classList.contains("active")) setTimeout(prefill, 60); }).observe(ov, {attributes:true, attributeFilter:["class"]});
+
+  /* 3/12 (T) - keep the confirm button above the phone keyboard: size the checkout to the visible area */
+  var vv = window.visualViewport;
+  function fit(){
+    if(!ov) return;
+    var sheet = ov.querySelector(".checkout-sheet");
+    if(!vv || !ov.classList.contains("active")){ ov.style.height = ""; ov.style.top = ""; if(sheet) sheet.style.maxHeight = ""; return; }
+    var kb = window.innerHeight - vv.height > 120;
+    ov.style.top = kb ? vv.offsetTop + "px" : "";
+    ov.style.height = kb ? vv.height + "px" : "";
+    if(sheet) sheet.style.setProperty("max-height", kb ? (vv.height - 8) + "px" : "", kb ? "important" : "");
+  }
+  if(vv){ vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  if(ov) new MutationObserver(fit).observe(ov, {attributes:true, attributeFilter:["class"]});
+})();
+</script>
 </body>
 </html>
 
