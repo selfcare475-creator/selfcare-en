@@ -16481,6 +16481,16 @@ function scTypoSearch(q){
 #scModalBar .mq-input{width:38px!important;height:34px!important;font-size:16px!important;border:0!important;background:none!important;box-shadow:none!important}
 #scModalAdd{width:100%;height:48px;border:0;border-radius:14px;background:#1F3151;color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
 #scModalAdd:disabled{opacity:.4}
+#scInfo{margin:10px 0 14px;border:1px solid #e7ecf3;border-radius:14px;background:#f8fafc;overflow:hidden}
+#scInfo .si-row{display:flex;gap:12px;align-items:baseline;padding:10px 14px}
+#scInfo .si-row+.si-row{border-top:1px solid #e7ecf3}
+#scInfo .si-k{flex:0 0 38%;font-size:12.5px;font-weight:700;color:#7a8799}
+#scInfo .si-v{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1f3151;line-height:1.35;word-break:break-word}
+#modalOverlay #mActive,#modalOverlay #mDesc,#modalOverlay #mUseFor{display:none!important}
+#scDesc{font-size:14px;line-height:1.5;color:#5b6678;margin:0 0 12px}
+#modalOverlay .modal-name{margin-bottom:0!important}
+#modalOverlay .modal-price-row{margin:0 0 4px!important}
+
 </style>
 <script id="sc-modal-tidy-js">
 (function(){
@@ -16525,11 +16535,19 @@ function scTypoSearch(q){
     try{
       build();
       var d = document.getElementById("mDesc"), u = document.getElementById("mUseFor");
-      /* hide the "use" line only when the description already says the same thing */
-      var nz = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
-      var dt = nz(d && d.textContent), ut = nz(u && u.textContent);
-      /* equal texts: the older dedup hides the description, so the use line must stay */
-      if(u) u.style.display = (ut && dt && dt !== ut && dt.indexOf(ut) === 0 && d.style.display !== "none") ? "none" : "";
+      /* 3/12 (T): name, then one tidy box: active ingredient + used for; description under it only if it adds something */
+      var LB = {en:["Active ingredient","Used for"],cs:["Účinná látka","Použití"],sk:["Účinná látka","Použitie"],pl:["Substancja czynna","Zastosowanie"],ru:["Действующее вещество","Применение"],ua:["Діюча речовина","Застосування"],de:["Wirkstoff","Anwendung"]}[lang()] ;
+      var A = document.getElementById("mActive"), nm = document.getElementById("mName");
+      var act = A ? A.textContent.trim() : "", use0 = u ? u.textContent.trim() : "", desc0 = d ? d.textContent.trim() : "";
+      var nz0 = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
+      var useTxt = use0 || desc0, showDesc = desc0 && use0 && nz0(desc0) !== nz0(use0) && nz0(desc0).indexOf(nz0(use0)) !== 0;
+      var box = document.getElementById("scInfo"); if(!box){ box = document.createElement("div"); box.id = "scInfo"; nm.insertAdjacentElement("afterend", box); }
+      var esc0 = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+      box.innerHTML = (act ? '<div class="si-row"><div class="si-k">' + LB[0] + '</div><div class="si-v">' + esc0(act) + '</div></div>' : '')
+        + (useTxt ? '<div class="si-row"><div class="si-k">' + LB[1] + '</div><div class="si-v">' + esc0(useTxt.replace(/\.$/, "")) + '</div></div>' : '');
+      box.style.display = box.innerHTML ? "" : "none";
+      var dp = document.getElementById("scDesc"); if(!dp){ dp = document.createElement("div"); dp.id = "scDesc"; box.insertAdjacentElement("afterend", dp); }
+      dp.textContent = showDesc ? desc0 : ""; dp.style.display = showDesc ? "" : "none";
       var b = document.querySelector("#modalOverlay .modal"); if(b) b.scrollTop = 0;
       setLabel();
     }catch(e){}
