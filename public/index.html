@@ -16463,6 +16463,76 @@ function scTypoSearch(q){
 /* 3/12 (T): smaller corner badge so it doesn't cover the product photo */
 #grid .card .badge-top{font-size:9px!important;padding:2px 7px!important;top:6px!important;left:6px!important;right:auto!important;box-shadow:none!important;letter-spacing:0!important;line-height:1.4!important;opacity:.92}
 </style>
+<style id="sc-modal-tidy">
+/* 3/12 (T): product sheet — one description, plain price line, smaller photo, sticky "Add to basket" bar */
+#modalOverlay .modal-img{max-height:34vh!important;height:34vh!important}
+#modalOverlay .modal-img img{max-height:100%!important;object-fit:contain!important}
+#modalOverlay .modal-price-row{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:6px 0 4px!important;display:block!important;min-height:0!important}
+#modalOverlay .modal-price-label{display:none!important}
+#modalOverlay .modal-price-val{display:flex!important;align-items:baseline;gap:8px;text-align:start!important}
+#modalOverlay .modal-price-val .egp{font-size:24px!important;font-weight:900!important;color:#1f3151!important}
+#modalOverlay .modal-price-val .gbp{font-size:14px!important;font-weight:700!important;color:#8a95a6!important;opacity:1!important}
+#modalOverlay .modal-body{padding-bottom:92px!important}
+#scModalBar{position:sticky;bottom:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e7ecf3;margin:-82px 0 0;z-index:3}
+#scModalBar .modal-qty-row{margin:0!important;padding:0!important;flex:0 0 auto;border:0!important;background:none!important}
+#scModalBar .modal-qty-label{display:none!important}
+#scModalBar .modal-qty-controls{gap:4px!important}
+#scModalBar .mq-btn{width:40px!important;height:46px!important;min-width:40px!important}
+#scModalBar .mq-input{width:42px!important;height:46px!important}
+#scModalAdd{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:#D6501B;color:#fff;font-weight:900;font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+#scModalAdd:disabled{opacity:.4}
+</style>
+<script id="sc-modal-tidy-js">
+(function(){
+  var L = {en:"Add to basket",cs:"Přidat do košíku",sk:"Pridať do košíka",pl:"Dodaj do koszyka",ru:"В корзину",ua:"До кошика",de:"In den Warenkorb"};
+  function lang(){ try{ return L[displayLanguage] ? displayLanguage : "en"; }catch(e){ return "en"; } }
+  function qty(){ var v = parseInt((document.getElementById("modalQty") || {}).value) || 1; return Math.max(1, v); }
+  function setLabel(){
+    var b = document.getElementById("scModalAdd"); if(!b || currentModalIdx < 0 || !products[currentModalIdx]) return;
+    var p = products[currentModalIdx], oos = (typeof isOutOfStock === "function") && isOutOfStock(p.name);
+    b.disabled = !!oos;
+    b.textContent = L[lang()] + " · " + (livePrice(p) * qty()) + " EGP";
+  }
+  function build(){
+    var modal = document.querySelector("#modalOverlay .modal"), row = document.querySelector("#modalOverlay .modal-qty-row");
+    if(!modal || !row || document.getElementById("scModalBar")) return;
+    var bar = document.createElement("div"); bar.id = "scModalBar";
+    var add = document.createElement("button"); add.type = "button"; add.id = "scModalAdd";
+    add.onclick = function(){
+      if(currentModalIdx < 0) return;
+      var p = products[currentModalIdx]; if((typeof isOutOfStock === "function") && isOutOfStock(p.name)) return;
+      var q = Math.min(qty(), productStock(currentModalIdx));
+      cart[currentModalIdx] = q; updateCartBadge(); smoothRenderGridSoon();
+      try{ if(window.scTrack) scTrack("modal_add", p.name); }catch(_){}
+      closeModal();
+    };
+    bar.appendChild(row); bar.appendChild(add); modal.appendChild(bar);
+  }
+  /* +/- in the sheet only change the number; the basket changes when "Add to basket" is pressed
+     (if the item is already in the basket, +/- keep updating it live as before) */
+  var _chg = window.changeModalQty;
+  window.changeModalQty = function(d){
+    var inp = document.getElementById("modalQty"), cur = parseInt(inp.value || 1) || 1;
+    inp.value = Math.max(1, Math.min(productStock(currentModalIdx), cur + d));
+    if(cart[currentModalIdx] > 0) syncModalQtyToCart();
+    setLabel();
+  };
+  var _clamp = window.clampModalQty;
+  window.clampModalQty = function(){ try{ if(cart[currentModalIdx] > 0 && _clamp) _clamp.apply(this, arguments); }catch(e){} setLabel(); };
+  var _open = window.openModal;
+  window.openModal = function(idx){
+    var r = _open.apply(this, arguments);
+    try{
+      build();
+      var d = document.getElementById("mDesc"), u = document.getElementById("mUseFor");
+      if(u) u.style.display = (d && d.textContent.trim()) ? "none" : ""; /* one description only */
+      var b = document.querySelector("#modalOverlay .modal"); if(b) b.scrollTop = 0;
+      setLabel();
+    }catch(e){}
+    return r;
+  };
+})();
+</script>
 </body>
 </html>
 
