@@ -16424,6 +16424,24 @@ function scTypoSearch(q){
   if(ov) new MutationObserver(fit).observe(ov, {attributes:true, attributeFilter:["class"]});
 })();
 </script>
+<style id="sc-co-clean">
+/* 3/12 (T): no divider lines in checkout - white space instead */
+#checkoutOverlay .checkout-section,#checkoutOverlay .checkout-date-time-grid,#checkoutOverlay .checkout-head{border-bottom:0!important}
+#checkoutOverlay .checkout-section{padding:7px 2px!important}
+#checkoutOverlay .checkout-head{margin-bottom:6px!important}
+#checkoutOverlay .sc-co-foot{border-top:0!important}
+</style>
+<script id="sc-co-noemoji">
+/* 3/12 (T): checkout labels without emoji (text only) */
+(function(){
+  var ids = ["checkoutHotelLabel","checkoutNoteLabel","checkoutPhoneLabel","deliveryDayLabel","deliveryTimeLabel","paymentLabel"];
+  var re = /^[\s\u2600-\u27BF\uFE0F\u200D]*(?:[\uD83C-\uDBFF][\uDC00-\uDFFF][\uFE0F\u200D]*)*\s*/;
+  function strip(){ ids.forEach(function(id){ var el = document.getElementById(id); if(!el) return; var n = el.firstChild; while(n && n.nodeType !== 3) n = n.nextSibling; if(n){ var t = n.nodeValue, u = t.replace(re, ""); if(u !== t) n.nodeValue = u; } }); }
+  strip();
+  var ov = document.getElementById("checkoutOverlay");
+  if(ov) new MutationObserver(function(){ strip(); }).observe(ov, {subtree:true, childList:true, characterData:true});
+})();
+</script>
 </body>
 </html>
 
