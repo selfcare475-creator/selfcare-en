@@ -5,7 +5,7 @@ import json, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 BASE = "https://selfcare-en.com"
-MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJz3J1UgCHUhQRPFgtITmletw"
+MAPS = "https://www.google.com/maps/search/?api=1&query=Self+Care+Pharmacy+Hurghada&query_place_id=ChIJz3J1UgCHUhQRPFgtITmletw"
 WA = "https://wa.me/201501401776"
 
 PAGES = {

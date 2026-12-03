@@ -7,7 +7,7 @@ import json, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 BASE = "https://selfcare-en.com"
 WA = "https://wa.me/201501401776"
-MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJz3J1UgCHUhQRPFgtITmletw"
+MAPS = "https://www.google.com/maps/search/?api=1&query=Self+Care+Pharmacy+Hurghada&query_place_id=ChIJz3J1UgCHUhQRPFgtITmletw"
 
 AREAS = {
  "el-gouna": dict(fee=400, geo=(27.395, 33.678), hotels=["Ancient Sands El Gouna","Casa Cook El Gouna","Cook's Club El Gouna","Creek Hotel","Dawar El Omda El Gouna","Fanadir Hotel El Gouna","La Maison Bleue El Gouna","Mangroovy El Gouna","Mosaique Hotel El Gouna","Movenpick Resort & Spa El Gouna","Steigenberger Golf Resort El Gouna","Sultan Bey El Gouna","The Three Corners Ocean View El Gouna"],
