@@ -16472,14 +16472,14 @@ function scTypoSearch(q){
 #modalOverlay .modal-price-val{display:flex!important;align-items:baseline;gap:8px;text-align:start!important}
 #modalOverlay .modal-price-val .egp{font-size:24px!important;font-weight:900!important;color:#1f3151!important}
 #modalOverlay .modal-price-val .gbp{font-size:14px!important;font-weight:700!important;color:#8a95a6!important;opacity:1!important}
-#modalOverlay .modal-body{padding-bottom:92px!important}
-#scModalBar{position:sticky;bottom:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e7ecf3;margin:-82px 0 0;z-index:3}
-#scModalBar .modal-qty-row{margin:0!important;padding:0!important;flex:0 0 auto;border:0!important;background:none!important}
-#scModalBar .modal-qty-label{display:none!important}
-#scModalBar .modal-qty-controls{gap:4px!important}
-#scModalBar .mq-btn{width:40px!important;height:46px!important;min-width:40px!important}
-#scModalBar .mq-input{width:42px!important;height:46px!important}
-#scModalAdd{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:#D6501B;color:#fff;font-weight:900;font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+#modalOverlay .modal-body{padding-bottom:128px!important}
+#scModalBar{position:sticky;bottom:0;left:0;right:0;display:flex;flex-direction:column;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eef1f6;margin:-118px 0 0;z-index:3}
+#scModalBar .modal-qty-row{margin:0!important;padding:0!important;border:0!important;background:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+#scModalBar .modal-qty-label{display:block!important;font-size:14px!important;font-weight:700!important;color:#6b778a!important}
+#scModalBar .modal-qty-controls{gap:6px!important;align-items:center}
+#scModalBar .mq-btn{width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%!important;font-size:18px!important;padding:0!important}
+#scModalBar .mq-input{width:38px!important;height:34px!important;font-size:16px!important;border:0!important;background:none!important;box-shadow:none!important}
+#scModalAdd{width:100%;height:48px;border:0;border-radius:14px;background:#1F3151;color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
 #scModalAdd:disabled{opacity:.4}
 </style>
 <script id="sc-modal-tidy-js">
@@ -16525,7 +16525,10 @@ function scTypoSearch(q){
     try{
       build();
       var d = document.getElementById("mDesc"), u = document.getElementById("mUseFor");
-      if(u) u.style.display = (d && d.textContent.trim()) ? "none" : ""; /* one description only */
+      /* hide the "use" line only when the description already says the same thing */
+      var nz = function(t){ return String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
+      var dt = nz(d && d.textContent), ut = nz(u && u.textContent);
+      if(u) u.style.display = (ut && dt && (dt.indexOf(ut) === 0 || dt === ut)) ? "none" : "";
       var b = document.querySelector("#modalOverlay .modal"); if(b) b.scrollTop = 0;
       setLabel();
     }catch(e){}
