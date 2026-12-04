@@ -6945,7 +6945,7 @@ html body #filters .main-filters .main-filter-btn .cat-name,html body #filters .
     <button type="button" class="sc-sheet-done" id="scPrefsDone" onclick="scClosePrefs()">OK</button>
   </div>
 </div>
-<style>#scHbSlot{min-height:138px}@media(min-width:700px){#scHbSlot{min-height:160px}#scHbSlot[style*="142px"]{min-height:164px!important}}</style><div class="sc-hb" id="scHbSlot" style="min-height:142px;margin:0"></div><!-- 8/11: space kept for the home banner so the page does not jump when it appears -->
+<style>#scHbSlot{min-height:138px}@media(min-width:700px){#scHbSlot{min-height:160px}#scHbSlot[style*="142px"]{min-height:164px!important}}</style><div class="sc-hb" id="scHbSlot" style="min-height:142px;margin:0"></div><script>/* 4/12 (T): draw the last banner this phone saw before anything else loads */try{(function(){var c=JSON.parse(localStorage.getItem("scHbHtml")||"null");if(!c||!c.h)return;var q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("sc_lang");if(q&&q!==c.l)return;var s=document.getElementById("scHbSlot");s.setAttribute("dir",c.l==="ar"?"rtl":"ltr");s.innerHTML=c.h;s.setAttribute("data-h",c.h);})();}catch(e){}</script><!-- 8/11: space kept for the home banner so the page does not jump when it appears -->
 <div class="controls">
   <div class="search-wrap">
     <span class="ico">🔍</span>
@@ -15672,8 +15672,11 @@ window.scMobility = { open() { host.hidden = false; start(); }, close() { host.h
     var a = slides();
     if(slide >= a.length) slide = 0;
     el.setAttribute("dir", L() === "ar" ? "rtl" : "ltr");
-    el.innerHTML = '<div class="sc-hb-vp"><div class="sc-hb-tr">' + a.map(function(h){ return '<div class="sc-hb-s">' + h + '</div>'; }).join("") + '</div></div>'
-      + (a.length > 1 ? '<div class="sc-hb-dots">' + a.map(function(_, i){ return '<i data-i="' + i + '"' + (i === slide ? ' class="on"' : '') + '></i>'; }).join("") + '</div>' : '');
+    var html = '<div class="sc-hb-vp"><div class="sc-hb-tr">' + a.map(function(h){ return '<div class="sc-hb-s">' + h + '</div>'; }).join("") + '</div></div>'
+      + (a.length > 1 ? '<div class="sc-hb-dots">' + a.map(function(_, i){ return '<i data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join("") + '</div>' : '');
+    /* 4/12 (T: "why isn't it steady?"): the banner drawn instantly from this phone's last visit is kept as is when nothing changed — no rebuild, no photo reload */
+    if(el.getAttribute("data-h") !== html){ el.innerHTML = html; el.setAttribute("data-h", html); }
+    try{ localStorage.setItem("scHbHtml", JSON.stringify({l: L(), h: html})); }catch(e){}
     el.setAttribute("data-k", L() + "|" + a.length + "|" + nFree());
     go(slide, true);
     setTimeout(fit, 30); setTimeout(fit, 600);
