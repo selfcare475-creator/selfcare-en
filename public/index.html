@@ -9560,8 +9560,12 @@ function getPaymentFee(base){
   return method === "visa" ? Math.round(base * 0.03) : 0;
 }
 
+/* per-order limits by pharmacy code (T, 4/12/2026: Gonatesto ampoules max 5 per order) */
+var SC_MAX_PER_ORDER = { "SCX0248": 5 };
 function productStock(idx){
-  return Number.isFinite(products[idx]?.stock) ? products[idx].stock : 99;
+  var st = Number.isFinite(products[idx]?.stock) ? products[idx].stock : 99;
+  try{ var c = String(products[idx]?.code || products[idx]?.pharmacy_code || "").trim().toUpperCase(), m = SC_MAX_PER_ORDER[c]; if(m) st = Math.min(st, m); }catch(e){}
+  return st;
 }
 
 function showHotelSuggestions(){
