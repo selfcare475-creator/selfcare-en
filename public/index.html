@@ -16342,7 +16342,25 @@ function scTypoSearch(q){
   function isCard(c){ return /^PRM-[A-Z0-9]{6}$/.test(String(c || "").toUpperCase()); }
   function cardOn(){ return !!(window.SC_CODE && window.SC_CODE.card); }
   function exSet(){ return (window.SC_CODE && window.SC_CODE.excluded || []).map(function(x){ return String(x).trim().toLowerCase(); }); }
-  function refreshAll(){ try{ renderGrid(); }catch(e){} try{ renderCart(); }catch(e){} try{ var o = el("checkoutOverlay"); if(o && o.classList.contains("show")) renderCheckout(); }catch(e){} }
+  /* 4/12 (T): the card is 10% OR free delivery, never both. While a card is on, the free-delivery hotels
+     and a half-fee link show the normal hotel fee, and the order is not flagged for free delivery.
+     (The database re-checks: a card order never keeps promo/half free delivery.) */
+  var __pa = typeof scPromoActive === "function" ? scPromoActive : null;
+  if(__pa){ window.scPromoActive = scPromoActive = function(){ return cardOn() ? false : __pa.apply(this, arguments); }; }
+  if(typeof scRefField === "function"){
+    var __rf2 = scRefField;
+    window.scRefField = scRefField = function(){ var o = __rf2.apply(this, arguments);
+      try{ if(cardOn() && o && /^(promo|half:)/.test(String(o.free_delivery || ""))) delete o.free_delivery; }catch(e){} return o; };
+  }
+  function freeSync(){
+    try{ if(typeof scPromoApply === "function") scPromoApply(); }catch(e){}
+    try{ (hotels || []).forEach(function(h){
+      if(!h.halfBase) return;
+      if(cardOn()){ h.fee = h.halfBase; if(Number(h.feeBefore) === Number(h.halfBase)) h.feeBefore = 0; }
+      else if(typeof window.scHalfApply === "function") window.scHalfApply();
+    }); }catch(e){}
+  }
+  function refreshAll(){ freeSync(); try{ renderGrid(); }catch(e){} try{ renderCart(); }catch(e){} try{ var o = el("checkoutOverlay"); if(o && o.classList.contains("show")) renderCheckout(); }catch(e){} }
   function bar(html, off){
     var b = el("scPcBar");
     if(html == null){ if(b) b.remove(); return; }
