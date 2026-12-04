@@ -14,7 +14,7 @@ export async function onRequest(context){
   const info = [n, kind, cf.city || "", cf.region || "", cf.country || "", ip, cf.asOrganization || "", (req.headers.get("Referer") || "").slice(0, 80), ua.slice(0, 160)].join("|");
   context.waitUntil(fetch(SC_SB + "/rest/v1/site_events", { method: "POST",
     headers: { apikey: SC_SB_KEY, Authorization: "Bearer " + SC_SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify({ sid: "trap-" + n, event: "trap", info, device: /Mobi|Android|iPhone/i.test(ua) ? "mobile" : "desktop", lang: (req.headers.get("Accept-Language") || "").slice(0, 2) }) }).catch(() => null));
+    body: JSON.stringify({ site: "en", sid: "trap-" + n, event: "trap", info: info.slice(0, 300), device: /Mobi|Android|iPhone/i.test(ua) ? "mobile" : "desktop", lang: (req.headers.get("Accept-Language") || "").slice(0, 2) }) }).catch(() => null));
   const dest = "https://www.facebook.com/100083581294203/posts/" + post + "/";
   const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>Hurghada sun tips ☀️ – Self Care Pharmacy</title>'
@@ -22,7 +22,7 @@ export async function onRequest(context){
     + '<meta property="og:image" content="https://selfcare-en.com/review-logo.jpg"><meta name="robots" content="noindex">'
     + '<meta http-equiv="refresh" content="1;url=' + dest + '"></head>'
     + '<body style="font-family:sans-serif;text-align:center;padding:40px">Opening… <a href="' + dest + '">tap here</a>'
-    + '<script>try{fetch("' + SC_SB + '/rest/v1/site_events",{method:"POST",keepalive:true,headers:{apikey:"' + SC_SB_KEY + '",Authorization:"Bearer ' + SC_SB_KEY + '","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({sid:"trap-' + n + '",event:"trap_c",info:["' + n + '",Intl.DateTimeFormat().resolvedOptions().timeZone,screen.width+"x"+screen.height,navigator.language,(navigator.languages||[]).join(",")].join("|")})})}catch(e){}'
+    + '<script>try{fetch("' + SC_SB + '/rest/v1/site_events",{method:"POST",keepalive:true,headers:{apikey:"' + SC_SB_KEY + '",Authorization:"Bearer ' + SC_SB_KEY + '","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({site:"en",sid:"trap-' + n + '",event:"trap_c",info:["' + n + '",Intl.DateTimeFormat().resolvedOptions().timeZone,screen.width+"x"+screen.height,navigator.language,(navigator.languages||[]).join(",")].join("|")})})}catch(e){}'
     + 'setTimeout(function(){location.replace("' + dest + '")},400)<\/script></body></html>';
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
