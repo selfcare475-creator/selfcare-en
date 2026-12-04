@@ -835,7 +835,7 @@ for(const f of ["ochrana-osobnich-udaju.html"]) if(fs.existsSync(path.join(CZ_DI
 {
   const fnDir = path.join(OUT_DIR, "..", "functions"); fs.mkdirSync(fnDir, {recursive: true});
   fs.writeFileSync(path.join(fnDir, "_middleware.js"), read(path.join(__dirname, "seo.js")).replace("var SC_SEO", "const SC_SEO") + "\n" + read(path.join(__dirname, "middleware.js")));
-  fs.writeFileSync(path.join(OUT_DIR, "_routes.json"), JSON.stringify({version: 1, include: ["/", "/index.html", "/0*", "/1*", "/2*", "/3*", "/4*", "/5*", "/6*", "/7*", "/8*", "/9*", "/p", "/p/*", "/ru/p", "/ru/p/*", "/de/p", "/de/p/*", "/cs/p", "/cs/p/*", "/sitemap-products.xml"], exclude: []}));
+  fs.writeFileSync(path.join(OUT_DIR, "_routes.json"), JSON.stringify({version: 1, include: ["/", "/index.html", "/0*", "/1*", "/2*", "/3*", "/4*", "/5*", "/6*", "/7*", "/8*", "/9*", "/p", "/p/*", "/ru/p", "/ru/p/*", "/de/p", "/de/p/*", "/cs/p", "/cs/p/*", "/sitemap-products.xml", "/indexnow"], exclude: []}));
 }
 fs.mkdirSync(path.join(OUT_DIR, "cat"), {recursive: true});
 for(const f of fs.readdirSync(path.join(__dirname, "cat"))) fs.copyFileSync(path.join(__dirname, "cat", f), path.join(OUT_DIR, "cat", f));
