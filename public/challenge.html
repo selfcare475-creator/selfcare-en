@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>10-Second Challenge – Win a FREE Sun Dance | Self Care Pharmacy</title>
+<meta name="description" content="Stop the timer at exactly 10.00 seconds and win a free Sun Dance sunscreen or after-sun. Self Care Pharmacy, Hurghada.">
+<meta name="theme-color" content="#c24a17">
+<link rel="canonical" href="https://selfcare-en.com/challenge">
+<meta property="og:title" content="⏱️ 10-Second Challenge – win a FREE Sun Dance!">
+<meta property="og:description" content="Stop the timer at exactly 10.00 seconds and the sunscreen is yours. 2 tries a day.">
+<meta property="og:url" content="https://selfcare-en.com/challenge">
+<meta property="og:image" content="https://res.cloudinary.com/ds27ahhqc/image/upload/c_pad,b_rgb:FBEDE6,w_1200,h_630,f_jpg,q_auto/v1781521962/file_00000000f69c720cba7ba87e39f300e5_mmfnim.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#D6501B;--orange-dark:#bf4719;--orange-tint:#FBEDE6;--navy:#2D4876;--navy-dark:#1F3151;--ink:#182534;--muted:#6e7d90;--line:#DDE1E6;--bg:#F3F5F7;--green:#1f9d55}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;min-height:100vh;display:flex;flex-direction:column}
+body > :not(.hdr):not(main):not(.foot){display:none !important}
+.hdr{background:linear-gradient(135deg,var(--orange-dark),var(--orange));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px #0003}
+.hdr img{width:46px;height:46px}
+.hdr b{font-size:19px;font-weight:900;display:block;line-height:1.1}
+.hdr span{font-size:13px;font-weight:700;opacity:.9}
+main{width:100%;max-width:480px;margin:0 auto;padding:16px 14px 10px;flex:1}
+h1{font-size:27px;font-weight:900;text-align:center;color:var(--navy-dark);line-height:1.15}
+.sub{text-align:center;font-weight:800;color:var(--muted);margin:6px 6px 14px;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 20px #1f31510f;margin-bottom:14px}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pz{border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;background:#fff;font:inherit;color:inherit;position:relative}
+.pz img{width:100%;height:120px;object-fit:contain}
+.pz .n{font-size:13px;font-weight:800;margin-top:4px;min-height:34px}
+.pz .f{display:inline-block;margin-top:5px;background:var(--green);color:#fff;font-weight:900;font-size:13px;border-radius:20px;padding:3px 10px}
+.pz .w{font-size:11.5px;color:var(--muted);font-weight:700;text-decoration:line-through;margin-top:3px}
+button.pz{cursor:pointer}
+button.pz:active,button.pz.sel{border-color:var(--orange);background:var(--orange-tint)}
+.lbl{font-size:12.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 2px 10px;text-align:center}
+.clock{background:#111;border-radius:18px;padding:18px 10px;text-align:center;box-shadow:inset 0 0 0 4px #2a2a2a,0 8px 24px #0004}
+.digits{font-family:"Courier New",ui-monospace,monospace;font-weight:900;font-size:76px;letter-spacing:2px;color:#ff2a2a;text-shadow:0 0 14px #ff2a2a99,0 0 3px #ff6b6b;line-height:1;direction:ltr}
+.digits small{font-size:.5em}
+.target{color:#ffb4b4;font-weight:800;font-size:13px;margin-top:8px;opacity:.85}
+.go{display:block;width:100%;margin-top:14px;height:74px;border:0;border-radius:999px;font:inherit;font-size:26px;font-weight:900;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#e53935,#b71c1c);box-shadow:0 7px 0 #7f1010,0 12px 24px #b71c1c66;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.go.start{background:linear-gradient(180deg,#22b35e,#178a46);box-shadow:0 7px 0 #0f5e2f,0 12px 24px #178a4666}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #7f1010}
+.go:disabled{opacity:.45;cursor:default;transform:none}
+.left{text-align:center;font-weight:800;margin-top:12px;color:var(--navy)}
+.res{text-align:center;font-weight:900;font-size:18px;margin-top:12px;min-height:24px}
+.res.bad{color:#b71c1c}
+.win{text-align:center}
+.win .big{font-size:34px;font-weight:900;color:var(--green)}
+.code{display:inline-block;margin:8px 0 4px;font-size:30px;font-weight:900;letter-spacing:3px;border:3px dashed var(--orange);border-radius:14px;padding:6px 18px;background:var(--orange-tint);color:var(--orange-dark);direction:ltr}
+.valid{font-weight:800;color:var(--muted);font-size:14px}
+.order{display:block;margin-top:14px;text-align:center;text-decoration:none;background:linear-gradient(180deg,#e05a22,var(--orange-dark));color:#fff;font-weight:900;font-size:20px;border-radius:999px;padding:16px;box-shadow:0 8px 20px #d6501b55}
+.how{padding-inline-start:22px;margin-top:8px;font-weight:700;font-size:14.5px}
+.how li{margin:6px 0}
+.rules{font-size:12.5px;color:var(--muted);font-weight:700;text-align:center;margin-top:10px}
+.share{display:block;width:100%;margin-top:10px;background:#1877F2;color:#fff;border:0;border-radius:999px;font:inherit;font-weight:900;font-size:16px;padding:13px;cursor:pointer}
+.hide{display:none!important}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:12px 12px calc(14px + env(safe-area-inset-bottom));font-weight:700}
+.foot a{color:var(--navy)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s ease-out}
+[dir=rtl] .how{padding-inline-start:22px}
+</style>
+</head>
+<body>
+<div class="hdr"><img src="/sc-logo-white.png" alt="Self Care"><div><b>Self Care Pharmacy</b><span>Hurghada</span></div></div>
+<main>
+  <h1 id="t_title">⏱️ 10-Second Challenge</h1>
+  <p class="sub" id="t_sub"></p>
+
+  <div class="card hide" id="giftCard"></div>
+
+  <div class="card" id="gameCard">
+    <div class="clock">
+      <div class="digits" id="digits">00.<small>00</small></div>
+      <div class="target" id="t_target"></div>
+    </div>
+    <button class="go start" id="goBtn" type="button"></button>
+    <div class="res" id="res"></div>
+    <div class="left" id="left"></div>
+  </div>
+
+  <div class="card" id="prizeCard">
+    <div class="lbl" id="t_prize"></div>
+    <div class="prizes" id="prizes"></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl" id="t_howT"></div>
+    <ol class="how" id="how"></ol>
+    <p class="rules" id="t_rules"></p>
+    <button class="share" id="shareBtn" type="button"></button>
+  </div>
+</main>
+<div class="foot"><a href="/">selfcare-en.com</a> · Self Care Pharmacy Hurghada</div>
+
+<script>
+(function(){
+var SB_URL = "https://lbeuqkerbenrpycuvohl.supabase.co";
+var SB_KEY = "sb_publishable_Lbqjl73U7lqbFNVB5Sj64A_vEe6z5cB";
+var IMG = {
+  aftersun:"https://res.cloudinary.com/ds27ahhqc/image/upload/f_auto,q_auto,w_320/v1781521980/file_00000000eaf87246870226af432ada96_w17ksu.png",
+  spf50:"https://res.cloudinary.com/ds27ahhqc/image/upload/f_auto,q_auto,w_320/v1781521962/file_00000000f69c720cba7ba87e39f300e5_mmfnim.png"
+};
+var T = {
+ en:{title:"⏱️ 10-Second Challenge",sub:"Stop the timer at exactly 10.00 seconds and win a FREE Sun Dance!",target:"Target: 10.00 · wins from 9.95 to 10.05",start:"START",stop:"STOP",wait:"…",
+   left:"Attempts left today: {n}",none:"No attempts left today – come back tomorrow for 2 new tries! 🌞",
+   lose:"{t} s – so close! Try again 💪",loseLast:"{t} s – so close! Come back tomorrow for 2 new tries 🌞",
+   win:"🎉 {t} s – YOU WON!",pick:"Choose your FREE gift 👇",prize:"The prize – you choose one",
+   aftersun:"Sun Dance After Sun Lotion · Panthenol 10%",spf50:"Sun Dance Sunscreen SPF 50+",free:"FREE",worth:"345 EGP",
+   codeT:"Your gift code",valid:"Valid for {h} more",order:"Order now – get it FREE →",
+   howT:"How to get your gift",how:["Add products worth at least 500 EGP to your basket (the gift is not counted).","Your free Sun Dance is added to the order automatically.","We deliver to your hotel – you pay on delivery."],
+   rules:"One gift per phone number · valid 48 hours from winning · 2 tries per day.",share:"📣 Challenge your friends",shareText:"Can you stop the timer at exactly 10.00 seconds? Win a FREE Sun Dance sunscreen 🌞",
+   err:"Connection problem – please try again.",haveGift:"🎁 Your gift is waiting!",h:"h",m:"min"},
+ cs:{title:"⏱️ Výzva 10 sekund",sub:"Zastav stopky přesně na 10,00 sekundách a vyhraj Sun Dance ZDARMA!",target:"Cíl: 10.00 · vyhrává 9.95 až 10.05",start:"START",stop:"STOP",wait:"…",
+   left:"Zbývající pokusy dnes: {n}",none:"Dnes už nemáš pokusy – vrať se zítra pro 2 nové! 🌞",
+   lose:"{t} s – těsně vedle! Zkus to znovu 💪",loseLast:"{t} s – těsně vedle! Zítra máš 2 nové pokusy 🌞",
+   win:"🎉 {t} s – VYHRÁL(A) JSI!",pick:"Vyber si dárek ZDARMA 👇",prize:"Výhra – vybereš si jednu",
+   aftersun:"Sun Dance mléko po opalování · panthenol 10 %",spf50:"Sun Dance opalovací krém SPF 50+",free:"ZDARMA",worth:"345 EGP",
+   codeT:"Tvůj dárkový kód",valid:"Platí ještě {h}",order:"Objednat – dárek ZDARMA →",
+   howT:"Jak získat dárek",how:["Dej do košíku zboží aspoň za 500 EGP (dárek se nepočítá).","Sun Dance zdarma se k objednávce přidá automaticky.","Doručíme do hotelu – platíš při převzetí."],
+   rules:"Jeden dárek na telefonní číslo · platí 48 hodin od výhry · 2 pokusy denně.",share:"📣 Vyzvi přátele",shareText:"Zvládneš zastavit stopky přesně na 10,00 s? Vyhraj opalovací krém Sun Dance ZDARMA 🌞",
+   err:"Problém s připojením – zkus to znovu.",haveGift:"🎁 Tvůj dárek čeká!",h:"h",m:"min"},
+ sk:{title:"⏱️ Výzva 10 sekúnd",sub:"Zastav stopky presne na 10,00 sekundách a vyhraj Sun Dance ZADARMO!",target:"Cieľ: 10.00 · vyhráva 9.95 až 10.05",start:"ŠTART",stop:"STOP",wait:"…",
+   left:"Zostávajúce pokusy dnes: {n}",none:"Dnes už nemáš pokusy – vráť sa zajtra pre 2 nové! 🌞",
+   lose:"{t} s – tesne vedľa! Skús znova 💪",loseLast:"{t} s – tesne vedľa! Zajtra máš 2 nové pokusy 🌞",
+   win:"🎉 {t} s – VYHRAL(A) SI!",pick:"Vyber si darček ZADARMO 👇",prize:"Výhra – vyberieš si jednu",
+   aftersun:"Sun Dance mlieko po opaľovaní · panthenol 10 %",spf50:"Sun Dance opaľovací krém SPF 50+",free:"ZADARMO",worth:"345 EGP",
+   codeT:"Tvoj darčekový kód",valid:"Platí ešte {h}",order:"Objednať – darček ZADARMO →",
+   howT:"Ako získať darček",how:["Daj do košíka tovar aspoň za 500 EGP (darček sa nepočíta).","Sun Dance zadarmo sa k objednávke pridá automaticky.","Doručíme do hotela – platíš pri prevzatí."],
+   rules:"Jeden darček na telefónne číslo · platí 48 hodín od výhry · 2 pokusy denne.",share:"📣 Vyzvi priateľov",shareText:"Zvládneš zastaviť stopky presne na 10,00 s? Vyhraj opaľovací krém Sun Dance ZADARMO 🌞",
+   err:"Problém s pripojením – skús znova.",haveGift:"🎁 Tvoj darček čaká!",h:"h",m:"min"},
+ pl:{title:"⏱️ Wyzwanie 10 sekund",sub:"Zatrzymaj stoper dokładnie na 10,00 sekundy i wygraj Sun Dance ZA DARMO!",target:"Cel: 10.00 · wygrywa od 9.95 do 10.05",start:"START",stop:"STOP",wait:"…",
+   left:"Pozostałe próby dziś: {n}",none:"Dziś nie masz już prób – wróć jutro po 2 nowe! 🌞",
+   lose:"{t} s – tak blisko! Spróbuj jeszcze raz 💪",loseLast:"{t} s – tak blisko! Jutro masz 2 nowe próby 🌞",
+   win:"🎉 {t} s – WYGRAŁEŚ!",pick:"Wybierz prezent ZA DARMO 👇",prize:"Nagroda – wybierasz jedną",
+   aftersun:"Sun Dance balsam po opalaniu · pantenol 10%",spf50:"Sun Dance krem z filtrem SPF 50+",free:"GRATIS",worth:"345 EGP",
+   codeT:"Twój kod prezentowy",valid:"Ważny jeszcze {h}",order:"Zamów – prezent GRATIS →",
+   howT:"Jak odebrać prezent",how:["Dodaj do koszyka produkty za co najmniej 500 EGP (prezent się nie liczy).","Darmowy Sun Dance zostanie dodany do zamówienia automatycznie.","Dostarczamy do hotelu – płacisz przy odbiorze."],
+   rules:"Jeden prezent na numer telefonu · ważny 48 godzin od wygranej · 2 próby dziennie.",share:"📣 Rzuć wyzwanie znajomym",shareText:"Dasz radę zatrzymać stoper dokładnie na 10,00 s? Wygraj krem Sun Dance ZA DARMO 🌞",
+   err:"Problem z połączeniem – spróbuj ponownie.",haveGift:"🎁 Twój prezent czeka!",h:"godz.",m:"min"},
+ ru:{title:"⏱️ Челлендж 10 секунд",sub:"Останови таймер ровно на 10,00 секунды и выиграй Sun Dance БЕСПЛАТНО!",target:"Цель: 10.00 · выигрыш от 9.95 до 10.05",start:"СТАРТ",stop:"СТОП",wait:"…",
+   left:"Осталось попыток сегодня: {n}",none:"Попытки на сегодня закончились – возвращайся завтра за 2 новыми! 🌞",
+   lose:"{t} с – совсем близко! Попробуй ещё 💪",loseLast:"{t} с – совсем близко! Завтра у тебя 2 новые попытки 🌞",
+   win:"🎉 {t} с – ТЫ ВЫИГРАЛ(А)!",pick:"Выбери подарок БЕСПЛАТНО 👇",prize:"Приз – выбираешь один",
+   aftersun:"Sun Dance лосьон после загара · пантенол 10%",spf50:"Sun Dance солнцезащитный крем SPF 50+",free:"БЕСПЛАТНО",worth:"345 EGP",
+   codeT:"Твой подарочный код",valid:"Действует ещё {h}",order:"Заказать – подарок БЕСПЛАТНО →",
+   howT:"Как получить подарок",how:["Добавь в корзину товары минимум на 500 EGP (подарок не считается).","Бесплатный Sun Dance добавится к заказу автоматически.","Доставим в отель – оплата при получении."],
+   rules:"Один подарок на номер телефона · действует 48 часов после выигрыша · 2 попытки в день.",share:"📣 Брось вызов друзьям",shareText:"Сможешь остановить таймер ровно на 10,00 с? Выиграй крем Sun Dance БЕСПЛАТНО 🌞",
+   err:"Проблема со связью – попробуй ещё раз.",haveGift:"🎁 Твой подарок ждёт!",h:"ч",m:"мин"},
+ ua:{title:"⏱️ Челендж 10 секунд",sub:"Зупини таймер рівно на 10,00 секунди й виграй Sun Dance БЕЗКОШТОВНО!",target:"Ціль: 10.00 · виграш від 9.95 до 10.05",start:"СТАРТ",stop:"СТОП",wait:"…",
+   left:"Залишилось спроб сьогодні: {n}",none:"Спроби на сьогодні закінчились – повертайся завтра по 2 нові! 🌞",
+   lose:"{t} с – зовсім близько! Спробуй ще 💪",loseLast:"{t} с – зовсім близько! Завтра в тебе 2 нові спроби 🌞",
+   win:"🎉 {t} с – ТИ ВИГРАВ(ЛА)!",pick:"Обери подарунок БЕЗКОШТОВНО 👇",prize:"Приз – обираєш один",
+   aftersun:"Sun Dance лосьйон після засмаги · пантенол 10%",spf50:"Sun Dance сонцезахисний крем SPF 50+",free:"БЕЗКОШТОВНО",worth:"345 EGP",
+   codeT:"Твій подарунковий код",valid:"Діє ще {h}",order:"Замовити – подарунок БЕЗКОШТОВНО →",
+   howT:"Як отримати подарунок",how:["Додай у кошик товари щонайменше на 500 EGP (подарунок не рахується).","Безкоштовний Sun Dance додасться до замовлення автоматично.","Доставимо в готель – оплата при отриманні."],
+   rules:"Один подарунок на номер телефону · діє 48 годин після виграшу · 2 спроби на день.",share:"📣 Кинь виклик друзям",shareText:"Зможеш зупинити таймер рівно на 10,00 с? Вигравай крем Sun Dance БЕЗКОШТОВНО 🌞",
+   err:"Проблема зі зв'язком – спробуй ще раз.",haveGift:"🎁 Твій подарунок чекає!",h:"год",m:"хв"},
+ de:{title:"⏱️ 10-Sekunden-Challenge",sub:"Stoppe die Uhr bei genau 10,00 Sekunden und gewinne Sun Dance GRATIS!",target:"Ziel: 10.00 · gewinnt von 9.95 bis 10.05",start:"START",stop:"STOPP",wait:"…",
+   left:"Versuche heute übrig: {n}",none:"Heute keine Versuche mehr – komm morgen für 2 neue wieder! 🌞",
+   lose:"{t} s – ganz knapp! Nochmal versuchen 💪",loseLast:"{t} s – ganz knapp! Morgen hast du 2 neue Versuche 🌞",
+   win:"🎉 {t} s – GEWONNEN!",pick:"Wähle dein GRATIS-Geschenk 👇",prize:"Der Preis – du wählst einen",
+   aftersun:"Sun Dance After-Sun-Lotion · Panthenol 10 %",spf50:"Sun Dance Sonnencreme LSF 50+",free:"GRATIS",worth:"345 EGP",
+   codeT:"Dein Geschenkcode",valid:"Noch {h} gültig",order:"Jetzt bestellen – GRATIS dazu →",
+   howT:"So bekommst du dein Geschenk",how:["Lege Produkte für mindestens 500 EGP in den Warenkorb (das Geschenk zählt nicht mit).","Dein Gratis-Sun-Dance wird der Bestellung automatisch hinzugefügt.","Wir liefern ins Hotel – Zahlung bei Lieferung."],
+   rules:"Ein Geschenk pro Telefonnummer · 48 Stunden ab Gewinn gültig · 2 Versuche pro Tag.",share:"📣 Fordere deine Freunde heraus",shareText:"Schaffst du es, die Uhr bei genau 10,00 s zu stoppen? Gewinne Sun Dance Sonnencreme GRATIS 🌞",
+   err:"Verbindungsproblem – bitte nochmal versuchen.",haveGift:"🎁 Dein Geschenk wartet!",h:"Std.",m:"Min."},
+ ar:{title:"⏱️ تحدي الـ10 ثواني",sub:"وقّف العداد على 10.00 ثانية بالظبط واكسب صن دانس ببلاش!",target:"الهدف: 10.00 · بتكسب من 9.95 لـ 10.05",start:"ابدأ",stop:"وقّف",wait:"…",
+   left:"المحاولات الباقية النهارده: {n}",none:"خلصت محاولات النهارده – تعالى بكرة ليك محاولتين جداد! 🌞",
+   lose:"{t} ثانية – قربت جداً! جرّب تاني 💪",loseLast:"{t} ثانية – قربت جداً! بكرة ليك محاولتين جداد 🌞",
+   win:"🎉 {t} ثانية – كسبت!",pick:"اختار هديتك المجانية 👇",prize:"الجايزة – تختار واحدة",
+   aftersun:"صن دانس آفتر صن · بانثينول 10%",spf50:"صن دانس واقي شمس SPF 50+",free:"ببلاش",worth:"345 جنيه",
+   codeT:"كود هديتك",valid:"صالح لمدة {h}",order:"اطلب دلوقتي – الهدية ببلاش ←",
+   howT:"إزاي تاخد هديتك",how:["حط في السلة منتجات بـ 500 جنيه على الأقل (الهدية مش محسوبة).","الصن دانس المجاني بيتضاف للطلب لوحده.","بنوصّل للفندق – والدفع عند الاستلام."],
+   rules:"هدية واحدة لكل رقم موبايل · صالحة 48 ساعة من وقت الفوز · محاولتين في اليوم.",share:"📣 تحدّى صحابك",shareText:"تقدر توقف العداد على 10.00 ثانية بالظبط؟ اكسب واقي شمس صن دانس ببلاش 🌞",
+   err:"في مشكلة في الاتصال – جرّب تاني.",haveGift:"🎁 هديتك مستنياك!",h:"ساعة",m:"دقيقة"}
+};
+function pickLang(){
+  try{ var q = new URLSearchParams(location.search).get("lang"); if(q){ q = q.toLowerCase(); if(q === "uk") q = "ua"; if(T[q]) return q; } }catch(e){}
+  var L = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for(var i = 0; i < L.length; i++){ var b = String(L[i] || "").toLowerCase().split("-")[0]; if(b === "uk") b = "ua"; if(T[b]) return b; }
+  return "en";
+}
+var lang = pickLang(), t = T[lang];
+document.documentElement.lang = lang === "ua" ? "uk" : lang;
+if(lang === "ar") document.documentElement.dir = "rtl";
+function $(id){ return document.getElementById(id); }
+function fmt(s, o){ return String(s).replace(/\{(\w+)\}/g, function(_, k){ return o[k]; }); }
+
+/* device id (attempts are counted per device on the server) */
+var dev = ""; try{ dev = localStorage.getItem("sc_dev") || ""; }catch(e){}
+if(!dev){ dev = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); try{ localStorage.setItem("sc_dev", dev); }catch(e){} }
+
+function rpc(fn, args){
+  return fetch(SB_URL + "/rest/v1/rpc/" + fn, { method:"POST", headers:{ apikey:SB_KEY, Authorization:"Bearer " + SB_KEY, "Content-Type":"application/json" }, body:JSON.stringify(args) })
+    .then(function(r){ if(!r.ok) throw new Error("rpc"); return r.json(); });
+}
+
+/* static texts */
+$("t_title").textContent = t.title; $("t_sub").textContent = t.sub; $("t_target").textContent = t.target;
+$("t_prize").textContent = t.prize; $("t_howT").textContent = t.howT; $("t_rules").textContent = t.rules; $("shareBtn").textContent = t.share;
+$("how").innerHTML = t.how.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+function prizeHtml(k, btn){
+  var tag = btn ? "button" : "div";
+  return "<" + tag + (btn ? ' type="button" data-p="' + k + '"' : "") + ' class="pz"><img src="' + IMG[k] + '" alt=""><div class="n">' + t[k] + '</div><div class="w">' + t.worth + '</div><span class="f">' + t.free + "</span></" + tag + ">";
+}
+$("prizes").innerHTML = prizeHtml("aftersun") + prizeHtml("spf50");
+
+/* gift already won on this phone */
+function getGift(){ try{ var g = JSON.parse(localStorage.getItem("sc_gift") || "null"); if(g && g.code && g.exp > Date.now() && !g.used) return g; }catch(e){} return null; }
+var cdTimer = null;
+function leftTxt(exp){ var ms = Math.max(0, exp - Date.now()), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return h + " " + t.h + " " + m + " " + t.m; }
+function showGift(g, fresh){
+  var c = $("giftCard");
+  c.className = "card win" + (fresh ? " pop" : "");
+  c.innerHTML = (fresh ? "" : '<div class="lbl">' + t.haveGift + "</div>")
+    + '<div class="prizes" style="grid-template-columns:1fr;max-width:200px;margin:0 auto">' + prizeHtml(g.prize) + "</div>"
+    + '<div class="lbl" style="margin-top:12px">' + t.codeT + '</div><div class="code">' + g.code + '</div>'
+    + '<div class="valid" id="validTxt">' + fmt(t.valid, { h:leftTxt(g.exp) }) + "</div>"
+    + '<a class="order" href="/?gift=' + encodeURIComponent(g.code) + '">' + t.order + "</a>";
+  clearInterval(cdTimer); cdTimer = setInterval(function(){ var v = $("validTxt"); if(v) v.textContent = fmt(t.valid, { h:leftTxt(g.exp) }); }, 30000);
+  if(fresh) c.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+var g0 = getGift(); if(g0) showGift(g0, false);
+
+/* the game */
+var btn = $("goBtn"), digits = $("digits"), res = $("res"), leftEl = $("left");
+var running = false, t0 = 0, raf = 0, attempts = null, busy = false;
+function draw(ms){ var s = Math.floor(ms / 1000), cs = Math.floor(ms % 1000 / 10); digits.innerHTML = (s < 10 ? "0" : "") + s + ".<small>" + (cs < 10 ? "0" : "") + cs + "</small>"; }
+function tick(){ draw(performance.now() - t0); raf = requestAnimationFrame(tick); }
+function setLeft(n){ attempts = n; if(n <= 0){ leftEl.textContent = t.none; btn.disabled = true; } else { leftEl.textContent = fmt(t.left, { n:n }); btn.disabled = false; } }
+function idle(){ btn.className = "go start"; btn.textContent = t.start; }
+idle();
+rpc("sc_challenge_left", { p_device:dev }).then(function(n){ setLeft(Number(n)); }).catch(function(){ leftEl.textContent = ""; });
+
+function press(e){
+  if(e){ e.preventDefault(); }
+  if(busy) return;
+  if(!running){
+    busy = true; btn.textContent = t.wait; res.textContent = ""; res.className = "res";
+    rpc("sc_challenge_play", { p_device:dev }).then(function(n){
+      busy = false; n = Number(n);
+      if(n < 0){ setLeft(0); idle(); return; }
+      attempts = n; running = true; btn.className = "go"; btn.textContent = t.stop;
+      t0 = performance.now(); tick();
+    }).catch(function(){ busy = false; idle(); res.className = "res bad"; res.textContent = t.err; });
+  } else {
+    var ms = Math.round(performance.now() - t0);
+    running = false; cancelAnimationFrame(raf); draw(ms);
+    var shown = (Math.floor(ms / 10) / 100).toFixed(2);
+    if(ms >= 9950 && ms <= 10050){ won(ms, shown); }
+    else {
+      res.className = "res bad"; res.textContent = fmt(attempts > 0 ? t.lose : t.loseLast, { t:shown });
+      idle(); setLeft(attempts);
+      try{ navigator.vibrate && navigator.vibrate(120); }catch(_){}
+    }
+  }
+}
+btn.addEventListener("pointerdown", press);
+btn.addEventListener("keydown", function(e){ if(e.key === " " || e.key === "Enter") press(e); });
+
+function won(ms, shown){
+  res.className = "res"; res.style.color = "var(--green)"; res.textContent = fmt(t.win, { t:shown });
+  try{ navigator.vibrate && navigator.vibrate([80, 60, 80, 60, 200]); }catch(_){}
+  btn.className = "go hide"; leftEl.textContent = "";
+  var c = $("giftCard"); c.className = "card win pop";
+  c.innerHTML = '<div class="big">' + fmt(t.win, { t:shown }) + '</div><div class="lbl" style="margin-top:10px">' + t.pick + '</div><div class="prizes">' + prizeHtml("aftersun", true) + prizeHtml("spf50", true) + "</div>";
+  c.scrollIntoView({ behavior:"smooth", block:"start" });
+  c.querySelectorAll("button.pz").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(busy) return; busy = true; b.classList.add("sel");
+      rpc("sc_challenge_win", { p_device:dev, p_prize:b.getAttribute("data-p"), p_ms:ms }).then(function(r){
+        busy = false;
+        if(!r || !r.code){ throw new Error("win"); }
+        var g = { code:r.code, prize:r.prize || b.getAttribute("data-p"), exp:new Date(r.expires_at).getTime() };
+        try{ localStorage.setItem("sc_gift", JSON.stringify(g)); }catch(e){}
+        $("gameCard").classList.add("hide");
+        showGift(g, true);
+      }).catch(function(){ busy = false; b.classList.remove("sel"); alert(t.err); });
+    });
+  });
+}
+
+$("shareBtn").addEventListener("click", function(){
+  var url = "https://selfcare-en.com/challenge";
+  if(navigator.share){ navigator.share({ title:t.title, text:t.shareText, url:url }).catch(function(){}); }
+  else { window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener"); }
+});
+})();
+</script>
+</body>
+</html>

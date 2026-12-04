@@ -16931,3 +16931,162 @@ function scTypoSearch(q){
   if(document.readyState==="complete") setTimeout(window.scPruneLockedCart,3000); else window.addEventListener("load",function(){ setTimeout(window.scPruneLockedCart,3000); });
 })();
 </script>
+
+<script id="sc-gift-10s-v1">
+/* 4/12 (T): 10-second challenge gift (selfcare-en.com/challenge). The winner's free Sun Dance is NOT in the basket,
+   so the 500 EGP minimum still counts only the paid products. The gift goes with the order as a 0 EGP item,
+   once per phone number (checked and recorded on the server: challenge_gifts). */
+(function(){
+  var KEY = "sc_gift";
+  var NAME = { aftersun:"Sun Dance After Sun Lotion 10% Panthenol Ice Effect", spf50:"Sun Dance Sunscreen Lotion SPF 50+ Sensitive Skin" };
+  var SHORT = { aftersun:"Sun Dance After Sun", spf50:"Sun Dance SPF 50+" };
+  var TX = {
+    en:{won:"🎁 You won a FREE {p}!",need:"Add products worth at least 500 EGP – the gift is added to your order automatically.",ok:"It is added to this order FREE ✓",left:"valid {h} more",row:"🎁 Gift: {p}",free:"FREE",used:"This phone number has already received a challenge gift – the order goes ahead without it.",gone:"Your challenge gift is no longer valid.",h:"h"},
+    cs:{won:"🎁 Vyhrál(a) jsi {p} ZDARMA!",need:"Přidej zboží aspoň za 500 EGP – dárek se k objednávce přidá automaticky.",ok:"Přidá se k této objednávce ZDARMA ✓",left:"platí ještě {h}",row:"🎁 Dárek: {p}",free:"ZDARMA",used:"Toto telefonní číslo už dárek z výzvy dostalo – objednávka pokračuje bez něj.",gone:"Tvůj dárek z výzvy už neplatí.",h:"h"},
+    sk:{won:"🎁 Vyhral(a) si {p} ZADARMO!",need:"Pridaj tovar aspoň za 500 EGP – darček sa k objednávke pridá automaticky.",ok:"Pridá sa k tejto objednávke ZADARMO ✓",left:"platí ešte {h}",row:"🎁 Darček: {p}",free:"ZADARMO",used:"Toto telefónne číslo už darček z výzvy dostalo – objednávka pokračuje bez neho.",gone:"Tvoj darček z výzvy už neplatí.",h:"h"},
+    pl:{won:"🎁 Wygrałeś {p} ZA DARMO!",need:"Dodaj produkty za co najmniej 500 EGP – prezent zostanie dodany do zamówienia automatycznie.",ok:"Zostanie dodany do tego zamówienia GRATIS ✓",left:"ważny jeszcze {h}",row:"🎁 Prezent: {p}",free:"GRATIS",used:"Ten numer telefonu otrzymał już prezent z wyzwania – zamówienie idzie bez niego.",gone:"Twój prezent z wyzwania jest już nieważny.",h:"godz."},
+    ru:{won:"🎁 Ты выиграл(а) {p} БЕСПЛАТНО!",need:"Добавь товары минимум на 500 EGP – подарок добавится к заказу автоматически.",ok:"Добавится к этому заказу БЕСПЛАТНО ✓",left:"действует ещё {h}",row:"🎁 Подарок: {p}",free:"БЕСПЛАТНО",used:"Этот номер телефона уже получал подарок челленджа – заказ оформляется без него.",gone:"Твой подарок челленджа больше не действует.",h:"ч"},
+    ua:{won:"🎁 Ти виграв(ла) {p} БЕЗКОШТОВНО!",need:"Додай товари щонайменше на 500 EGP – подарунок додасться до замовлення автоматично.",ok:"Додасться до цього замовлення БЕЗКОШТОВНО ✓",left:"діє ще {h}",row:"🎁 Подарунок: {p}",free:"БЕЗКОШТОВНО",used:"Цей номер телефону вже отримував подарунок челенджу – замовлення йде без нього.",gone:"Твій подарунок челенджу більше не діє.",h:"год"},
+    de:{won:"🎁 Du hast {p} GRATIS gewonnen!",need:"Lege Produkte für mindestens 500 EGP in den Warenkorb – das Geschenk kommt automatisch dazu.",ok:"Kommt GRATIS zu dieser Bestellung ✓",left:"noch {h} gültig",row:"🎁 Geschenk: {p}",free:"GRATIS",used:"Diese Telefonnummer hat schon ein Challenge-Geschenk erhalten – die Bestellung geht ohne es weiter.",gone:"Dein Challenge-Geschenk ist nicht mehr gültig.",h:"Std."},
+    ar:{won:"🎁 كسبت {p} ببلاش!",need:"حط منتجات بـ 500 جنيه على الأقل – والهدية بتتضاف للطلب لوحدها.",ok:"هتتضاف للطلب ده ببلاش ✓",left:"صالحة {h} كمان",row:"🎁 هدية: {p}",free:"ببلاش",used:"الرقم ده خد هدية التحدي قبل كده – الطلب هيكمل من غيرها.",gone:"هدية التحدي بتاعتك خلصت صلاحيتها.",h:"ساعة"}
+  };
+  function L(){ var l = (typeof displayLanguage === "string" && displayLanguage) || "en"; return TX[l] ? l : "en"; }
+  function x(k, o){ var s = TX[L()][k] || TX.en[k]; return o ? s.replace(/\{(\w+)\}/g, function(_, a){ return o[a]; }) : s; }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+  function rpc(fn, args){
+    return fetch(SB_URL + "/rest/v1/rpc/" + fn, { method:"POST", headers:SB_HEADERS, body:JSON.stringify(args) }).then(function(r){ if(!r.ok) throw new Error("rpc"); return r.json(); });
+  }
+  function get(){ try{ var g = JSON.parse(localStorage.getItem(KEY) || "null"); if(g && g.code && NAME[g.prize] && g.exp > Date.now() && !g.used) return g; }catch(e){} return null; }
+  function put(g){ try{ if(g) localStorage.setItem(KEY, JSON.stringify(g)); else localStorage.removeItem(KEY); }catch(e){} }
+  function hoursLeft(g){ return Math.max(1, Math.ceil((g.exp - Date.now()) / 36e5)) + " " + x("h"); }
+  function toast(m){ try{ if(typeof showToast === "function") showToast(m); }catch(e){} }
+  function paidTotal(){ try{ return Object.keys(cart).reduce(function(s, k){ var p = products[k]; return s + (p && cart[k] > 0 ? livePrice(p) * cart[k] : 0); }, 0); }catch(e){ return 0; } }
+  function refresh(){
+    try{ var c = document.getElementById("cartOverlay"); if(c && c.classList.contains("open")) renderCart(); }catch(e){}
+    try{ var k = document.getElementById("checkoutOverlay"); if(k && (k.classList.contains("active") || k.classList.contains("show"))) renderCheckout(); }catch(e){}
+  }
+
+  /* arriving from the challenge page: ?gift=CODE (the gift is also saved on the phone by the challenge page itself) */
+  try{
+    var q = new URLSearchParams(location.search), code = (q.get("gift") || "").trim().toUpperCase();
+    if(code){
+      q.delete("gift");
+      try{ history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash); }catch(e){}
+    }
+    var have = get();
+    var check = code || (have && have.code);
+    if(check){
+      rpc("sc_gift_check", { p_code:check, p_phone:"" }).then(function(r){
+        if(r && r.status === "ok"){
+          var g = { code:check, prize:r.prize, exp:new Date(r.expires_at).getTime() };
+          put(g); refresh();
+          if(code) setTimeout(function(){ toast(x("won", { p:SHORT[g.prize] })); }, 1200);
+        } else if(have && have.code === check){ put(null); refresh(); }
+      }).catch(function(){});
+    }
+  }catch(e){}
+
+  /* basket: a gift line above the totals */
+  function drawCart(){
+    try{
+      var sum = document.getElementById("cartSummary"), bar = document.getElementById("scGiftBar"), g = get();
+      if(!sum || !g){ if(bar) bar.remove(); return; }
+      if(!bar){ bar = document.createElement("div"); bar.id = "scGiftBar"; sum.parentNode.insertBefore(bar, sum); }
+      bar.setAttribute("dir", L() === "ar" ? "rtl" : "ltr");
+      bar.style.cssText = "margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#E8F7EE;border:1px solid #9ad8b2;color:#14532d;font-size:13px;font-weight:700;line-height:1.4";
+      bar.innerHTML = "<b>" + esc(x("won", { p:SHORT[g.prize] })) + "</b><br>" + esc(paidTotal() >= 500 ? x("ok") : x("need")) + ' <span style="opacity:.7">· ' + esc(x("left", { h:hoursLeft(g) })) + "</span>";
+    }catch(e){}
+  }
+  if(typeof renderCart === "function"){
+    var _rc = renderCart;
+    window.renderCart = renderCart = function(){ var r = _rc.apply(this, arguments); drawCart(); return r; };
+  }
+
+  /* checkout: a FREE row in the totals; the phone is checked as soon as it is valid (one gift per number) */
+  var checked = "";
+  if(typeof renderCheckout === "function"){
+    var _rk = renderCheckout;
+    window.renderCheckout = renderCheckout = function(){
+      var r = _rk.apply(this, arguments);
+      try{
+        var g = get(), box = document.getElementById("checkoutTotalBox");
+        if(g && box && !box.querySelector(".sc-gift-row")){
+          var d = document.createElement("div"); d.className = "checkout-total-row sc-gift-row";
+          d.innerHTML = "<span>" + esc(x("row", { p:SHORT[g.prize] })) + '</span><span style="color:#1f9d55;font-weight:900">' + esc(x("free")) + "</span>";
+          box.insertBefore(d, box.firstChild);
+        }
+        var po = window.__pendingOrder, ph = po && po.customer_phone;
+        if(g && ph && ph !== checked){
+          checked = ph;
+          rpc("sc_gift_check", { p_code:g.code, p_phone:ph }).then(function(res){
+            if(res && res.status === "phone_used"){ toast(x("used")); g.skip = ph; put(g); renderCheckout(); }
+            else if(res && res.status !== "ok"){ put(null); toast(x("gone")); renderCheckout(); }
+          }).catch(function(){});
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+  function active(){ var g = get(); if(!g) return null; try{ var po = window.__pendingOrder; if(g.skip && po && po.customer_phone === g.skip) return null; }catch(e){} return g; }
+  /* re-wrap so the FREE row is hidden when this phone number already used a gift */
+  if(typeof renderCheckout === "function"){
+    var _rk2 = renderCheckout;
+    window.renderCheckout = renderCheckout = function(){
+      var r = _rk2.apply(this, arguments);
+      try{ if(!active()){ var row = document.querySelector("#checkoutTotalBox .sc-gift-row"); if(row) row.remove(); } }catch(e){}
+      return r;
+    };
+  }
+
+  /* WhatsApp message + receipt */
+  if(typeof buildInvoiceText === "function"){
+    var _bit = buildInvoiceText;
+    window.buildInvoiceText = buildInvoiceText = function(){
+      var s = _bit.apply(this, arguments), g = active();
+      if(!g) return s;
+      var line = "\n🎁 FREE GIFT (10-sec challenge " + g.code + "): " + NAME[g.prize] + " x1 = 0 EGP";
+      var i = s.indexOf("\n\n━━━━━━━━━━");
+      return i >= 0 ? s.slice(0, i) + line + s.slice(i) : s + line;
+    };
+  }
+  if(typeof buildInvoiceHTML === "function"){
+    var _bih = buildInvoiceHTML;
+    window.buildInvoiceHTML = buildInvoiceHTML = function(){
+      var s = _bih.apply(this, arguments), g = active();
+      if(!g) return s;
+      return s.replace('<div class="inv-row inv-total">', '<div class="inv-row"><span>🎁 ' + esc(NAME[g.prize]) + ' (gift ' + esc(g.code) + ')</span><span>FREE</span></div><div class="inv-row inv-total">');
+    };
+  }
+
+  /* the order: the gift goes in as a 0 EGP item (English name for the pharmacy), then it is marked used */
+  if(typeof createConfirmedOrder === "function"){
+    var _co = createConfirmedOrder;
+    createConfirmedOrder = async function(order){
+      var g = active(), use = false;
+      if(g && order){
+        try{
+          var res = await rpc("sc_gift_check", { p_code:g.code, p_phone:order.customer_phone || "" });
+          use = !!(res && res.status === "ok");
+          if(res && res.status === "phone_used"){ g.skip = order.customer_phone; put(g); }
+          else if(!use) put(null);
+        }catch(e){ use = true; /* no connection: send it, the pharmacy sees the code */ }
+      }
+      if(order && order.items){
+        order.items = order.items.filter(function(i){ return !(i && /^🎁 FREE GIFT/.test(i.name || "")); });
+        if(use){
+          order.items.push({ name:"🎁 FREE GIFT – " + NAME[g.prize] + " (10-sec challenge " + g.code + ")", qty:1, price:0, total:0 });
+          order.note = ((order.note ? order.note + " | " : "") + "🎁 GIFT " + g.code + ": " + NAME[g.prize]);
+        }
+      }
+      var row = await _co.apply(this, arguments);
+      if(use && row && row.id){
+        rpc("sc_gift_claim", { p_code:g.code, p_phone:order.customer_phone || "", p_order:row.id }).catch(function(){});
+        g.used = true; put(g);
+        setTimeout(function(){ try{ drawCart(); }catch(e){} }, 300);
+      }
+      return row;
+    };
+  }
+  setTimeout(drawCart, 1500);
+})();
+</script>
