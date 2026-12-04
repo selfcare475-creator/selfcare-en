@@ -39,10 +39,19 @@ h1{font-size:27px;font-weight:900;text-align:center;color:var(--navy-dark);line-
 button.pz{cursor:pointer}
 button.pz:active,button.pz.sel{border-color:var(--orange);background:var(--orange-tint)}
 .lbl{font-size:12.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 2px 10px;text-align:center}
-.clock{background:#111;border-radius:18px;padding:18px 10px;text-align:center;box-shadow:inset 0 0 0 4px #2a2a2a,0 8px 24px #0004}
-.digits{font-family:"Courier New",ui-monospace,monospace;font-weight:900;font-size:76px;letter-spacing:2px;color:#ff2a2a;text-shadow:0 0 14px #ff2a2a99,0 0 3px #ff6b6b;line-height:1;direction:ltr}
-.digits small{font-size:.5em}
-.target{color:#ffb4b4;font-weight:800;font-size:13px;margin-top:8px;opacity:.85}
+.clock{position:relative;border-radius:26px;padding:22px 10px 18px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#2f4a7a 0%,#16233d 55%,#0d1628 100%);box-shadow:0 14px 34px #0d162855,inset 0 1px 0 #ffffff1a;overflow:hidden}
+.clock:before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,#d6501b33,transparent);pointer-events:none}
+.ring{position:relative;width:250px;height:250px;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:#ffffff14;stroke-width:14}
+.ring .fg{fill:none;stroke:url(#gr);stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 0 8px #ff7a3d99);transition:stroke .25s}
+.ring.win .fg{stroke:#22c55e;filter:drop-shadow(0 0 10px #22c55eaa)}
+.ring.lose .fg{stroke:#ef4444;filter:drop-shadow(0 0 10px #ef4444aa)}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.digits{font-family:'Nunito',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:900;font-size:68px;letter-spacing:-1px;color:#fff;line-height:1;direction:ltr;text-shadow:0 4px 18px #0006}
+.digits small{font-size:.55em;opacity:.75}
+.unit{font-size:12px;font-weight:900;letter-spacing:3px;color:#9fb3d6;margin-top:6px;text-transform:uppercase}
+.target{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#ffffff12;border:1px solid #ffffff22;color:#e6ecf7;font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
 .go{display:block;width:100%;margin-top:14px;height:74px;border:0;border-radius:999px;font:inherit;font-size:26px;font-weight:900;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#e53935,#b71c1c);box-shadow:0 7px 0 #7f1010,0 12px 24px #b71c1c66;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .go.start{background:linear-gradient(180deg,#22b35e,#178a46);box-shadow:0 7px 0 #0f5e2f,0 12px 24px #178a4666}
 .go:active{transform:translateY(5px);box-shadow:0 2px 0 #7f1010}
@@ -82,7 +91,11 @@ button.pz:active,button.pz.sel{border-color:var(--orange);background:var(--orang
 
   <div class="card" id="gameCard">
     <div class="clock">
-      <div class="digits" id="digits">00.<small>00</small></div>
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#D6501B"/></linearGradient></defs>
+          <circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+        <div class="mid"><div class="digits" id="digits">00.<small>00</small></div><div class="unit">sec</div></div>
+      </div>
       <div class="target" id="t_target"></div>
     </div>
     <button class="go start" id="goBtn" type="button"></button>
@@ -212,7 +225,7 @@ function rpc(fn, args){
 }
 
 /* static texts */
-$("t_title").textContent = t.title; $("t_sub").textContent = t.sub; $("t_target").textContent = t.target;
+$("t_title").textContent = t.title; $("t_sub").textContent = t.sub; $("t_target").textContent = "🎯 " + t.target; document.querySelector(".unit").textContent = ({cs:"sekund",sk:"sekúnd",pl:"sekund",ru:"секунд",ua:"секунд",de:"Sekunden",ar:"ثانية"})[lang] || "seconds";
 $("t_prize").textContent = t.prize; $("t_rules").textContent = t.rules; $("shareBtn").textContent = t.share;
 $("t_shopT").textContent = t.shopT; $("t_shopB").textContent = t.shopB; $("shopList").innerHTML = t.shopL.map(function(s){ return "<li>" + s + "</li>"; }).join("");
 function showShop(){ $("shopCard").classList.remove("hide"); }
@@ -242,7 +255,8 @@ var g0 = getGift(); if(g0) showGift(g0, false);
 /* the game */
 var btn = $("goBtn"), digits = $("digits"), res = $("res"), leftEl = $("left");
 var running = false, t0 = 0, raf = 0, attempts = null, busy = false;
-function draw(ms){ var s = Math.floor(ms / 1000), cs = Math.floor(ms % 1000 / 10); digits.innerHTML = (s < 10 ? "0" : "") + s + ".<small>" + (cs < 10 ? "0" : "") + cs + "</small>"; }
+var arc = $("arc"), ring = $("ring"), C = 326.73;
+function draw(ms){ var s = Math.floor(ms / 1000), cs = Math.floor(ms % 1000 / 10); digits.innerHTML = (s < 10 ? "0" : "") + s + ".<small>" + (cs < 10 ? "0" : "") + cs + "</small>"; arc.setAttribute("stroke-dashoffset", (C * (1 - Math.min(ms, 10000) / 10000)).toFixed(2)); }
 function tick(){ draw(performance.now() - t0); raf = requestAnimationFrame(tick); }
 function setLeft(n){ attempts = n; if(n <= 0){ leftEl.textContent = t.none; btn.disabled = true; showShop(); } else { leftEl.textContent = fmt(t.left, { n:n }); btn.disabled = false; } }
 function idle(){ btn.className = "go start"; btn.textContent = t.start; }
@@ -257,16 +271,16 @@ function press(e){
     rpc("sc_challenge_play", { p_device:dev }).then(function(n){
       busy = false; n = Number(n);
       if(n < 0){ setLeft(0); idle(); return; }
-      attempts = n; running = true; btn.className = "go"; btn.textContent = t.stop;
+      attempts = n; running = true; ring.className = "ring"; btn.className = "go"; btn.textContent = t.stop;
       t0 = performance.now(); tick();
     }).catch(function(){ busy = false; idle(); res.className = "res bad"; res.textContent = t.err; });
   } else {
     var ms = Math.round(performance.now() - t0);
     running = false; cancelAnimationFrame(raf); draw(ms);
     var shown = (Math.floor(ms / 10) / 100).toFixed(2);
-    if(ms >= 9950 && ms <= 10050){ won(ms, shown); }
+    if(ms >= 9950 && ms <= 10050){ ring.className = "ring win"; won(ms, shown); }
     else {
-      res.className = "res bad"; res.textContent = fmt(attempts > 0 ? t.lose : t.loseLast, { t:shown });
+      ring.className = "ring lose"; res.className = "res bad"; res.textContent = fmt(attempts > 0 ? t.lose : t.loseLast, { t:shown });
       idle(); setLeft(attempts); showShop();
       try{ navigator.vibrate && navigator.vibrate(120); }catch(_){}
     }
