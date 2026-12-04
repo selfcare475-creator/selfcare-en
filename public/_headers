@@ -5,7 +5,3 @@
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 /kits-en.json
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
-
-/r/*
-  Access-Control-Allow-Origin: *
-  Cache-Control: no-store

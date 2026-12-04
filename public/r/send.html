@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><body>sending…<script>
-(async()=>{const fs=(new URLSearchParams(location.search).get('f')||'').split(',').filter(Boolean);
-for(const f of fs){const b=await (await fetch('/r/'+f)).arrayBuffer(); opener.postMessage({scfile:f,buf:b},'*',[b]);}
-document.body.textContent='done '+fs.length; setTimeout(()=>close(),1500);})();
-</script>
