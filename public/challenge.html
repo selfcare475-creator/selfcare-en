@@ -51,6 +51,7 @@ button.pz:active,button.pz.sel{border-color:var(--orange);background:var(--orang
 .digits{font-family:'Nunito',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:900;font-size:68px;letter-spacing:-1px;color:#fff;line-height:1;direction:ltr;text-shadow:0 4px 18px #0006}
 .digits small{font-size:.55em;opacity:.75}
 .unit{font-size:12px;font-weight:900;letter-spacing:3px;color:#9fb3d6;margin-top:6px;text-transform:uppercase}
+.snd{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff2a;background:#ffffff14;color:#fff;font-size:18px;cursor:pointer;line-height:1}
 .target{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#ffffff12;border:1px solid #ffffff22;color:#e6ecf7;font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
 .go{display:block;width:100%;margin-top:14px;height:74px;border:0;border-radius:999px;font:inherit;font-size:26px;font-weight:900;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#e53935,#b71c1c);box-shadow:0 7px 0 #7f1010,0 12px 24px #b71c1c66;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .go.start{background:linear-gradient(180deg,#22b35e,#178a46);box-shadow:0 7px 0 #0f5e2f,0 12px 24px #178a4666}
@@ -91,6 +92,7 @@ button.pz:active,button.pz.sel{border-color:var(--orange);background:var(--orang
 
   <div class="card" id="gameCard">
     <div class="clock">
+      <button class="snd" id="sndBtn" type="button" aria-label="sound">🔊</button>
       <div class="ring" id="ring">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#D6501B"/></linearGradient></defs>
           <circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
@@ -252,12 +254,35 @@ function showGift(g, fresh){
 }
 var g0 = getGift(); if(g0) showGift(g0, false);
 
+
+/* sounds (made in the browser, no files) */
+var AC = null, soundOn = true; try{ soundOn = localStorage.getItem("sc_snd") !== "0"; }catch(e){}
+function ac(){ try{ if(!AC){ var C = window.AudioContext || window.webkitAudioContext; if(C) AC = new C(); } if(AC && AC.state === "suspended") AC.resume(); }catch(e){} return AC; }
+function tone(f, d, type, vol, at){
+  if(!soundOn) return; var a = ac(); if(!a) return;
+  try{ var t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.02); }catch(e){}
+}
+var SND = {
+  start:function(){ tone(660, .12, "triangle", .3); tone(990, .18, "triangle", .3, .1); },
+  tick:function(){ tone(1400, .04, "square", .06); },
+  stop:function(){ tone(420, .08, "square", .15); },
+  win:function(){ [523, 659, 784, 1047].forEach(function(f, i){ tone(f, .22, "triangle", .32, i * .12); }); tone(1319, .5, "sine", .25, .5); },
+  lose:function(){ tone(330, .22, "sawtooth", .16); tone(220, .4, "sawtooth", .16, .2); }
+};
+function sndIcon(){ $("sndBtn").textContent = soundOn ? "🔊" : "🔇"; }
+sndIcon();
+$("sndBtn").addEventListener("click", function(){ soundOn = !soundOn; try{ localStorage.setItem("sc_snd", soundOn ? "1" : "0"); }catch(e){} sndIcon(); if(soundOn){ ac(); tone(880, .08, "triangle", .2); } });
+
 /* the game */
 var btn = $("goBtn"), digits = $("digits"), res = $("res"), leftEl = $("left");
 var running = false, t0 = 0, raf = 0, attempts = null, busy = false;
 var arc = $("arc"), ring = $("ring"), C = 326.73;
 function draw(ms){ var s = Math.floor(ms / 1000), cs = Math.floor(ms % 1000 / 10); digits.innerHTML = (s < 10 ? "0" : "") + s + ".<small>" + (cs < 10 ? "0" : "") + cs + "</small>"; arc.setAttribute("stroke-dashoffset", (C * (1 - Math.min(ms, 10000) / 10000)).toFixed(2)); }
-function tick(){ draw(performance.now() - t0); raf = requestAnimationFrame(tick); }
+var lastSec = 0;
+function tick(){ var ms = performance.now() - t0, sec = Math.floor(ms / 1000); if(sec > lastSec && sec <= 10){ lastSec = sec; SND.tick(); } draw(ms); raf = requestAnimationFrame(tick); }
 function setLeft(n){ attempts = n; if(n <= 0){ leftEl.textContent = t.none; btn.disabled = true; showShop(); } else { leftEl.textContent = fmt(t.left, { n:n }); btn.disabled = false; } }
 function idle(){ btn.className = "go start"; btn.textContent = t.start; }
 idle();
@@ -266,21 +291,22 @@ rpc("sc_challenge_left", { p_device:dev }).then(function(n){ setLeft(Number(n));
 function press(e){
   if(e){ e.preventDefault(); }
   if(busy) return;
+  ac();
   if(!running){
     busy = true; btn.textContent = t.wait; res.textContent = ""; res.className = "res";
     rpc("sc_challenge_play", { p_device:dev }).then(function(n){
       busy = false; n = Number(n);
       if(n < 0){ setLeft(0); idle(); return; }
       attempts = n; running = true; ring.className = "ring"; btn.className = "go"; btn.textContent = t.stop;
-      t0 = performance.now(); tick();
+      t0 = performance.now(); lastSec = 0; SND.start(); tick();
     }).catch(function(){ busy = false; idle(); res.className = "res bad"; res.textContent = t.err; });
   } else {
     var ms = Math.round(performance.now() - t0);
     running = false; cancelAnimationFrame(raf); draw(ms);
     var shown = (Math.floor(ms / 10) / 100).toFixed(2);
-    if(Math.floor(ms / 10) === 1000){ ring.className = "ring win"; won(ms, shown); }
+    if(Math.floor(ms / 10) === 1000){ ring.className = "ring win"; SND.win(); won(ms, shown); }
     else {
-      ring.className = "ring lose"; res.className = "res bad"; res.textContent = fmt(attempts > 0 ? t.lose : t.loseLast, { t:shown });
+      SND.lose(); ring.className = "ring lose"; res.className = "res bad"; res.textContent = fmt(attempts > 0 ? t.lose : t.loseLast, { t:shown });
       idle(); setLeft(attempts); showShop();
       try{ navigator.vibrate && navigator.vibrate(120); }catch(_){}
     }
