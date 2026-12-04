@@ -16250,11 +16250,12 @@ function scTypoSearch(q){
     return true;
   }
   window.scShareItemReady = function(){ tryOpen(true); window.scShareItemReady = null; };
+  /* 4/12 (T: "the card opens cut / half-filled"): open the card once, after the live product data is in
+     (so name, price and "used for" are all there) — wait at most ~4 s, then open with what we have */
   (function poll(){
     tries++;
-    var ok = tryOpen(false);
-    if(window.__scDynLoaded){ if(!ok){ tryOpen(true); } return; }
-    if(tries < 60) setTimeout(poll, ok ? 600 : 250);
+    if(window.__scDynLoaded || tries > 16){ if(!tryOpen(true) && tries < 60) setTimeout(poll, 250); return; }
+    setTimeout(poll, 250);
   })();
 })();
 </script>
