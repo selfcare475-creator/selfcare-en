@@ -11069,6 +11069,7 @@ prepareProductCaches();
 const mainCategoryImages = {
   top: "/cat/top.webp?v=4",
   medicine: "/cat/medicine.webp?v=4",
+  kids: "/cat/kids.webp?v=1",
   supplements: "/cat/supplements.webp?v=4",
   skin: "/cat/skin.webp?v=4",
   hair: "/cat/hair.webp?v=4",
@@ -11331,7 +11332,7 @@ function buildFilters() {
   if(!availableSubs.includes(activeFilter)) activeFilter = availableSubs[0] || "All";
 
   const subHTML = activeMain === "top" ? "" : availableSubs.map(c =>
-    `<button class="filter-btn${c===activeFilter?' active':''}" data-cat="${c.replace(/"/g, '&quot;')}" onclick="setFilter('${c}')">${cleanCatLabel(c)}</button>`
+    `<button class="filter-btn${c===activeFilter?' active':''}" data-cat="${c.replace(/"/g, '&quot;')}" onclick="setFilter('${c}')">${activeMain==="kids"?catLabel(c):cleanCatLabel(c)}</button>`
   ).join("");
 
   var __scRow0 = document.querySelector("#filters .main-filters"); var __scX = __scRow0 ? __scRow0.scrollLeft : 0;
