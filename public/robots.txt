@@ -63,3 +63,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://selfcare-en.com/sitemap.xml
+Sitemap: https://selfcare-en.com/sitemap-products.xml
