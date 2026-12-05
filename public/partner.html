@@ -206,13 +206,20 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
       foot = function(k, cur){ return (per === "w" ? pill(cur, sum(prev7, k)) : '') + '<span class="pill eq">' + lab + '</span>'; };
       h += '<div style="display:flex;gap:6px;margin:14px 0 2px;flex-wrap:wrap">' + [["w", M.p7], ["m", M.pm], ["a", M.pa]].map(function(o){
              return '<button data-per="' + o[0] + '" style="border:0;border-radius:999px;padding:8px 14px;font:800 13px inherit;cursor:pointer;' + (per === o[0] ? 'background:#1F3151;color:#fff' : 'background:#e8edf5;color:#1F3151') + '">' + o[1] + '</button>'; }).join("") + '</div>';
+      /* 5/12 (T): tidy layout — money first (earnings, orders), visits full width, sales + profit as one wide card */
+      var tr = function(k, cur){ var pr = sum(prev7, k); return (per === "w" && cur !== pr) ? pill(cur, pr) : ''; };
+      var ft = function(k, cur){ return tr(k, cur) + '<span class="pill eq">' + lab + '</span>'; };
+      var wide = function(html){ return html.replace('<div class="stat"', '<div class="stat" style="grid-column:1/-1;min-height:0"'); };
+      var pp = Number(a.profit_pct) || 25;
       h += '<div class="stats">' +
-        stat(IC.eye, 'var(--i2b)', 'var(--i2)', M.vis, num(PV) + '<small style="font-size:18px"> (' + num(PU) + ')</small>', foot("v", PV)) +
-        stat(IC.bag, 'var(--i1b)', 'var(--i1)', M.ord, num(PO), foot("n", PO)) +
-        stat(IC.star, 'var(--i3b)', 'var(--i3)', M.earn, egp(PE) + '<small>EGP</small>', foot("m", PE)) +
-        /* 5/12 (T): profit on its own line so it is readable */
-        (a.sales != null ? stat(IC.bag, 'var(--i3b)', 'var(--i3)', (L.salesT || 'Total sales'), egp(PS) + '<small>EGP</small>' +
-            '<div style="font-size:15px;color:#15803d;font-weight:900;margin-top:6px;line-height:1.3">' + (L.profitT || 'profit') + ' ' + (Number(a.profit_pct) || 25) + '% ≈ ' + egp(Math.round(PS * (Number(a.profit_pct) || 25) / 100)) + ' <small style="font-size:11px">EGP</small></div>', '<span class="pill eq">' + lab + '</span>') : '') +
+        stat(IC.star, 'var(--i3b)', 'var(--i3)', M.earn, egp(PE) + '<small>EGP</small>', ft("m", PE)) +
+        stat(IC.bag, 'var(--i1b)', 'var(--i1)', M.ord, num(PO), ft("n", PO)) +
+        wide(stat(IC.eye, 'var(--i2b)', 'var(--i2)', M.vis, num(PV) + '<small style="font-size:18px"> (' + num(PU) + ')</small>', ft("v", PV))) +
+        (a.sales != null ? wide('<div class="stat"><div class="hd"><span class="ic" style="background:var(--i3b);color:var(--i3)">' + IC.bag + '</span><span class="t">' + (L.salesT || 'Total sales') + '</span></div>' +
+           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0">' +
+             '<div><div style="font-size:12px;color:var(--muted);font-weight:700">' + (L.salesT || 'Total sales') + '</div><div style="font-size:24px;font-weight:800">' + egp(PS) + ' <small style="font-size:12px;color:var(--muted)">EGP</small></div></div>' +
+             '<div><div style="font-size:12px;color:#15803d;font-weight:700">' + (L.profitT || 'profit') + ' ' + pp + '% (' + (L.approxT || 'approx.') + ')</div><div style="font-size:24px;font-weight:800;color:#15803d">' + egp(Math.round(PS * pp / 100)) + ' <small style="font-size:12px">EGP</small></div></div>' +
+           '</div><div class="ft"><span class="pill eq">' + lab + '</span></div></div>') : '') +
         '</div>';
     } else
     h += '<div class="stats">' +
@@ -223,14 +230,18 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
       /* 24/11/2026 (T): total sales (products only) + profit in brackets, only for promoters with show_sales */
       (a.sales != null ? stat(IC.bag, 'var(--i3b)', 'var(--i3)', (L.salesT || 'Total sales') + ' (' + (L.profitT || 'profit') + ' ' + (Number(a.profit_pct) || 25) + '% ' + (L.approxT || 'approx.') + ')', egp(a.sales) + '<small>EGP</small><small style="font-size:20px;color:#15803d;font-weight:800"> (' + egp(Math.round(a.sales * (Number(a.profit_pct) || 25) / 100)) + ')</small>', '<span class="pill eq">' + L.allTime + '</span>').replace('<div class="stat">', '<div class="stat" style="grid-column:1/-1">') : '') +
       '</div>';
+    var hc0 = h.length;
     h += '<div class="hero" style="background:linear-gradient(145deg,#1F3151,#2D4876);box-shadow:0 18px 40px rgba(31,49,81,.3)"><div class="lbl">' + L.chart + ' <small style="opacity:.8;font-weight:600">· ' + L.last30 + '</small></div>' +
          '<div class="legend"><span><i style="background:#8fd0ff"></i>' + L.cv + '</span><span><i style="background:#f7d154"></i>' + L.cb + '</span></div>' + (days.length > 1 ? bars(days) : '') + '</div>';
     h += '<div class="card"><h3>' + L.hist + '<small>' + L.last30 + '</small></h3><div class="sub" style="margin-top:6px">' + (V2 ? pill(sum(last7, "m"), sum(prev7, "m")) : pill(sum(last7, "p"), sum(prev7, "p"))) + ' ' + L.vs + '</div>' + (days.length > 1 ? line(days.map(function(x){ return {d: x.d, m: V2 && x.m != null ? +x.m : Math.round((+x.p || 0) * pv)}; }), "m") : '') + '</div>';
+    var hl0 = h.length;
     h += '<div class="card"><h3>' + L.yourLink + '</h3><div class="link"><input readonly value="' + esc(D.link) + '"><button class="btn" id="cp">' + L.copy + '</button>' + (navigator.share ? '<button class="btn ghost" id="sh">' + L.share + '</button>' : '') + '</div></div>';
+    var hp0 = h.length;
     h += '<div class="card"><h3>' + L.payouts + '</h3>' + ((D.payouts || []).length ? D.payouts.map(function(q){
       var per = (V2 && q.to) ? '<div style="font-size:12px;color:#6b7891;margin-top:2px">' + (q.from ? M.forP + ' ' + dt(new Date(new Date(q.from).getTime() + 1000), {day:"numeric", month:"short"}) + ' – ' : M.upto + ' ') + dt(new Date(new Date(q.to).getTime() - 1000), {day:"numeric", month:"short"}) + (q.orders != null ? ' · ' + q.orders + ' ' + M.ordersW : '') + '</div>' : '';
       return '<div class="pay"><span class="ic">' + IC.gift + '</span><div class="t"><b>' + L.paid + ' · ' + dt(q.paid_at) + '</b>' + per + '</div><div class="p">' + egp(q.amount) + ' EGP</div></div>';
     }).join("") : '<div class="empty">' + L.noPay + '</div>') + '</div>';
+    if(V2){ var charts = h.slice(hc0, hl0), link = h.slice(hl0, hp0), pays = h.slice(hp0); h = h.slice(0, hc0) + pays + link + charts; } /* 5/12 (T): payouts, link, then charts */
     h += '<p class="note">' + (V2 ? M.note : L.note2) + '</p>';
     h += '<div class="card"><h3>' + (VID[document.documentElement.lang] || VID.en) + '</h3><video class="howvid" controls playsinline preload="none" poster="/media/partner-how-it-works.jpg"><source src="/media/partner-how-it-works.mp4" type="video/mp4"></video></div>';
     h += '<div class="foot">Self Care Pharmacy · Hurghada</div>';
