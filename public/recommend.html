@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recommend Self Care Pharmacy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-48.png">
+<!-- 5/12/2026 (T): every review request now goes to the "Self Care Pharmacy Premium" Facebook page.
+     This page shows the customer exactly where to tap (Yes), then opens the page's recommendations. -->
+<style>
+:root{--ink:#1F3151;--muted:#6b7891;--brand:#C2410C;--fb:#1877F2;--bg:#F6F4F1;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:440px;margin:0 auto;padding:22px 16px 34px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brand img{width:44px;height:44px;border-radius:50%;background:#111;object-fit:contain}
+.brand b{font-size:16px}.brand small{display:block;color:var(--muted);font-size:12px}
+h1{font-size:22px;line-height:1.25;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:15px}
+.steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(31,49,81,.06);font-size:15px}
+.steps .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.mock{background:#242526;border-radius:16px;padding:16px 14px 18px;margin:0 0 18px;color:#e4e6eb;position:relative}
+.mock .q{font-weight:700;font-size:15px;text-align:center;margin-bottom:12px}
+.mock .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock .b{border-radius:8px;padding:10px;text-align:center;font-weight:700;font-size:15px;background:#3a3b3c}
+.mock .yes{background:var(--fb);color:#fff;outline:3px solid #ffd54a;outline-offset:2px}
+.mock .hand{position:absolute;left:24%;bottom:-14px;font-size:30px;animation:tap 1.2s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.mock .hand{animation:none}}
+.cta{display:block;text-align:center;background:var(--fb);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:15px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(24,119,242,.3)}
+.note{color:var(--muted);font-size:13px;text-align:center;margin:12px 0 0}
+.thanks{text-align:center;margin-top:22px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/sc-logo-white.png?v=1" alt=""><div><b>Self Care Pharmacy</b><small>Hurghada</small></div></div>
+  <h1 id="h"></h1>
+  <p class="lead" id="lead"></p>
+  <ol class="steps">
+    <li><span class="n">1</span><span id="s1"></span></li>
+    <li><span class="n">2</span><span id="s2"></span></li>
+    <li><span class="n">3</span><span id="s3"></span></li>
+  </ol>
+  <div class="mock" aria-hidden="true">
+    <div class="q" id="mq"></div>
+    <div class="row"><div class="b yes" id="my"></div><div class="b" id="mn"></div></div>
+    <div class="hand">👆</div>
+  </div>
+  <a class="cta" id="go" href="https://www.facebook.com/profile.php?id=61596810675418&sk=reviews"></a>
+  <p class="note" id="note"></p>
+  <p class="thanks" id="ty"></p>
+</main>
+<script>
+(function(){
+  var FB = "https://www.facebook.com/profile.php?id=61596810675418&sk=reviews";
+  var T = {
+    en:{h:"Recommend us on Facebook",lead:"It takes 20 seconds and really helps other guests find us.",s1:"Tap the blue button below – our Facebook page opens.",s2:"You will see “Do you recommend Self Care Pharmacy Premium?” – tap <b>Yes</b>.",s3:"Write a few words if you like, then tap <b>Post</b>.",mq:"Do you recommend Self Care Pharmacy Premium?",my:"Yes",mn:"No",go:"Open our Facebook page",note:"Don’t see the question? Tap “Reviews” on the page.",ty:"Thank you! 💚"},
+    cs:{h:"Doporučte nás na Facebooku",lead:"Zabere to 20 vteřin a moc to pomůže dalším hostům.",s1:"Klepněte na modré tlačítko níže – otevře se naše stránka na Facebooku.",s2:"Uvidíte „Doporučujete Self Care Pharmacy Premium?“ – klepněte na <b>Ano</b>.",s3:"Pokud chcete, napište pár slov a klepněte na <b>Zveřejnit</b>.",mq:"Doporučujete Self Care Pharmacy Premium?",my:"Ano",mn:"Ne",go:"Otevřít naši stránku na Facebooku",note:"Nevidíte otázku? Klepněte na stránce na „Recenze“.",ty:"Děkujeme! 💚"},
+    sk:{h:"Odporučte nás na Facebooku",lead:"Trvá to 20 sekúnd a veľmi to pomôže ďalším hosťom.",s1:"Ťuknite na modré tlačidlo nižšie – otvorí sa naša stránka na Facebooku.",s2:"Uvidíte „Odporúčate Self Care Pharmacy Premium?“ – ťuknite na <b>Áno</b>.",s3:"Ak chcete, napíšte pár slov a ťuknite na <b>Zverejniť</b>.",mq:"Odporúčate Self Care Pharmacy Premium?",my:"Áno",mn:"Nie",go:"Otvoriť našu stránku na Facebooku",note:"Nevidíte otázku? Ťuknite na stránke na „Recenzie“.",ty:"Ďakujeme! 💚"},
+    pl:{h:"Poleć nas na Facebooku",lead:"Zajmie to 20 sekund i bardzo pomoże innym gościom.",s1:"Kliknij niebieski przycisk poniżej – otworzy się nasza strona na Facebooku.",s2:"Zobaczysz „Czy polecasz Self Care Pharmacy Premium?” – kliknij <b>Tak</b>.",s3:"Jeśli chcesz, napisz kilka słów i kliknij <b>Opublikuj</b>.",mq:"Czy polecasz Self Care Pharmacy Premium?",my:"Tak",mn:"Nie",go:"Otwórz naszą stronę na Facebooku",note:"Nie widzisz pytania? Kliknij „Opinie” na stronie.",ty:"Dziękujemy! 💚"},
+    ru:{h:"Порекомендуйте нас в Facebook",lead:"Это займёт 20 секунд и очень поможет другим гостям.",s1:"Нажмите синюю кнопку ниже – откроется наша страница в Facebook.",s2:"Вы увидите «Вы рекомендуете Self Care Pharmacy Premium?» – нажмите <b>Да</b>.",s3:"Если хотите, напишите пару слов и нажмите <b>Опубликовать</b>.",mq:"Вы рекомендуете Self Care Pharmacy Premium?",my:"Да",mn:"Нет",go:"Открыть нашу страницу в Facebook",note:"Не видите вопрос? Нажмите «Отзывы» на странице.",ty:"Спасибо! 💚"},
+    uk:{h:"Порекомендуйте нас у Facebook",lead:"Це займе 20 секунд і дуже допоможе іншим гостям.",s1:"Натисніть синю кнопку нижче – відкриється наша сторінка у Facebook.",s2:"Ви побачите «Ви рекомендуєте Self Care Pharmacy Premium?» – натисніть <b>Так</b>.",s3:"Якщо хочете, напишіть кілька слів і натисніть <b>Опублікувати</b>.",mq:"Ви рекомендуєте Self Care Pharmacy Premium?",my:"Так",mn:"Ні",go:"Відкрити нашу сторінку у Facebook",note:"Не бачите питання? Натисніть «Відгуки» на сторінці.",ty:"Дякуємо! 💚"},
+    de:{h:"Empfehlen Sie uns auf Facebook",lead:"Es dauert 20 Sekunden und hilft anderen Gästen sehr.",s1:"Tippen Sie unten auf den blauen Button – unsere Facebook-Seite öffnet sich.",s2:"Sie sehen „Empfiehlst du Self Care Pharmacy Premium?“ – tippen Sie auf <b>Ja</b>.",s3:"Schreiben Sie gern ein paar Worte und tippen Sie auf <b>Posten</b>.",mq:"Empfiehlst du Self Care Pharmacy Premium?",my:"Ja",mn:"Nein",go:"Unsere Facebook-Seite öffnen",note:"Sie sehen die Frage nicht? Tippen Sie auf der Seite auf „Bewertungen“.",ty:"Vielen Dank! 💚"}
+  };
+  var q = new URLSearchParams(location.search), l = (q.get("lang") || "").toLowerCase();
+  if (l === "ua") l = "uk";
+  if (!T[l]) { var n = (navigator.language || "en").slice(0, 2).toLowerCase(); l = T[n] ? n : "en"; }
+  var t = T[l]; document.documentElement.lang = l;
+  ["h","lead","s1","s2","s3","mq","my","mn","go","note","ty"].forEach(function(k){ document.getElementById(k).innerHTML = t[k]; });
+  document.getElementById("go").href = FB;
+  document.title = t.h + " – Self Care Pharmacy";
+})();
+</script>
+</body>
+</html>
