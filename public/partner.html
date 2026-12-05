@@ -198,9 +198,10 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
       /* 5/12 (T): period switch — 7 days / this month / all time (not only the last 7 days) */
       var mon = (days.length ? days[days.length - 1].d.slice(0, 7) : ""), thisM = days.filter(function(x){ return x.d.slice(0, 7) === mon; });
       var PV, PO, PU, PE, foot;
-      if(per === "w"){ PV = sum(last7, "v"); PU = sum(last7, "u"); PO = sum(last7, "n"); PE = sum(last7, "m"); }
-      else if(per === "a"){ PV = a.visits; PU = a.people; PO = a.orders; PE = a.earned; }
-      else { PV = sum(thisM, "v"); PU = sum(thisM, "u"); PO = sum(thisM, "n"); PE = sum(thisM, "m"); if(PO === b.orders) PE = b.money; }
+      var PS;
+      if(per === "w"){ PV = sum(last7, "v"); PU = sum(last7, "u"); PO = sum(last7, "n"); PE = sum(last7, "m"); PS = sum(last7, "s"); }
+      else if(per === "a"){ PV = a.visits; PU = a.people; PO = a.orders; PE = a.earned; PS = a.sales; }
+      else { PV = sum(thisM, "v"); PU = sum(thisM, "u"); PO = sum(thisM, "n"); PE = sum(thisM, "m"); PS = sum(thisM, "s"); if(PO === b.orders) PE = b.money; }
       var lab = per === "w" ? M.p7 : per === "a" ? M.pa : M.pm;
       foot = function(k, cur){ return (per === "w" ? pill(cur, sum(prev7, k)) : '') + '<span class="pill eq">' + lab + '</span>'; };
       h += '<div style="display:flex;gap:6px;margin:14px 0 2px;flex-wrap:wrap">' + [["w", M.p7], ["m", M.pm], ["a", M.pa]].map(function(o){
@@ -210,8 +211,8 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
         stat(IC.bag, 'var(--i1b)', 'var(--i1)', M.ord, num(PO), foot("n", PO)) +
         stat(IC.star, 'var(--i3b)', 'var(--i3)', M.earn, egp(PE) + '<small>EGP</small>', foot("m", PE)) +
         /* 5/12 (T): profit on its own line so it is readable */
-        (a.sales != null ? stat(IC.bag, 'var(--i3b)', 'var(--i3)', (L.salesT || 'Total sales'), egp(a.sales) + '<small>EGP</small>' +
-            '<div style="font-size:15px;color:#15803d;font-weight:900;margin-top:6px;line-height:1.3">' + (L.profitT || 'profit') + ' ' + (Number(a.profit_pct) || 25) + '% ≈ ' + egp(Math.round(a.sales * (Number(a.profit_pct) || 25) / 100)) + ' <small style="font-size:11px">EGP</small></div>', '<span class="pill eq">' + L.allTime + '</span>') : '') +
+        (a.sales != null ? stat(IC.bag, 'var(--i3b)', 'var(--i3)', (L.salesT || 'Total sales'), egp(PS) + '<small>EGP</small>' +
+            '<div style="font-size:15px;color:#15803d;font-weight:900;margin-top:6px;line-height:1.3">' + (L.profitT || 'profit') + ' ' + (Number(a.profit_pct) || 25) + '% ≈ ' + egp(Math.round(PS * (Number(a.profit_pct) || 25) / 100)) + ' <small style="font-size:11px">EGP</small></div>', '<span class="pill eq">' + lab + '</span>') : '') +
         '</div>';
     } else
     h += '<div class="stats">' +
