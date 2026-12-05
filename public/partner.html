@@ -217,8 +217,8 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
         wide(stat(IC.eye, 'var(--i2b)', 'var(--i2)', M.vis, num(PV) + '<small style="font-size:18px"> (' + num(PU) + ')</small>', ft("v", PV))) +
         (a.sales != null ? wide('<div class="stat"><div class="hd"><span class="ic" style="background:var(--i3b);color:var(--i3)">' + IC.bag + '</span><span class="t">' + (L.salesT || 'Total sales') + '</span></div>' +
            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0">' +
-             '<div><div style="font-size:12px;color:var(--muted);font-weight:700">' + (L.salesT || 'Total sales') + '</div><div style="font-size:24px;font-weight:800">' + egp(PS) + ' <small style="font-size:12px;color:var(--muted)">EGP</small></div></div>' +
-             '<div><div style="font-size:12px;color:#15803d;font-weight:700">' + (L.profitT || 'profit') + ' ' + pp + '% (' + (L.approxT || 'approx.') + ')</div><div style="font-size:24px;font-weight:800;color:#15803d">' + egp(Math.round(PS * pp / 100)) + ' <small style="font-size:12px">EGP</small></div></div>' +
+             '<div><div style="font-size:24px;font-weight:800">' + egp(PS) + ' <small style="font-size:12px;color:var(--muted)">EGP</small></div></div>' +
+             '<div><div style="font-size:24px;font-weight:800;color:#15803d">' + egp(Math.round(PS * pp / 100)) + ' <small style="font-size:12px">EGP</small></div><div style="font-size:12px;color:#15803d;font-weight:700">' + (L.profitT || 'profit') + ' ' + pp + '% (' + (L.approxT || 'approx.') + ')</div></div>' +
            '</div><div class="ft"><span class="pill eq">' + lab + '</span></div></div>') : '') +
         '</div>';
     } else
