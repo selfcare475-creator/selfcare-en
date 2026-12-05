@@ -112,16 +112,16 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
   };
   var app = document.getElementById("app");
   var tok = (new URLSearchParams(location.search).get("k") || "").trim();
-  var L = T.en, loc = "en-GB", D = null, mode = "v";
+  var L = T.en, loc = "en-GB", D = null, mode = "v", per = "m";
   /* 5/12/2026 (T): clearer account — earned / paid / due, real last-7-days cards, payout periods (tried on code 110 first) */
   var L2 = {
-    en:{acct:"Your account",earned:"Earned so far",paid:"Paid to you",due:"Due to you",dueSub:"orders since your last payout",w7:"Last 7 days",ord:"Orders",earn:"Earnings",vis:"Visits (people)",forP:"for",upto:"up to",start:"start",ordersW:"orders",note:"You earn on every order that comes through your link or QR code – new and returning customers. Cancelled orders do not count. Numbers update live."},
-    ru:{acct:"Ваш счёт",earned:"Заработано всего",paid:"Выплачено",due:"К выплате",dueSub:"заказы после последней выплаты",w7:"Последние 7 дней",ord:"Заказы",earn:"Заработок",vis:"Визиты (люди)",forP:"за",upto:"до",start:"начала",ordersW:"заказов",note:"Вы получаете вознаграждение за каждый заказ по вашей ссылке или QR-коду – от новых и постоянных клиентов. Отменённые заказы не считаются. Данные обновляются онлайн."},
-    uk:{acct:"Ваш рахунок",earned:"Зароблено всього",paid:"Виплачено",due:"До виплати",dueSub:"замовлення після останньої виплати",w7:"Останні 7 днів",ord:"Замовлення",earn:"Заробіток",vis:"Візити (люди)",forP:"за",upto:"до",start:"початку",ordersW:"замовлень",note:"Ви отримуєте винагороду за кожне замовлення за вашим посиланням або QR-кодом – від нових і постійних клієнтів. Скасовані замовлення не враховуються. Дані оновлюються онлайн."},
-    cs:{acct:"Váš účet",earned:"Vyděláno celkem",paid:"Vyplaceno",due:"K výplatě",dueSub:"objednávky od poslední výplaty",w7:"Posledních 7 dní",ord:"Objednávky",earn:"Výdělek",vis:"Návštěvy (lidé)",forP:"za",upto:"do",start:"začátku",ordersW:"objednávek",note:"Odměnu dostáváte z každé objednávky přes váš odkaz nebo QR kód – noví i stálí zákazníci. Zrušené objednávky se nepočítají. Čísla se aktualizují živě."},
-    sk:{acct:"Váš účet",earned:"Zarobené celkom",paid:"Vyplatené",due:"Na výplatu",dueSub:"objednávky od poslednej výplaty",w7:"Posledných 7 dní",ord:"Objednávky",earn:"Zárobok",vis:"Návštevy (ľudia)",forP:"za",upto:"do",start:"začiatku",ordersW:"objednávok",note:"Odmenu dostávate z každej objednávky cez váš odkaz alebo QR kód – noví aj stáli zákazníci. Zrušené objednávky sa nepočítajú. Čísla sa aktualizujú naživo."},
-    pl:{acct:"Twoje konto",earned:"Zarobione łącznie",paid:"Wypłacone",due:"Do wypłaty",dueSub:"zamówienia od ostatniej wypłaty",w7:"Ostatnie 7 dni",ord:"Zamówienia",earn:"Zarobki",vis:"Wizyty (osoby)",forP:"za",upto:"do",start:"początku",ordersW:"zamówień",note:"Zarabiasz na każdym zamówieniu z Twojego linku lub kodu QR – nowi i stali klienci. Anulowane zamówienia się nie liczą. Dane aktualizują się na bieżąco."},
-    de:{acct:"Ihr Konto",earned:"Bisher verdient",paid:"Ausgezahlt",due:"Offen für Sie",dueSub:"Bestellungen seit der letzten Auszahlung",w7:"Letzte 7 Tage",ord:"Bestellungen",earn:"Verdienst",vis:"Besuche (Personen)",forP:"für",upto:"bis",start:"Beginn",ordersW:"Bestellungen",note:"Sie verdienen an jeder Bestellung über Ihren Link oder QR-Code – neue und wiederkehrende Kunden. Stornierte Bestellungen zählen nicht. Die Zahlen werden live aktualisiert."}
+    en:{p7:"7 days",pm:"This month",pa:"All time",acct:"Your account",earned:"Earned so far",paid:"Paid to you",due:"Due to you",dueSub:"orders since your last payout",w7:"Last 7 days",ord:"Orders",earn:"Earnings",vis:"Visits (people)",forP:"for",upto:"up to",start:"start",ordersW:"orders",note:"You earn on every order that comes through your link or QR code – new and returning customers. Cancelled orders do not count. Numbers update live."},
+    ru:{p7:"7 дней",pm:"Этот месяц",pa:"Всё время",acct:"Ваш счёт",earned:"Заработано всего",paid:"Выплачено",due:"К выплате",dueSub:"заказы после последней выплаты",w7:"Последние 7 дней",ord:"Заказы",earn:"Заработок",vis:"Визиты (люди)",forP:"за",upto:"до",start:"начала",ordersW:"заказов",note:"Вы получаете вознаграждение за каждый заказ по вашей ссылке или QR-коду – от новых и постоянных клиентов. Отменённые заказы не считаются. Данные обновляются онлайн."},
+    uk:{p7:"7 днів",pm:"Цей місяць",pa:"Весь час",acct:"Ваш рахунок",earned:"Зароблено всього",paid:"Виплачено",due:"До виплати",dueSub:"замовлення після останньої виплати",w7:"Останні 7 днів",ord:"Замовлення",earn:"Заробіток",vis:"Візити (люди)",forP:"за",upto:"до",start:"початку",ordersW:"замовлень",note:"Ви отримуєте винагороду за кожне замовлення за вашим посиланням або QR-кодом – від нових і постійних клієнтів. Скасовані замовлення не враховуються. Дані оновлюються онлайн."},
+    cs:{p7:"7 dní",pm:"Tento měsíc",pa:"Celkem",acct:"Váš účet",earned:"Vyděláno celkem",paid:"Vyplaceno",due:"K výplatě",dueSub:"objednávky od poslední výplaty",w7:"Posledních 7 dní",ord:"Objednávky",earn:"Výdělek",vis:"Návštěvy (lidé)",forP:"za",upto:"do",start:"začátku",ordersW:"objednávek",note:"Odměnu dostáváte z každé objednávky přes váš odkaz nebo QR kód – noví i stálí zákazníci. Zrušené objednávky se nepočítají. Čísla se aktualizují živě."},
+    sk:{p7:"7 dní",pm:"Tento mesiac",pa:"Celkom",acct:"Váš účet",earned:"Zarobené celkom",paid:"Vyplatené",due:"Na výplatu",dueSub:"objednávky od poslednej výplaty",w7:"Posledných 7 dní",ord:"Objednávky",earn:"Zárobok",vis:"Návštevy (ľudia)",forP:"za",upto:"do",start:"začiatku",ordersW:"objednávok",note:"Odmenu dostávate z každej objednávky cez váš odkaz alebo QR kód – noví aj stáli zákazníci. Zrušené objednávky sa nepočítajú. Čísla sa aktualizujú naživo."},
+    pl:{p7:"7 dni",pm:"Ten miesiąc",pa:"Cały czas",acct:"Twoje konto",earned:"Zarobione łącznie",paid:"Wypłacone",due:"Do wypłaty",dueSub:"zamówienia od ostatniej wypłaty",w7:"Ostatnie 7 dni",ord:"Zamówienia",earn:"Zarobki",vis:"Wizyty (osoby)",forP:"za",upto:"do",start:"początku",ordersW:"zamówień",note:"Zarabiasz na każdym zamówieniu z Twojego linku lub kodu QR – nowi i stali klienci. Anulowane zamówienia się nie liczą. Dane aktualizują się na bieżąco."},
+    de:{p7:"7 Tage",pm:"Dieser Monat",pa:"Gesamt",acct:"Ihr Konto",earned:"Bisher verdient",paid:"Ausgezahlt",due:"Offen für Sie",dueSub:"Bestellungen seit der letzten Auszahlung",w7:"Letzte 7 Tage",ord:"Bestellungen",earn:"Verdienst",vis:"Besuche (Personen)",forP:"für",upto:"bis",start:"Beginn",ordersW:"Bestellungen",note:"Sie verdienen an jeder Bestellung über Ihren Link oder QR-Code – neue und wiederkehrende Kunden. Stornierte Bestellungen zählen nicht. Die Zahlen werden live aktualisiert."}
   };
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -195,11 +195,20 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
     function stat(ic, bg, fg, label, value, foot){ return '<div class="stat"><div class="hd"><span class="ic" style="background:' + bg + ';color:' + fg + '">' + ic + '</span><span class="t">' + label + '</span></div><div class="v">' + value + '</div><div class="ft">' + foot + '</div></div>'; }
     function trend(cur, prev){ return pill(cur, prev) + '<span class="pill eq">' + L.d7 + '</span>'; }
     if(V2){
-      var w7 = '<span class="pill eq">' + M.w7 + '</span>';
+      /* 5/12 (T): period switch — 7 days / this month / all time (not only the last 7 days) */
+      var mon = (days.length ? days[days.length - 1].d.slice(0, 7) : ""), thisM = days.filter(function(x){ return x.d.slice(0, 7) === mon; });
+      var PV, PO, PU, PE, foot;
+      if(per === "w"){ PV = sum(last7, "v"); PU = sum(last7, "u"); PO = sum(last7, "n"); PE = sum(last7, "m"); }
+      else if(per === "a"){ PV = a.visits; PU = a.people; PO = a.orders; PE = a.earned; }
+      else { PV = sum(thisM, "v"); PU = sum(thisM, "u"); PO = sum(thisM, "n"); PE = sum(thisM, "m"); }
+      var lab = per === "w" ? M.p7 : per === "a" ? M.pa : M.pm;
+      foot = function(k, cur){ return (per === "w" ? pill(cur, sum(prev7, k)) : '') + '<span class="pill eq">' + lab + '</span>'; };
+      h += '<div style="display:flex;gap:6px;margin:14px 0 2px;flex-wrap:wrap">' + [["w", M.p7], ["m", M.pm], ["a", M.pa]].map(function(o){
+             return '<button data-per="' + o[0] + '" style="border:0;border-radius:999px;padding:8px 14px;font:800 13px inherit;cursor:pointer;' + (per === o[0] ? 'background:#1F3151;color:#fff' : 'background:#e8edf5;color:#1F3151') + '">' + o[1] + '</button>'; }).join("") + '</div>';
       h += '<div class="stats">' +
-        stat(IC.eye, 'var(--i2b)', 'var(--i2)', M.vis, num(sum(last7, "v")) + '<small style="font-size:18px"> (' + num(sum(last7, "u")) + ')</small>', pill(sum(last7, "v"), sum(prev7, "v")) + w7) +
-        stat(IC.bag, 'var(--i1b)', 'var(--i1)', M.ord, num(sum(last7, "n")), pill(sum(last7, "n"), sum(prev7, "n")) + w7) +
-        stat(IC.star, 'var(--i3b)', 'var(--i3)', M.earn, egp(sum(last7, "m")) + '<small>EGP</small>', pill(sum(last7, "m"), sum(prev7, "m")) + w7) +
+        stat(IC.eye, 'var(--i2b)', 'var(--i2)', M.vis, num(PV) + '<small style="font-size:18px"> (' + num(PU) + ')</small>', foot("v", PV)) +
+        stat(IC.bag, 'var(--i1b)', 'var(--i1)', M.ord, num(PO), foot("n", PO)) +
+        stat(IC.star, 'var(--i3b)', 'var(--i3)', M.earn, egp(PE) + '<small>EGP</small>', foot("m", PE)) +
         (a.sales != null ? stat(IC.bag, 'var(--i3b)', 'var(--i3)', (L.salesT || 'Total sales') + ' (' + (L.profitT || 'profit') + ' ' + (Number(a.profit_pct) || 25) + '% ' + (L.approxT || 'approx.') + ')', egp(a.sales) + '<small>EGP</small><small style="font-size:20px;color:#15803d;font-weight:800"> (' + egp(Math.round(a.sales * (Number(a.profit_pct) || 25) / 100)) + ')</small>', '<span class="pill eq">' + L.allTime + '</span>') : '') +
         '</div>';
     } else
@@ -227,6 +236,7 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
   app.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
     if(t.dataset.m){ mode = t.dataset.m; render(); return; }
+    if(t.dataset.per){ per = t.dataset.per; render(); return; }
     if(t.id === "cp"){ var inp = t.previousElementSibling; (navigator.clipboard ? navigator.clipboard.writeText(D.link) : Promise.reject()).catch(function(){ inp.select(); document.execCommand("copy"); }); t.textContent = L.copied; setTimeout(function(){ t.textContent = L.copy; }, 1500); }
     if(t.id === "sh"){ navigator.share({title:"Self Care Pharmacy", url:D.link}).catch(function(){}); }
   });
