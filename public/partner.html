@@ -113,6 +113,17 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
   var app = document.getElementById("app");
   var tok = (new URLSearchParams(location.search).get("k") || "").trim();
   var L = T.en, loc = "en-GB", D = null, mode = "v";
+  /* 5/12/2026 (T): clearer account — earned / paid / due, real last-7-days cards, payout periods (tried on code 110 first) */
+  var L2 = {
+    en:{acct:"Your account",earned:"Earned so far",paid:"Paid to you",due:"Due to you",dueSub:"orders since your last payout",w7:"Last 7 days",ord:"Orders",earn:"Earnings",vis:"Visits (people)",forP:"for",upto:"up to",start:"start",ordersW:"orders",note:"You earn on every order that comes through your link or QR code – new and returning customers. Cancelled orders do not count. Numbers update live."},
+    ru:{acct:"Ваш счёт",earned:"Заработано всего",paid:"Выплачено",due:"К выплате",dueSub:"заказы после последней выплаты",w7:"Последние 7 дней",ord:"Заказы",earn:"Заработок",vis:"Визиты (люди)",forP:"за",upto:"до",start:"начала",ordersW:"заказов",note:"Вы получаете вознаграждение за каждый заказ по вашей ссылке или QR-коду – от новых и постоянных клиентов. Отменённые заказы не считаются. Данные обновляются онлайн."},
+    uk:{acct:"Ваш рахунок",earned:"Зароблено всього",paid:"Виплачено",due:"До виплати",dueSub:"замовлення після останньої виплати",w7:"Останні 7 днів",ord:"Замовлення",earn:"Заробіток",vis:"Візити (люди)",forP:"за",upto:"до",start:"початку",ordersW:"замовлень",note:"Ви отримуєте винагороду за кожне замовлення за вашим посиланням або QR-кодом – від нових і постійних клієнтів. Скасовані замовлення не враховуються. Дані оновлюються онлайн."},
+    cs:{acct:"Váš účet",earned:"Vyděláno celkem",paid:"Vyplaceno",due:"K výplatě",dueSub:"objednávky od poslední výplaty",w7:"Posledních 7 dní",ord:"Objednávky",earn:"Výdělek",vis:"Návštěvy (lidé)",forP:"za",upto:"do",start:"začátku",ordersW:"objednávek",note:"Odměnu dostáváte z každé objednávky přes váš odkaz nebo QR kód – noví i stálí zákazníci. Zrušené objednávky se nepočítají. Čísla se aktualizují živě."},
+    sk:{acct:"Váš účet",earned:"Zarobené celkom",paid:"Vyplatené",due:"Na výplatu",dueSub:"objednávky od poslednej výplaty",w7:"Posledných 7 dní",ord:"Objednávky",earn:"Zárobok",vis:"Návštevy (ľudia)",forP:"za",upto:"do",start:"začiatku",ordersW:"objednávok",note:"Odmenu dostávate z každej objednávky cez váš odkaz alebo QR kód – noví aj stáli zákazníci. Zrušené objednávky sa nepočítajú. Čísla sa aktualizujú naživo."},
+    pl:{acct:"Twoje konto",earned:"Zarobione łącznie",paid:"Wypłacone",due:"Do wypłaty",dueSub:"zamówienia od ostatniej wypłaty",w7:"Ostatnie 7 dni",ord:"Zamówienia",earn:"Zarobki",vis:"Wizyty (osoby)",forP:"za",upto:"do",start:"początku",ordersW:"zamówień",note:"Zarabiasz na każdym zamówieniu z Twojego linku lub kodu QR – nowi i stali klienci. Anulowane zamówienia się nie liczą. Dane aktualizują się na bieżąco."},
+    de:{acct:"Ihr Konto",earned:"Bisher verdient",paid:"Ausgezahlt",due:"Offen für Sie",dueSub:"Bestellungen seit der letzten Auszahlung",w7:"Letzte 7 Tage",ord:"Bestellungen",earn:"Verdienst",vis:"Besuche (Personen)",forP:"für",upto:"bis",start:"Beginn",ordersW:"Bestellungen",note:"Sie verdienen an jeder Bestellung über Ihren Link oder QR-Code – neue und wiederkehrende Kunden. Stornierte Bestellungen zählen nicht. Die Zahlen werden live aktualisiert."}
+  };
+
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function num(v){ return Number(v || 0).toLocaleString(loc); }
   function egp(v){ return num(Math.round(Number(v || 0))); }
@@ -168,10 +179,30 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
     h += '<div class="chips"><span class="chip brand">Self Care Pharmacy · ' + L.partner + '</span><span class="chip">' + L.code + ' <b>' + D.code + '</b></span>' + (D.demo ? '<span class="chip" style="background:#fff3cd;color:#8a5a00">Demo</span>' : '') + '</div>';
     if(!D.active) h += '<div class="off">' + L.paused + '</div>';
     var pv = Number(D.point_value) || (b.points ? b.money / b.points : 0); function mny(pts){ return egp(pts * pv); }
+    var V2 = !!D.v2, M = L2[document.documentElement.lang] || L2[(D.lang || "en")] || L2.en;
+    if(V2){
+      var dueSub = b.orders + ' ' + M.ordersW + ' · ' + M.dueSub;
+      h += '<div class="hero"><div class="lbl">' + M.acct + '</div>' +
+           '<div class="meta" style="margin-top:4px">' + M.due + '</div><div class="big">' + egp(b.money) + '<small>EGP</small></div>' +
+           '<div class="meta">' + dueSub + '</div>' +
+           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px">' +
+             '<div><div class="meta" style="margin:0">' + M.earned + '</div><div style="font-size:20px;font-weight:900">' + egp(a.earned) + ' <small style="font-size:12px">EGP</small></div></div>' +
+             '<div><div class="meta" style="margin:0">' + M.paid + '</div><div style="font-size:20px;font-weight:900">' + egp(a.paid) + ' <small style="font-size:12px">EGP</small></div></div>' +
+           '</div></div>';
+    } else
     h += '<div class="hero"><div class="lbl">' + L.worth + '</div><div class="big">' + egp(b.money) + '<small>EGP</small></div>' +
          '<div class="meta">' + (D.since ? L.since + ' · ' + dt(D.since, {day:"numeric", month:"short"}) : L.start) + '</div></div>';
     function stat(ic, bg, fg, label, value, foot){ return '<div class="stat"><div class="hd"><span class="ic" style="background:' + bg + ';color:' + fg + '">' + ic + '</span><span class="t">' + label + '</span></div><div class="v">' + value + '</div><div class="ft">' + foot + '</div></div>'; }
     function trend(cur, prev){ return pill(cur, prev) + '<span class="pill eq">' + L.d7 + '</span>'; }
+    if(V2){
+      var w7 = '<span class="pill eq">' + M.w7 + '</span>';
+      h += '<div class="stats">' +
+        stat(IC.eye, 'var(--i2b)', 'var(--i2)', M.vis, num(sum(last7, "v")) + '<small style="font-size:18px"> (' + num(sum(last7, "u")) + ')</small>', pill(sum(last7, "v"), sum(prev7, "v")) + w7) +
+        stat(IC.bag, 'var(--i1b)', 'var(--i1)', M.ord, num(sum(last7, "n")), pill(sum(last7, "n"), sum(prev7, "n")) + w7) +
+        stat(IC.star, 'var(--i3b)', 'var(--i3)', M.earn, egp(sum(last7, "m")) + '<small>EGP</small>', pill(sum(last7, "m"), sum(prev7, "m")) + w7) +
+        (a.sales != null ? stat(IC.bag, 'var(--i3b)', 'var(--i3)', (L.salesT || 'Total sales') + ' (' + (L.profitT || 'profit') + ' ' + (Number(a.profit_pct) || 25) + '% ' + (L.approxT || 'approx.') + ')', egp(a.sales) + '<small>EGP</small><small style="font-size:20px;color:#15803d;font-weight:800"> (' + egp(Math.round(a.sales * (Number(a.profit_pct) || 25) / 100)) + ')</small>', '<span class="pill eq">' + L.allTime + '</span>') : '') +
+        '</div>';
+    } else
     h += '<div class="stats">' +
       stat(IC.eye, 'var(--i2b)', 'var(--i2)', (a.people != null ? (L.vpu || L.visits) : L.visits), (a.people != null ? num(a.visits) + '<small style="font-size:18px"> (' + num(a.people) + ')</small>' : num(a.visits)), trend(sum(last7, "v"), sum(prev7, "v"))) +
       stat(IC.bag, 'var(--i1b)', 'var(--i1)', (a.orders != null ? L.ocu : L.cb), (a.orders != null ? num(a.orders) + '<small style="font-size:18px"> (' + num(a.buyers) + ')</small>' : num(a.buyers)), trend(sum(last7, "o"), sum(prev7, "o"))) +
@@ -182,12 +213,13 @@ body>footer{margin:28px -16px -40px;box-shadow:0 -1px 0 var(--line)}
       '</div>';
     h += '<div class="hero" style="background:linear-gradient(145deg,#1F3151,#2D4876);box-shadow:0 18px 40px rgba(31,49,81,.3)"><div class="lbl">' + L.chart + ' <small style="opacity:.8;font-weight:600">· ' + L.last30 + '</small></div>' +
          '<div class="legend"><span><i style="background:#8fd0ff"></i>' + L.cv + '</span><span><i style="background:#f7d154"></i>' + L.cb + '</span></div>' + (days.length > 1 ? bars(days) : '') + '</div>';
-    h += '<div class="card"><h3>' + L.hist + '<small>' + L.last30 + '</small></h3><div class="sub" style="margin-top:6px">' + pill(sum(last7, "p"), sum(prev7, "p")) + ' ' + L.vs + '</div>' + (days.length > 1 ? line(days.map(function(x){ return {d: x.d, m: Math.round((+x.p || 0) * pv)}; }), "m") : '') + '</div>';
+    h += '<div class="card"><h3>' + L.hist + '<small>' + L.last30 + '</small></h3><div class="sub" style="margin-top:6px">' + pill(sum(last7, "p"), sum(prev7, "p")) + ' ' + L.vs + '</div>' + (days.length > 1 ? line(days.map(function(x){ return {d: x.d, m: V2 && x.m != null ? +x.m : Math.round((+x.p || 0) * pv)}; }), "m") : '') + '</div>';
     h += '<div class="card"><h3>' + L.yourLink + '</h3><div class="link"><input readonly value="' + esc(D.link) + '"><button class="btn" id="cp">' + L.copy + '</button>' + (navigator.share ? '<button class="btn ghost" id="sh">' + L.share + '</button>' : '') + '</div></div>';
     h += '<div class="card"><h3>' + L.payouts + '</h3>' + ((D.payouts || []).length ? D.payouts.map(function(q){
-      return '<div class="pay"><span class="ic">' + IC.gift + '</span><div class="t"><b>' + L.paid + ' · ' + dt(q.paid_at) + '</b></div><div class="p">' + egp(q.amount) + ' EGP</div></div>';
+      var per = (V2 && q.to) ? '<div style="font-size:12px;color:#6b7891;margin-top:2px">' + M.forP + ' ' + (q.from ? dt(new Date(new Date(q.from).getTime() + 1000), {day:"numeric", month:"short"}) : M.start) + ' – ' + dt(new Date(new Date(q.to).getTime() - 1000), {day:"numeric", month:"short"}) + (q.orders != null ? ' · ' + q.orders + ' ' + M.ordersW : '') + '</div>' : '';
+      return '<div class="pay"><span class="ic">' + IC.gift + '</span><div class="t"><b>' + L.paid + ' · ' + dt(q.paid_at) + '</b>' + per + '</div><div class="p">' + egp(q.amount) + ' EGP</div></div>';
     }).join("") : '<div class="empty">' + L.noPay + '</div>') + '</div>';
-    h += '<p class="note">' + L.note2 + '</p>';
+    h += '<p class="note">' + (V2 ? M.note : L.note2) + '</p>';
     h += '<div class="card"><h3>' + (VID[document.documentElement.lang] || VID.en) + '</h3><video class="howvid" controls playsinline preload="none" poster="/media/partner-how-it-works.jpg"><source src="/media/partner-how-it-works.mp4" type="video/mp4"></video></div>';
     h += '<div class="foot">Self Care Pharmacy · Hurghada</div>';
     app.innerHTML = h;
