@@ -110,10 +110,10 @@ async function scMain(context){
           const use = (cz && row.use_cz) || row.use_en || "";
           const tail = { en: "Delivered to your hotel in Hurghada", cs: "Doručení do hotelu v Hurghadě", sk: "Doručenie do hotela v Hurghade", pl: "Dostawa do hotelu w Hurghadzie", ru: "Доставка в отель в Хургаде", ua: "Доставка в готель у Хургаді", de: "Lieferung ins Hotel in Hurghada" }[lang] || "Delivered to your hotel in Hurghada";
           let img = String(row.image_url || "");
-          if(/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(img)) img = img.replace(/\/image\/upload\/(f_auto,q_auto\/)?/, "/image/upload/f_jpg,q_auto,w_1000,h_1000,c_pad,b_white/");
+          if(/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(img)) img = img.replace(/\/image\/upload\/(f_auto,q_auto\/)?/, "/image/upload/f_jpg,q_auto:good,w_600,h_600,c_pad,b_white/");
           m = { html: m.html, title: name + " – Self Care Pharmacy Hurghada", desc: (use ? use.replace(/\.$/, "") + ". " : "") + tail + "." };
-          itemTags = '<meta property="og:type" content="product"><meta property="og:url" content="' + esc(url.href) + '">' +
-            (img ? '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1000"><meta name="twitter:card" content="summary_large_image">' : "");
+          itemTags = '<meta property="og:type" content="product"><meta property="og:url" content="' + esc((lang === "cs" ? SC_HOSTS.cs : SC_HOSTS.en).replace(/\/$/, "") + "/" + url.search) + '">' +
+            (img ? '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image">' : "");
         }
       }catch(e){}
     }
@@ -125,7 +125,7 @@ async function scMain(context){
       .on("html", { element(e){ e.setAttribute("lang", m.html); } })
       .on("head > title", { element(e){ e.setInnerContent(m.title); } })
       .on('meta[name="description"]', { element(e){ e.setAttribute("content", m.desc); } })
-      .on("head", { element(e){ e.append(links, { html: true }); } })
+      .on("head", { element(e){ e.prepend(links, { html: true }); } }) /* 7/12: at the very top of <head> — WhatsApp only reads the start of the page, the head has 240KB of styles */
       .on("#scSeoBlock", { element(e){ const b = SC_SEO_BLOCK[lang]; if(b && lang !== "en"){ e.setInnerContent(b, { html: true }); e.setAttribute("lang", m.html); e.setAttribute("data-l", lang); } } }) /*sc-seo-rw*/
       .transform(res);
   }catch(e){ return res; }
