@@ -7588,14 +7588,18 @@ function scApplyStaticTexts(){
 /* ru-cash: Russian cards don't work abroad, so the Russian site offers cash on delivery only */
 function scApplyRuCashOnly(){
   try{
-    var ru = displayLanguage === "ru";
+    /* 9/12/2026 (T): card payment not working -> cash only for everyone until end of 11 Dec (Cairo) */
+    var VISA_OFF_UNTIL = Date.parse("2026-12-11T22:00:00Z");
+    var visaOff = Date.now() < VISA_OFF_UNTIL;
+    var ru = displayLanguage === "ru" || visaOff;
     var visa = document.querySelector('input[name="paymentMethod"][value="visa"]');
     var cash = document.querySelector('input[name="paymentMethod"][value="cash"]');
     if(visa){ var lb = visa.closest("label"); if(lb){ if(ru) lb.style.setProperty("display","none","important"); else lb.style.removeProperty("display"); } visa.disabled = ru; }
     var switched = false;
     if(ru && visa && visa.checked && cash){ cash.checked = true; switched = true; }
     var note = document.getElementById("paymentNote");
-    if(note) note.textContent = ru ? "\uD83D\uDCB5 Оплата только наличными при доставке." : T("visaNote");
+    var CASH_ONLY_NOTE={en:"💵 Cash payment on delivery only.",cs:"💵 Platba pouze v hotovosti při doručení.",sk:"💵 Platba iba v hotovosti pri doručení.",pl:"💵 Płatność wyłącznie gotówką przy dostawie.",ru:"💵 Оплата только наличными при доставке.",ua:"💵 Оплата лише готівкою при доставці.",de:"💵 Nur Barzahlung bei Lieferung."};
+    if(note) note.textContent = ru ? (CASH_ONLY_NOTE[displayLanguage] || CASH_ONLY_NOTE.en) : T("visaNote");
     if(switched && typeof renderCheckout === "function"){ try{ renderCheckout(); }catch(e){} }
   }catch(e){}
 }
