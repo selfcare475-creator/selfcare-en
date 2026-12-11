@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>send</title><body>sending…<script>
+(async()=>{const p=new URLSearchParams(location.search);const u=p.get('u');const n=p.get('n')||'video.mp4';
+try{const r=await fetch(u);const b=await r.arrayBuffer();window.opener.postMessage({__sc:1,name:n,type:'video/mp4',buf:b},'*',[b]);document.body.textContent='sent '+b.byteLength;}catch(e){document.body.textContent='err '+e;window.opener&&window.opener.postMessage({__sc:1,err:String(e)},'*');}})();
+</script>
