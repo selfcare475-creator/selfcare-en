@@ -7589,7 +7589,7 @@ function scApplyStaticTexts(){
 function scApplyRuCashOnly(){
   try{
     /* 9/12/2026 (T): card payment not working -> cash only for everyone until end of 11 Dec (Cairo) */
-    var VISA_OFF_UNTIL = Date.parse("2026-12-11T22:00:00Z");
+    var VISA_OFF_UNTIL = Date.parse("2099-12-31T22:00:00Z");
     var visaOff = Date.now() < VISA_OFF_UNTIL;
     var ru = displayLanguage === "ru" || visaOff;
     var visa = document.querySelector('input[name="paymentMethod"][value="visa"]');
