@@ -9175,7 +9175,7 @@ function toEurEn(egp){return fmtDec(Number(egp)/EUR_RATE_EN);}
 function toCzkEn(egp){return Math.ceil(Number(egp)/CZK_RATE_EN);}
 function toRubEn(egp){return fmtDec(Number(egp)*RUB_RATE_EN);}
 function allCurrenciesTextEn(egp){
-  return `≈ $${fmtDec(egp/USD_RATE_EN)} / €${fmtDec(egp/EUR_RATE_EN)} / £${fmtDec(egp/GBP_RATE)}\n   (info only: ${Math.round(egp*SC_CZK_PER_EGP)} Kč / ${Math.ceil(egp*RUB_RATE_EN)} ₽)`;
+  return `≈ $${Math.ceil(egp/USD_RATE_EN)} / €${Math.ceil(egp/EUR_RATE_EN)} / £${Math.ceil(egp/GBP_RATE)}\n   (info only: ${Math.round(egp*SC_CZK_PER_EGP)} Kč / ${Math.ceil(egp*RUB_RATE_EN)} ₽)`;
 }
 function toGBP(egp) {
   const value = Number(egp) / GBP_RATE;
