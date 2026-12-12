@@ -7683,6 +7683,8 @@ function setDisplayLanguage(l, opts){
   if(!(opts && opts.keepAr) && window.__SC_AR && typeof window.__scToggleAR === "function"){ try{ window.__scToggleAR(); }catch(e){} }
   displayLanguage = l;
   try{ localStorage.setItem("sc_lang", l); }catch(e){}
+  /* 12/12 (T): a ?lang= left in the address must not bring the old language back when the phone reloads the page */
+  try{ var __u = new URL(location.href); if(__u.searchParams.has("lang") && __u.searchParams.get("lang") !== l){ __u.searchParams.set("lang", l); history.replaceState(history.state, "", __u.pathname + __u.search + __u.hash); } }catch(e){}
   /* picking a language always sets its currency: English → £, Russian → $, every other language (Czech included) → € ; the customer can still change it after */
   displayCurrency = l === "en" ? "GBP" : (l === "ru" ? "USD" : (l === "cs" ? "CZK" : "EUR")); /* 3/11/2026 (T): Czech → Kč */
   try{ localStorage.removeItem("sc_cur"); }catch(e){}
@@ -16775,6 +16777,13 @@ function scTypoSearch(q){
 })();
 </script>
 <style id="sc-hc-all-css">.sc-hc-all{display:block;text-align:center;margin:12px 0 4px;font-size:13.5px;font-weight:700;color:#1F3151;text-decoration:underline;text-underline-offset:3px}</style>
+<script>/* 12/12 (T): iPhone ignores overflow:hidden on body, so the page behind the cart / checkout kept scrolling. When any panel locks the page, pin the body in place and give the scroll back when it closes. */
+(function(){try{var b=document.body,y=0,on=false;
+function apply(){var want=b.style.overflow==="hidden";if(want===on)return;on=want;
+if(on){y=window.scrollY||window.pageYOffset||0;b.style.position="fixed";b.style.top=(-y)+"px";b.style.left="0";b.style.right="0";b.style.width="100%";document.documentElement.style.overflow="hidden";}
+else{b.style.position="";b.style.top="";b.style.left="";b.style.right="";b.style.width="";document.documentElement.style.overflow="";window.scrollTo(0,y);}}
+new MutationObserver(apply).observe(b,{attributes:true,attributeFilter:["style"]});apply();}catch(e){}})();</script>
+<style>#cartPanel,#checkoutOverlay,#modalOverlay,#myOrdersPanel{overscroll-behavior:contain}</style>
 </body>
 </html>
 
