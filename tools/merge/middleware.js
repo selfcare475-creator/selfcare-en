@@ -1,7 +1,7 @@
 /* Cloudflare Pages middleware — generated into functions/_middleware.js by merge/build.js; edit merge/middleware.js + merge/seo.js */
-const SC_HOSTS = { en: "https://selfcare-en.com/", cs: "https://selfcare-cz.com/" };
+const SC_HOSTS = { en: "https://selfcare-en.com/" }; /* one live domain: selfcare-cz.com only redirects here, so it must never be the canonical / hreflang target */
 const SC_ORDER = ["en", "cs", "sk", "pl", "ru", "ua", "de"];
-function scLangUrl(l){ return l === "en" ? SC_HOSTS.en : l === "cs" ? SC_HOSTS.cs : SC_HOSTS.en + "?lang=" + (l === "ua" ? "uk" : l); }
+function scLangUrl(l){ return l === "en" ? SC_HOSTS.en : SC_HOSTS.en + "?lang=" + (l === "ua" ? "uk" : l); }
 const SC_SB = "https://lbeuqkerbenrpycuvohl.supabase.co", SC_SB_KEY = "sb_publishable_Lbqjl73U7lqbFNVB5Sj64A_vEe6z5cB";
 /* link-preview robots (WhatsApp / Facebook / Telegram / Google…) are not people → never counted as visits */
 const SC_BOT = /bot\/|Googlebot|bingbot|Applebot|YandexBot|PetalBot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|WhatsApp\/|TelegramBot|Twitterbot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|Pinterest|vkShare|Embedly|preview|HeadlessChrome|Lighthouse|curl\/|wget|python|go-http|okhttp|axios|node-fetch/i;
