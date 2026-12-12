@@ -111,7 +111,7 @@ PAGES = {
    ("А лекарства, которые нужно хранить в холоде?",
     "Товары, требующие охлаждения, мы доставляем в сумке-холодильнике."),
   ]),
- "cs": dict(slug="faq-cs", site="https://selfcare-cz.com/", label="Čeština",
+ "cs": dict(slug="faq-cs", site="https://selfcare-en.com/?lang=cs", label="Čeština",
   title="Lékárna s doručením do hotelu v Hurghadě – časté dotazy | Self Care Pharmacy",
   desc="Odpovědi pro turisty: doručení do hotelu v Hurghadě, El Gouně, Sahl Hasheeshi, Makadi a Soma Bay, hotely s doručením zdarma, otevírací doba, ceny a platba.",
   h1="Lékárna s doručením do hotelu v Hurghadě – otázky a odpovědi",
@@ -119,7 +119,7 @@ PAGES = {
   order="Objednat online", wa="WhatsApp +20 150 140 1776", maps="Self Care Pharmacy na Mapách Google (5,0 ★)",
   qa=[
    ("Je v Hurghadě lékárna, která doručuje do hotelu?",
-    "Ano. Self Care Pharmacy je licencovaná lékárna v Hurghadě. Objednáte na selfcare-cz.com nebo přes WhatsApp ve svém jazyce a my objednávku doručíme do vašeho hotelu ještě týž den."),
+    "Ano. Self Care Pharmacy je licencovaná lékárna v Hurghadě. Objednáte na selfcare-en.com nebo přes WhatsApp ve svém jazyce a my objednávku doručíme do vašeho hotelu ještě týž den."),
    ("Kam a do kterých hotelů doručujete?",
     "Hurghada, El Gouna, Sahl Hasheesh, Makadi Bay a Soma Bay – na našem webu je 231 hotelů. Do Marsa Alam doručujeme následující den."),
    ("Je doručení do hotelu zdarma?",
